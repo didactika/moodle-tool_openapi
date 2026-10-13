@@ -16,6 +16,7 @@
 
 namespace tool_openapi\access;
 
+use tool_openapi\local\cli_generator;
 use tool_openapi\local\service_functions;
 
 /**
@@ -48,35 +49,142 @@ final class wstoken_gate implements access_gate {
     /**
      * Authorizes via an existing Moodle webservice token.
      *
+     * A token documents exactly what it could call, so it is accepted only
+     * when Moodle would let it call a function over a protocol this plugin
+     * documents: the checks of webservice_base_server::authenticate_user()
+     * and load_function_info() in webservice/lib.php, minus their side
+     * effects (logging the user in, deleting expired tokens, login-failed
+     * events) which have no place on a read-only endpoint. Maintenance mode
+     * is not checked: reading documentation runs no function.
+     *
      * @param string|null $requestedservice Unused: the scope is always the token's own service.
      * @return scope|null
      */
     public function authorize(?string $requestedservice): ?scope {
-        global $DB;
+        global $CFG, $DB;
 
         $token = optional_param('wstoken', '', PARAM_ALPHANUM);
-        if ($token === '') {
+        if ($token === '' || empty($CFG->enablewebservices)) {
             return null;
         }
 
-        $record = $DB->get_record('external_tokens', ['token' => $token], '*', IGNORE_MISSING);
-        if (!$record) {
-            return null;
-        }
-        if (!empty($record->validuntil) && $record->validuntil < time()) {
-            return null;
-        }
-
-        $service = $DB->get_record(
-            'external_services',
-            ['id' => $record->externalserviceid, 'enabled' => 1],
-            'id',
+        // Permanent tokens only: the protocols refuse an embedded (session) token.
+        $record = $DB->get_record(
+            'external_tokens',
+            ['token' => $token, 'tokentype' => EXTERNAL_TOKEN_PERMANENT],
+            '*',
             IGNORE_MISSING
         );
-        if (!$service) {
+        if (!$record || !self::token_is_usable($record)) {
+            return null;
+        }
+
+        $user = $DB->get_record('user', ['id' => $record->userid, 'deleted' => 0], '*', IGNORE_MISSING);
+        $context = \context::instance_by_id($record->contextid, IGNORE_MISSING);
+        if (!$user || !$context || !self::user_may_log_in($user) || !self::may_use_a_protocol($context, $user)) {
+            return null;
+        }
+
+        $service = $DB->get_record('external_services', ['id' => $record->externalserviceid, 'enabled' => 1], '*', IGNORE_MISSING);
+        if (!$service || !self::service_allows($service, $user, $context)) {
             return null;
         }
 
         return scope::limited_to(service_functions::for_id((int) $service->id));
+    }
+
+    /**
+     * The token's own limits: expiry, IP restriction, and for a
+     * session-bound token, its session still existing.
+     *
+     * @param \stdClass $record An external_tokens row.
+     * @return bool
+     */
+    private static function token_is_usable(\stdClass $record): bool {
+        if (!empty($record->validuntil) && $record->validuntil < time()) {
+            return false;
+        }
+        if (!empty($record->iprestriction) && !address_in_subnet(getremoteaddr(), $record->iprestriction)) {
+            return false;
+        }
+
+        return empty($record->sid) || \core\session\manager::session_exists($record->sid);
+    }
+
+    /**
+     * What Moodle asks of a user before an external login: confirmed, not
+     * suspended, an authentication plugin that is enabled, and a password
+     * that has not expired where the plugin expires them.
+     *
+     * @param \stdClass $user A user row, not deleted.
+     * @return bool
+     */
+    private static function user_may_log_in(\stdClass $user): bool {
+        if (empty($user->confirmed) || !empty($user->suspended) || $user->auth === 'nologin' || !is_enabled_auth($user->auth)) {
+            return false;
+        }
+
+        $auth = get_auth_plugin($user->auth);
+        if (empty($auth->config->expiration) || $auth->config->expiration != 1) {
+            return true;
+        }
+
+        return (int) $auth->password_expire($user->username) >= 0;
+    }
+
+    /**
+     * Whether one of the protocols this plugin documents is enabled and
+     * open to the user: each server asks for its own
+     * webservice/<protocol>:use, in the token's context.
+     *
+     * @param \context $context The token's context.
+     * @param \stdClass $user
+     * @return bool
+     */
+    private static function may_use_a_protocol(\context $context, \stdClass $user): bool {
+        global $CFG;
+
+        $enabled = explode(',', (string) ($CFG->webserviceprotocols ?? ''));
+        foreach (array_intersect(cli_generator::PROTOCOLS, $enabled) as $protocol) {
+            $capability = "webservice/{$protocol}:use";
+            // Listed but not installed: no such capability, and no way to call it.
+            if (get_capability_info($capability) && has_capability($capability, $context, $user)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * The service's own limits on who may use it: a required capability,
+     * and for a restricted service, the user's entry in its allowed users
+     * with that entry's expiry and IP restriction.
+     *
+     * @param \stdClass $service An external_services row.
+     * @param \stdClass $user
+     * @param \context $context The token's context.
+     * @return bool
+     */
+    private static function service_allows(\stdClass $service, \stdClass $user, \context $context): bool {
+        global $DB;
+
+        if ($service->requiredcapability && !has_capability($service->requiredcapability, $context, $user)) {
+            return false;
+        }
+        if (!$service->restrictedusers) {
+            return true;
+        }
+
+        $allowed = $DB->get_record(
+            'external_services_users',
+            ['externalserviceid' => $service->id, 'userid' => $user->id],
+            '*',
+            IGNORE_MISSING
+        );
+
+        return $allowed
+            && (empty($allowed->validuntil) || $allowed->validuntil >= time())
+            && (empty($allowed->iprestriction) || address_in_subnet(getremoteaddr(), $allowed->iprestriction));
     }
 }
