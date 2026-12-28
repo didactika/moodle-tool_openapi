@@ -83,7 +83,9 @@ final class token_events_test extends \advanced_testcase {
             'context' => \context_system::instance(),
             'other' => ['name' => $token->name],
         ]);
-        $event->add_record_snapshot('tool_openapi_tokens', $token);
+        $snapshot = clone $token;
+        $snapshot->tokenhash = '';
+        $event->add_record_snapshot('tool_openapi_tokens', $snapshot);
         $DB->delete_records('tool_openapi_tokens', ['id' => $id]);
         $event->trigger();
 
@@ -91,7 +93,10 @@ final class token_events_test extends \advanced_testcase {
         $sink->close();
 
         $this->assertCount(1, $events);
-        $this->assertSame('Doomed', $events[0]->get_record_snapshot('tool_openapi_tokens', $id)->name);
+        $recorded = $events[0]->get_record_snapshot('tool_openapi_tokens', $id);
+        $this->assertSame('Doomed', $recorded->name);
+        $this->assertSame('', $recorded->tokenhash);
+        $this->assertDebuggingNotCalled();
         $this->assertStringContainsString('tokens/index.php', $events[0]->get_url()->out(false));
     }
 }
