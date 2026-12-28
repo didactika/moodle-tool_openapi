@@ -1,4 +1,8 @@
-# Access control
+---
+title: Access control
+summary: "The four methods that decide who may read the document, and how much of it."
+order: 10
+---
 
 Four independent methods decide who may read the OpenAPI document. They are
 composed with OR: a request is authorized if **any enabled method** accepts
@@ -56,7 +60,7 @@ unrestricted for the full catalog.
 > address such as an office NAT gateway unless you accept that everyone
 > behind it is included.
 
-Managing rules: [ip-rules.md](ip-rules.md).
+Managing rules: [ip-rules.md](page:guides/ip-rules).
 
 ## Plugin token
 
@@ -75,7 +79,7 @@ lingering in the table. The lasting record is in the site log: this plugin
 logs a `token_created` and a `token_deleted` event, neither of which ever
 carries the token or its hash.
 
-Issuing and restricting them: [tokens.md](tokens.md).
+Issuing and restricting them: [tokens.md](page:guides/tokens).
 
 ## Existing webservice token
 

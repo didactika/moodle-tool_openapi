@@ -28,7 +28,6 @@ use tool_openapi\local\document_cache;
  * task pays that cost itself on a schedule, so no real request has to.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

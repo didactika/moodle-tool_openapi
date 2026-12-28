@@ -1,4 +1,8 @@
-# The generated document
+---
+title: The generated document
+summary: "What the document contains, and why it is shaped that way."
+order: 20
+---
 
 The document is built from `external_functions`, this site's own registry of
 webservice functions, by introspecting each one with
@@ -93,6 +97,10 @@ missing capability, invalid parameter -- with HTTP 200 and this body:
 {"exception": "...", "errorcode": "...", "message": "...", "debuginfo": "..."}
 ```
 
+A structure whose keys are all optional may be absent altogether, and Moodle
+then writes it as `[]`, not `{}`. Its schema is therefore `["object", "array"]`
+with `maxItems: 0` (an `anyOf` in 3.0).
+
 `errorcode` is only there when the exception has one, `debuginfo` only with
 debugging on. A function without a return value answers the literal `null`.
 The one non-200 answer, `403`, is web services or REST being disabled.
@@ -110,7 +118,7 @@ object, not `[]` -- an empty PHP array would encode as a JSON array, and
 
 `?version=3.0` downgrades the document: 3.1's `const` becomes a
 single-element `enum`, `[X, "null"]` becomes `X` with `nullable: true`,
-several types become an `anyOf`, and a null-only response becomes a nullable
+several types become an `anyOf` (the array branch with empty `items`), and a null-only response becomes a nullable
 `enum: [null]`.
 `?format=yaml` emits YAML instead of JSON.
 
@@ -135,9 +143,9 @@ generated client works as is:
 
 Two answers are not documented per operation: the empty `403` when web
 services or the protocol are off, and a return value Moodle fails to
-validate, which still comes back as `200` with an error body. The plugin
-supports Moodle 4.2 to 4.5 on paper; it was checked against 5.3 for this
-document. The viewer keeps calling core's REST protocol.
+validate, which still comes back as `200` with an error body.
+webservice_restful declares support for Moodle 4.2 to 4.5; this document was
+written against its code and checked on Moodle 5.3.
 
 ## Extensions
 
@@ -159,5 +167,4 @@ A site can have an installed function whose implementation class does not
 load -- a broken registration left by another plugin. Introspecting it
 throws, and one such function must not take down the whole catalog, so it is
 skipped and the rest is built, and its name is listed under
-`x-moodle-skipped-functions`. This is not hypothetical: a stock Moodle 4.5
-has one.
+`x-moodle-skipped-functions`.

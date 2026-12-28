@@ -49,7 +49,6 @@ use core_external\external_description;
  * docblock for why that keeps this off any live request path.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

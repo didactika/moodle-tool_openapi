@@ -1,4 +1,8 @@
-# The viewer
+---
+title: The viewer
+summary: "Browse the catalog and send real requests with Try it out."
+order: 30
+---
 
 **Documentation → Open the interactive viewer.**
 
@@ -10,7 +14,7 @@ browses the document and, with web services enabled, sends real requests.
 Only `tool/openapi:manage`. The viewer loads the document through the
 plugin's own admin-only endpoint, not through
 `admin/tool/openapi/openapi.php`, so it works with every
-[access method](access-control.md) switched off. Those methods decide who may
+[access method](page:concepts/access-control) switched off. Those methods decide who may
 read the catalog from outside; they have nothing to do with whether an
 administrator can look at it here.
 
@@ -20,12 +24,12 @@ access.
 
 ## Finding a function
 
-A stock site exposes around 750 operations, so the grouping is what makes it
+A stock site exposes close to 800 operations, so the grouping is what makes it
 usable. Operations are grouped by the plugin that registered them
 (`mod_quiz`, `tool_dataprivacy`) and core's own are grouped by subsystem
 (`core_user`, `core_course`, `core_group`) rather than collapsed into one
 enormous `moodle` group. The reasoning is in
-[openapi-document.md](openapi-document.md#grouping).
+[openapi-document.md](page:concepts/openapi-document#grouping).
 
 Everything starts collapsed. Expand a group, then an operation, to see its
 parameters, its return shape, the capabilities it requires and whether it is
@@ -53,8 +57,8 @@ not grant anything.
 
 Swagger UI adds it to every request as `?wstoken=`. There is no
 `wsfunction` field: the viewer takes it from the operation's path. And
-`moodlewsrestformat` defaults to `json`. Without that last one Moodle
-answers in XML.
+`moodlewsrestformat` comes preselected as `json`. Without that last one
+Moodle answers in XML.
 
 ### Why the URL in the request is not the URL in the path
 
@@ -76,7 +80,9 @@ viewer rebuilds the body from the values you typed, in Moodle's bracket
 syntax: an array field's items become `name[0]`, `name[1]`; an object field
 takes JSON (`{"ids": [2, 3]}` becomes `options[ids][0]=2&options[ids][1]=3`);
 booleans are sent as `1`/`0`. An empty field, or a `null` inside the JSON,
-is left out, so Moodle applies the parameter's default.
+is left out, so Moodle applies the parameter's default. A parameter that
+also accepts null shows a text box even when it is a boolean: type `true`,
+`false`, `1` or `0`.
 
 ### The RESTful switch
 
@@ -84,7 +90,7 @@ When Catalyst's
 [webservice_restful](https://github.com/catalyst/moodle-webservice_restful)
 is installed, a **REST / RESTful** switch sits above the catalog. RESTful
 loads the `?protocol=restful` document (see
-[openapi-document.md](openapi-document.md#the-restful-protocol)) and Try it
+[openapi-document.md](page:concepts/openapi-document#the-restful-protocol)) and Try it
 out sends what that document describes, untouched: `POST
 /webservice/restful/server.php/<function>`, the token from Authorize in the
 `Authorization` header, and the body as JSON, typed into the editor as is.

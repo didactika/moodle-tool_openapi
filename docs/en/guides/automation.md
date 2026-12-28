@@ -1,4 +1,8 @@
-# Automation
+---
+title: Automation
+summary: "Pull the document from a pipeline or the command line."
+order: 40
+---
 
 Pulling the document from a pipeline: keeping a snapshot under version
 control, generating clients, or checking that an upgrade did not change the
@@ -6,7 +10,7 @@ API surface underneath you.
 
 ## Fetching it
 
-Issue a [token](tokens.md), store it as a pipeline secret, and:
+Issue a [token](page:guides/tokens), store it as a pipeline secret, and:
 
 ```console
 curl -fsS \
@@ -65,7 +69,7 @@ exits non-zero, so a pipeline fails instead of committing an error.
 
 ## Three things that will bite you
 
-**Size.** The full catalog is around 10 MB of JSON or 5 MB of YAML. Committed
+**Size.** The full catalog is around 11 MB of JSON or 5.5 MB of YAML. Committed
 daily, that is a repository nobody can clone within a year. Narrow it with
 `?service=<shortname>` to what you actually consume, or publish it as a
 release asset instead of committing it.
@@ -90,7 +94,7 @@ normalised copy, not on the raw bytes.
 A client generated from the default document cannot call Moodle as is: core's
 REST protocol wants one URL and a PHP-bracket form body. With
 `webservice_restful` installed, generate from `?protocol=restful` instead, see
-[openapi-document.md](openapi-document.md#the-restful-protocol).
+[openapi-document.md](page:concepts/openapi-document#the-restful-protocol).
 
 If a generator rejects the document, try `?version=3.0` first: plenty of
 tooling still cannot read OpenAPI 3.1, and the plugin emits a 3.0 rendering of

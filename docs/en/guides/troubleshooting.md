@@ -1,4 +1,8 @@
-# Troubleshooting
+---
+title: Troubleshooting
+summary: "Failures that look like plugin bugs and are not."
+order: 50
+---
 
 Failures that look like plugin bugs and are not, each with the check that
 tells them apart.
@@ -107,7 +111,7 @@ cache** on the Documentation page.
 **Is it one Moodle cannot introspect?** A function whose implementation class
 does not load is skipped so that one broken registration does not take down
 the whole catalog, and listed under `x-moodle-skipped-functions` at the
-document root. A stock Moodle 4.5 has at least one.
+document root.
 
 **Is your scope narrower than you think?** A token or IP rule restricted to a
 list of functions returns only those.

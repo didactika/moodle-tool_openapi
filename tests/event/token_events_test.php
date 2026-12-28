@@ -24,7 +24,6 @@ namespace tool_openapi\event;
  * never carry -- is worth pinning down.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \tool_openapi\event\token_created
