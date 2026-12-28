@@ -34,7 +34,7 @@ Diseño: [README](../../../design/use-cases/compareDocuments/README.md)
 | Lo que rompe una petición | RN-019 | `tests/local/document_comparator_test.php:100` | pasa |
 | Lo que rompe una respuesta | RN-019 | `tests/local/document_comparator_test.php:134` | pasa |
 | Los tres formatos | flujo principal | `tests/local/comparison_report_test.php:45` | pasa |
-| Documentos que no se pueden comparar | A1 | `tests/local/document_comparator_test.php:197` | pasa |
-| Ficheros que no son documentos | A1 | `tests/local/document_comparator_test.php:214` | pasa |
+| Documentos que no se pueden comparar | A1 | `tests/local/document_comparator_test.php:235` | pasa |
+| Ficheros que no son documentos | A1 | `tests/local/document_comparator_test.php:252` | pasa |
 | Cómo termina la orden | A2 | `tests/local/comparison_report_test.php:31` | pasa |
 | Sin prueba automática | la propia orden `cli/compare.php` |  | sin ejecutar |

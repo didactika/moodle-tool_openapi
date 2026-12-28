@@ -66,7 +66,7 @@ How it is done: [Automation](page:guides/automation).
 
 | ID | Rule |
 | --- | --- |
-| RN-019 | A change breaks a client when a request that was valid may be refused, or when the answer may lack something it promised. Breaking: an operation or a parameter that is gone, a parameter that becomes required, a value that a request no longer accepts, a key of the answer that is gone or no longer certain, a type that accepts less in the request or gives more in the answer. |
+| RN-019 | A change breaks a client when a request that was valid may be refused, or when the answer may lack something it promised. Breaking: an operation or a parameter that is gone, a parameter or a request body that becomes required, a value that a request no longer accepts, a key of the answer that is gone or no longer certain, a new value in an answer limited to a list of values, an answer that stops being limited to one, a type that accepts less in the request or gives more in the answer. |
 
 ## Specification
 

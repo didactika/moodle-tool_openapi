@@ -24,7 +24,7 @@ Análisis: [README](../../../analysis/use-cases/readDocument/README.md)
 | `session_gate::authorize` | método | `classes/access/session_gate.php:58` |
 | `ip_gate::authorize` | método | `classes/access/ip_gate.php:52` |
 | `token_gate::authorize` | método | `classes/access/token_gate.php:47` |
-| `wstoken_gate::authorize` | método | `classes/access/wstoken_gate.php:54` |
+| `wstoken_gate::authorize` | método | `classes/access/wstoken_gate.php:56` |
 | `api_access::refusal` | método | `classes/access/api_access.php:40` |
 | `document_cache::get` | método | `classes/local/document_cache.php:45` |
 | `service_filter::filter` | método | `classes/generator/service_filter.php:43` |

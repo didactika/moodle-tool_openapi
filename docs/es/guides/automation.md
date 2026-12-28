@@ -68,8 +68,8 @@ php admin/tool/openapi/cli/compare.php --from=antes.json --to=despues.json --for
 ```
 
 Lee dos documentos JSON generados por este plugin, ambos 3.1 o ambos 3.0, y enumera lo que notaría un cliente hecho contra
-el primero: operaciones eliminadas o nuevas; parámetros y campos del cuerpo eliminados o que pasan a ser obligatorios;
-tipos cambiados; claves de respuesta que dejan de estar garantizadas, y valores de enumeración perdidos. Cada cambio se
+el primero: operaciones eliminadas o nuevas; parámetros y campos del cuerpo eliminados o que pasan a ser obligatorios; cuerpos que pasan a ser obligatorios;
+tipos cambiados; claves de respuesta que dejan de estar garantizadas, y valores de enumeración perdidos, o nuevos en una respuesta. Cada cambio se
 marca como incompatible o no según su sentido: una petición se rompe cuando el servidor admite menos o exige más, una
 respuesta cuando el cliente puede recibir algo que no se le prometió.
 

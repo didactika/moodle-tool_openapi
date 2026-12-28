@@ -37,12 +37,13 @@ final class wstoken_gate_test extends \advanced_testcase {
      * Creates an external_services row wired to one function.
      *
      * @param int $enabled
+     * @param array $fields Further columns of external_services.
      * @return int The service id.
      */
-    private function create_service(int $enabled = 1): int {
+    private function create_service(int $enabled = 1, array $fields = []): int {
         global $DB;
 
-        $serviceid = $DB->insert_record('external_services', (object) [
+        $serviceid = $DB->insert_record('external_services', (object) ($fields + [
             'name' => 'svc',
             'shortname' => 'svc',
             'enabled' => $enabled,
@@ -50,7 +51,7 @@ final class wstoken_gate_test extends \advanced_testcase {
             'downloadfiles' => 0,
             'uploadfiles' => 0,
             'timecreated' => time(),
-        ]);
+        ]));
         $DB->insert_record('external_services_functions', (object) [
             'externalserviceid' => $serviceid,
             'functionname' => 'core_course_get_courses',
@@ -65,11 +66,12 @@ final class wstoken_gate_test extends \advanced_testcase {
      * @param int $serviceid
      * @param string $token
      * @param int|null $validuntil
+     * @param array $fields Further columns of external_tokens.
      */
-    private function create_token(int $serviceid, string $token, ?int $validuntil = null): void {
+    private function create_token(int $serviceid, string $token, ?int $validuntil = null, array $fields = []): void {
         global $DB;
 
-        $DB->insert_record('external_tokens', (object) [
+        $DB->insert_record('external_tokens', (object) ($fields + [
             'token' => $token,
             'tokentype' => 0,
             'userid' => get_admin()->id,
@@ -78,7 +80,39 @@ final class wstoken_gate_test extends \advanced_testcase {
             'creatorid' => get_admin()->id,
             'validuntil' => $validuntil,
             'timecreated' => time(),
-        ]);
+        ]));
+    }
+
+    /**
+     * Sends a token of the given user for a service, and says whether the gate accepts it.
+     *
+     * @param int $userid
+     * @param array $service Further columns of external_services.
+     * @param array $token Further columns of external_tokens.
+     * @return bool
+     */
+    private function accepts(int $userid, array $service = [], array $token = []): bool {
+        $serviceid = $this->create_service(1, $service);
+        $this->create_token($serviceid, 'checkedtoken123', null, $token + ['userid' => $userid]);
+        $_GET['wstoken'] = 'checkedtoken123';
+
+        return (new wstoken_gate())->authorize(null) !== null;
+    }
+
+    /**
+     * Puts the user on the allowed users list of the service of the last token.
+     *
+     * @param int $userid
+     * @param array $fields validuntil and iprestriction.
+     */
+    private function allow_user(int $userid, array $fields = []): void {
+        global $DB;
+
+        $DB->insert_record('external_services_users', (object) ($fields + [
+            'externalserviceid' => $DB->get_field('external_tokens', 'externalserviceid', ['token' => 'checkedtoken123']),
+            'userid' => $userid,
+            'timecreated' => time(),
+        ]));
     }
 
     /**
@@ -136,6 +170,138 @@ final class wstoken_gate_test extends \advanced_testcase {
         $this->create_token($serviceid, 'validtoken123');
         $_GET['wstoken'] = 'validtoken123';
 
+        $this->assertNull((new wstoken_gate())->authorize(null));
+    }
+
+    /**
+     * A token restricted to addresses is only accepted from them.
+     */
+    public function test_ip_restriction_of_the_token(): void {
+        $this->resetAfterTest();
+        $_SERVER['REMOTE_ADDR'] = '192.0.2.10';
+        $userid = (int) $this->getDataGenerator()->create_user()->id;
+
+        $this->assertTrue($this->accepts($userid, [], ['iprestriction' => '192.0.2.0/24']));
+
+        $_SERVER['REMOTE_ADDR'] = '198.51.100.7';
+        $this->assertNull((new wstoken_gate())->authorize(null));
+    }
+
+    /**
+     * A token bound to a session that is gone does not authorize, and is not deleted nor logged.
+     */
+    public function test_token_of_a_missing_session_does_not_authorize(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $userid = (int) $this->getDataGenerator()->create_user()->id;
+        $sink = $this->redirectEvents();
+
+        $this->assertFalse($this->accepts($userid, [], ['sid' => 'nosuchsession']));
+
+        $this->assertTrue($DB->record_exists('external_tokens', ['token' => 'checkedtoken123']));
+        $this->assertSame([], $sink->get_events());
+        $sink->close();
+    }
+
+    /**
+     * The token of a user whose account core refuses does not authorize.
+     */
+    public function test_refused_account_does_not_authorize(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $userid = (int) $this->getDataGenerator()->create_user()->id;
+        $this->assertTrue($this->accepts($userid));
+
+        foreach (['deleted' => 1, 'confirmed' => 0, 'suspended' => 1, 'auth' => 'nologin'] as $field => $value) {
+            $original = $DB->get_field('user', $field, ['id' => $userid]);
+            $DB->set_field('user', $field, $value, ['id' => $userid]);
+
+            $this->assertNull((new wstoken_gate())->authorize(null), $field);
+
+            $DB->set_field('user', $field, $original, ['id' => $userid]);
+        }
+
+        $DB->delete_records('user', ['id' => $userid]);
+        $this->assertNull((new wstoken_gate())->authorize(null));
+    }
+
+    /**
+     * The token of a user whose password has expired does not authorize.
+     */
+    public function test_expired_password_does_not_authorize(): void {
+        $this->resetAfterTest();
+        $userid = (int) $this->getDataGenerator()->create_user()->id;
+        set_config('expiration', 1, 'auth_manual');
+        set_config('expirationtime', 30, 'auth_manual');
+        $this->assertTrue($this->accepts($userid));
+
+        set_user_preference('auth_manual_passwordupdatetime', time() - 60 * DAYSECS, $userid);
+
+        $this->assertNull((new wstoken_gate())->authorize(null));
+    }
+
+    /**
+     * In maintenance mode only a user with maintenance access is accepted.
+     */
+    public function test_maintenance_mode(): void {
+        $this->resetAfterTest();
+        $userid = (int) $this->getDataGenerator()->create_user()->id;
+        set_config('maintenance_enabled', 1);
+
+        $this->assertFalse($this->accepts($userid));
+
+        unset($_GET['wstoken']);
+        $this->create_token($this->create_service(), 'admintoken123');
+        $_GET['wstoken'] = 'admintoken123';
+        $this->assertNotNull((new wstoken_gate())->authorize(null));
+    }
+
+    /**
+     * The capability a service requires is asked of the token's user.
+     */
+    public function test_required_capability_of_the_service(): void {
+        $this->resetAfterTest();
+        $userid = (int) $this->getDataGenerator()->create_user()->id;
+
+        $this->assertFalse($this->accepts($userid, ['requiredcapability' => 'moodle/site:config']));
+
+        set_config('siteadmins', get_config('core', 'siteadmins') . ',' . $userid);
+        $this->assertNotNull((new wstoken_gate())->authorize(null));
+    }
+
+    /**
+     * A restricted service only accepts a listed user.
+     */
+    public function test_restricted_service_needs_the_user_on_its_list(): void {
+        $this->resetAfterTest();
+        $userid = (int) $this->getDataGenerator()->create_user()->id;
+
+        $this->assertFalse($this->accepts($userid, ['restrictedusers' => 1]));
+
+        $this->allow_user($userid);
+        $this->assertNotNull((new wstoken_gate())->authorize(null));
+    }
+
+    /**
+     * The expiry date and the address restriction of a listed user are respected.
+     */
+    public function test_restricted_service_conditions_of_the_listed_user(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $_SERVER['REMOTE_ADDR'] = '192.0.2.10';
+        $userid = (int) $this->getDataGenerator()->create_user()->id;
+        $this->assertFalse($this->accepts($userid, ['restrictedusers' => 1]));
+        $this->allow_user($userid, ['validuntil' => time() + HOURSECS, 'iprestriction' => '192.0.2.0/24']);
+        $this->assertNotNull((new wstoken_gate())->authorize(null));
+
+        $DB->set_field('external_services_users', 'validuntil', time() - HOURSECS, ['userid' => $userid]);
+        $this->assertNull((new wstoken_gate())->authorize(null));
+
+        $DB->set_field('external_services_users', 'validuntil', 0, ['userid' => $userid]);
+        $_SERVER['REMOTE_ADDR'] = '198.51.100.7';
         $this->assertNull((new wstoken_gate())->authorize(null));
     }
 }

@@ -24,7 +24,7 @@ Design: [README](../../../design/use-cases/readDocument/README.md)
 | `session_gate::authorize` | method | `classes/access/session_gate.php:58` | yes |
 | `ip_gate::authorize` | method | `classes/access/ip_gate.php:52` | yes |
 | `token_gate::authorize` | method | `classes/access/token_gate.php:47` | yes |
-| `wstoken_gate::authorize` | method | `classes/access/wstoken_gate.php:54` | yes |
+| `wstoken_gate::authorize` | method | `classes/access/wstoken_gate.php:56` | yes |
 | `api_access::refusal` | method | `classes/access/api_access.php:40` | yes |
 | `document_cache::get` | method | `classes/local/document_cache.php:45` | yes |
 | `service_filter::filter` | method | `classes/generator/service_filter.php:43` | yes |
@@ -46,8 +46,8 @@ Design: [README](../../../design/use-cases/readDocument/README.md)
 | A rule gives its scope | RN-003 | `tests/access/ip_gate_test.php:84` | passing |
 | A token gives its scope and keeps its use | RN-004 | `tests/access/token_gate_test.php:99` | passing |
 | A token used from another address | A2, RN-004 | `tests/access/token_gate_test.php:143` | passing |
-| A web service token gives its service | RN-005 | `tests/access/wstoken_gate_test.php:106` | passing |
-| A web service token that expired | A2, RN-005 | `tests/access/wstoken_gate_test.php:121` | passing |
+| A web service token gives its service | RN-005 | `tests/access/wstoken_gate_test.php:140` | passing |
+| A web service token that expired | A2, RN-005 | `tests/access/wstoken_gate_test.php:155` | passing |
 | The routes with a limited scope | A3, RN-007 | `tests/access/api_access_test.php:38` | passing |
 | The document of a service | RN-006 | `tests/generator/service_filter_test.php:58` | passing |
 | A service that does not exist | A4 | `tests/generator/service_filter_test.php:102` | passing |

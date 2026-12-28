@@ -24,7 +24,7 @@ Diseño: [README](../../../design/use-cases/readDocument/README.md)
 | `session_gate::authorize` | método | `classes/access/session_gate.php:58` | sí |
 | `ip_gate::authorize` | método | `classes/access/ip_gate.php:52` | sí |
 | `token_gate::authorize` | método | `classes/access/token_gate.php:47` | sí |
-| `wstoken_gate::authorize` | método | `classes/access/wstoken_gate.php:54` | sí |
+| `wstoken_gate::authorize` | método | `classes/access/wstoken_gate.php:56` | sí |
 | `api_access::refusal` | método | `classes/access/api_access.php:40` | sí |
 | `document_cache::get` | método | `classes/local/document_cache.php:45` | sí |
 | `service_filter::filter` | método | `classes/generator/service_filter.php:43` | sí |
@@ -46,8 +46,8 @@ Diseño: [README](../../../design/use-cases/readDocument/README.md)
 | Una regla da su alcance | RN-003 | `tests/access/ip_gate_test.php:84` | pasa |
 | Un token da su alcance y conserva su uso | RN-004 | `tests/access/token_gate_test.php:99` | pasa |
 | Un token usado desde otra dirección | A2, RN-004 | `tests/access/token_gate_test.php:143` | pasa |
-| Un token de servicio web da su servicio | RN-005 | `tests/access/wstoken_gate_test.php:106` | pasa |
-| Un token de servicio web caducado | A2, RN-005 | `tests/access/wstoken_gate_test.php:121` | pasa |
+| Un token de servicio web da su servicio | RN-005 | `tests/access/wstoken_gate_test.php:140` | pasa |
+| Un token de servicio web caducado | A2, RN-005 | `tests/access/wstoken_gate_test.php:155` | pasa |
 | Las rutas con un alcance limitado | A3, RN-007 | `tests/access/api_access_test.php:38` | pasa |
 | El documento de un servicio | RN-006 | `tests/generator/service_filter_test.php:58` | pasa |
 | Un servicio que no existe | A4 | `tests/generator/service_filter_test.php:102` | pasa |

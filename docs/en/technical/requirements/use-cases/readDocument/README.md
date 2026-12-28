@@ -75,7 +75,7 @@ How it is done: [Address and parameters](page:reference/endpoint), [Access contr
 | RN-002 | A session reads everything with `tool/openapi:viewfullcatalog`. With only `tool/openapi:view` it reads one service, which the request must name. The guest user is never accepted. |
 | RN-003 | Only the enabled IP rules count, in the order in which they were created. The first one that contains the address gives the scope. |
 | RN-004 | A token travels in the header `Authorization: Bearer`, never in the address. If it is limited to some addresses, it is only accepted from them. Each time it is accepted, the time of its last use is kept. |
-| RN-005 | A web service token of Moodle, in `wstoken`, reads the functions of its service, while it has not expired and the service is enabled. No other condition of the token is checked (Q-005). |
+| RN-005 | A web service token of Moodle, in `wstoken`, reads the functions of its service, while the token has not expired, accepts the address of the request and, if bound to a session, that session is alive; its user is confirmed, not deleted nor suspended, may log in and has a password that has not expired; the service is enabled and admits that user; and maintenance mode, if on, lets that user in. |
 | RN-006 | What a reader receives is what is in the service asked for and in their scope at the same time. The groups and the functions left out are narrowed too. |
 | RN-007 | The routes of Moodle are only for a scope without limits, and never together with a service. |
 | RN-008 | A refused reader is not told which method failed nor why. |

@@ -75,7 +75,7 @@ Cómo se hace: [Dirección y parámetros](page:reference/endpoint), [Control de 
 | RN-002 | Una sesión lo lee todo con `tool/openapi:viewfullcatalog`. Solo con `tool/openapi:view` lee un servicio, que la petición debe nombrar. El usuario invitado nunca se acepta. |
 | RN-003 | Solo cuentan las reglas de IP activadas, en el orden en que se crearon. La primera que contiene la dirección da el alcance. |
 | RN-004 | Un token viaja en la cabecera `Authorization: Bearer`, nunca en la dirección. Si está limitado a unas direcciones, solo se acepta desde ellas. Cada vez que se acepta, se guarda la hora de su último uso. |
-| RN-005 | Un token de servicio web de Moodle, en `wstoken`, lee las funciones de su servicio, mientras no haya caducado y el servicio esté habilitado. No se comprueba ninguna otra condición del token (Q-005). |
+| RN-005 | Un token de servicio web de Moodle, en `wstoken`, lee las funciones de su servicio, mientras el token no haya caducado, admita la dirección de la petición y, si está ligado a una sesión, esta siga abierta; su usuario esté confirmado, no esté eliminado ni suspendido, pueda entrar y su contraseña no haya caducado; el servicio esté habilitado y admita a ese usuario; y el modo de mantenimiento, si está activado, le deje entrar. |
 | RN-006 | Un lector recibe lo que está a la vez en el servicio pedido y en su alcance. También se reducen los grupos y las funciones que quedan fuera. |
 | RN-007 | Las rutas de Moodle son solo para un alcance sin límites, y nunca junto con un servicio. |
 | RN-008 | A un lector rechazado no se le dice qué método falló ni por qué. |

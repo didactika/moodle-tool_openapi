@@ -58,7 +58,9 @@ if ($confirm && confirm_sesskey()) {
     ]);
     // Required before the observers run: the row is already gone, so
     // get_record_snapshot() has nothing left to read without this.
-    $event->add_record_snapshot('tool_openapi_tokens', $token);
+    $snapshot = clone $token;
+    $snapshot->tokenhash = '';
+    $event->add_record_snapshot('tool_openapi_tokens', $snapshot);
     $event->trigger();
 
     redirect(

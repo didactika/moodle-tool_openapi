@@ -26,7 +26,7 @@ namespace tool_openapi\local;
  * starts demanding something it may not send; a response breaks when a client may receive
  * something it was not promised before.
  *
- * Parameters are named location:name, request body fields body.name, response fields
+ * Parameters are named location:name, the request body body, its fields body.name, response fields
  * status.name; [] stands for the items of a list and {} for the values of a map.
  *
  * @package    tool_openapi
@@ -167,6 +167,13 @@ final class document_comparator {
             ''
         );
 
+        $oldrequest = $old['operation']['requestBody'] ?? null;
+        $newrequest = $new['operation']['requestBody'] ?? null;
+        if (!$this->body_required($this->from, $oldrequest) && $this->body_required($this->to, $newrequest)) {
+            $detail = $oldrequest === null ? '' : 'was optional';
+            $this->add('request', 'parameter-added-required', 'body', true, $detail);
+        }
+
         $oldbody = $this->body($this->from, $old['operation']['requestBody'] ?? null);
         $newbody = $this->body($this->to, $new['operation']['requestBody'] ?? null);
         if ($oldbody !== null && $newbody !== null) {
@@ -176,6 +183,17 @@ final class document_comparator {
         } else if ($newbody !== null) {
             $this->compare_properties(self::node(), $newbody, 'body.');
         }
+    }
+
+    /**
+     * Whether a request body has to be sent.
+     *
+     * @param array $document
+     * @param mixed $body A request body object, a reference to one, or null.
+     * @return bool
+     */
+    private function body_required(array $document, mixed $body): bool {
+        return !empty(self::dereference($document, $body ?? [])['required']);
     }
 
     /**
@@ -351,7 +369,7 @@ final class document_comparator {
     }
 
     /**
-     * Enum values that disappeared, or an enum where there was none in a request.
+     * Values that a request no longer accepts, and values that a response may newly give.
      *
      * @param string[]|null $old JSON encoded values, null when unrestricted.
      * @param string[]|null $new
@@ -359,20 +377,27 @@ final class document_comparator {
      * @param string $subject
      */
     private function compare_enums(?array $old, ?array $new, string $direction, string $subject): void {
-        if ($new === null) {
+        $request = $direction === 'request';
+        if ($old === null) {
+            if ($request && $new !== null) {
+                $this->add($direction, 'enum-values-lost', $subject, true, 'now only ' . implode(', ', $new));
+            }
             return;
         }
-
-        if ($old === null) {
-            if ($direction === 'request') {
-                $this->add($direction, 'enum-values-lost', $subject, true, 'now only ' . implode(', ', $new));
+        if ($new === null) {
+            if (!$request) {
+                $this->add($direction, 'enum-values-added', $subject, true, 'now any value');
             }
             return;
         }
 
         $lost = array_diff($old, $new);
         if ($lost !== []) {
-            $this->add($direction, 'enum-values-lost', $subject, $direction === 'request', implode(', ', $lost));
+            $this->add($direction, 'enum-values-lost', $subject, $request, implode(', ', $lost));
+        }
+        $gained = array_diff($new, $old);
+        if (!$request && $gained !== []) {
+            $this->add($direction, 'enum-values-added', $subject, true, implode(', ', $gained));
         }
     }
 

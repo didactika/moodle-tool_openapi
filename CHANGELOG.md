@@ -49,6 +49,9 @@ changed. The requests Moodle receives are the same.
   could not be introspected, instead of dropping them silently.
 - Core's warning and file items are shared as `components/schemas/Warning`
   and `File` where a function uses them unchanged.
+- The comparison reports as breaking the new values an answer may give, an
+  answer that stops being limited to a list of values, and a request body that
+  becomes required.
 
 ### Changed
 
@@ -98,6 +101,11 @@ changed. The requests Moodle receives are the same.
 - A document narrowed by `?service=` or by the caller's scope declares only
   the tags its operations use, instead of every group on the site.
 - Blank lines in descriptions are kept as paragraph breaks.
+- A web service token that Moodle would refuse no longer opens the document:
+  its address restriction and session, the state of its user, maintenance mode
+  and the required capability and allowed users of its service are checked.
+- The `token_deleted` event no longer carries the hash of the token in its
+  record snapshot.
 - A result structure with no required key is documented as an object or an
   empty list, which is what Moodle returns when there is nothing in it.
 - The viewer fits a phone screen.

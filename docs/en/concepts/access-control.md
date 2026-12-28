@@ -89,7 +89,7 @@ to read the documentation. It is passed as `?wstoken=<token>`, the same way
 Moodle's own REST endpoint takes it -- not as a `Bearer` header, which is
 this plugin's own tokens.
 
-The token must not have expired, and its service must still be enabled.
+The token, its user and its service must meet every condition that Moodle checks on them when the token is used.
 
 Scope: always exactly that token's service functions, computed live from
 `external_services_functions`. Never the full catalog, not even for an

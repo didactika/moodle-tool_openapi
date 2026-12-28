@@ -74,7 +74,7 @@ Autoriza una petición con un token que el sitio ya emitió para sus servicios w
 uno no necesita un segundo secreto solo para leer la documentación. Se envía como `?wstoken=<token>`, igual que en el
 punto de acceso REST de Moodle, no como cabecera `Bearer`, que es la de los tokens de este plugin.
 
-El token no debe haber caducado y su servicio debe seguir activado.
+El token, su usuario y su servicio deben cumplir todas las condiciones que Moodle comprueba en ellos al usar el token.
 
 Alcance: siempre exactamente las funciones del servicio de ese token, calculadas en el momento a partir de
 `external_services_functions`. Nunca el catálogo completo, ni siquiera con el token de un administrador.

@@ -66,7 +66,7 @@ Cómo se hace: [Automatización](page:guides/automation).
 
 | ID | Regla |
 | --- | --- |
-| RN-019 | Un cambio rompe un cliente cuando una petición que era válida puede rechazarse, o cuando a la respuesta puede faltarle algo que prometía. Rompen: una operación o un parámetro que desaparece, un parámetro que pasa a ser obligatorio, un valor que una petición ya no admite, una clave de la respuesta que desaparece o deja de ser segura, un tipo que admite menos en la petición o da más en la respuesta. |
+| RN-019 | Un cambio rompe un cliente cuando una petición que era válida puede rechazarse, o cuando a la respuesta puede faltarle algo que prometía. Rompen: una operación o un parámetro que desaparece, un parámetro o un cuerpo de petición que pasa a ser obligatorio, un valor que una petición ya no admite, una clave de la respuesta que desaparece o deja de ser segura, un valor nuevo en una respuesta limitada a una lista de valores, una respuesta que deja de estar limitada a ella, un tipo que admite menos en la petición o da más en la respuesta. |
 
 ## Especificación
 

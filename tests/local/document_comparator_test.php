@@ -156,6 +156,44 @@ final class document_comparator_test extends \advanced_testcase {
     }
 
     /**
+     * New values of a response, or losing its list of values, break; in a request they do not.
+     */
+    public function test_widened_enums(): void {
+        $schema = self::object([
+            'more' => ['type' => 'string', 'enum' => ['a']],
+            'open' => ['type' => 'string', 'enum' => ['a']],
+        ]);
+        $wider = self::object([
+            'more' => ['type' => 'string', 'enum' => ['a', 'b']],
+            'open' => ['type' => 'string'],
+        ]);
+
+        $this->assertSame([
+            'response enum-values-added 200.more 1',
+            'response enum-values-added 200.open 1',
+        ], self::lines(self::document($schema, $schema), self::document($wider, $wider)));
+    }
+
+    /**
+     * A request body that becomes required breaks; one that stops being required does not.
+     */
+    public function test_request_body_becoming_required(): void {
+        $optional = self::document(self::object([]), self::object([]));
+        $explicit = $optional;
+        $explicit['paths']['/f']['post']['requestBody']['required'] = false;
+        $required = $optional;
+        $required['paths']['/f']['post']['requestBody']['required'] = true;
+        $bodiless = $optional;
+        unset($bodiless['paths']['/f']['post']['requestBody']);
+
+        foreach ([$optional, $explicit, $bodiless] as $from) {
+            $this->assertSame(['request parameter-added-required body 1'], self::lines($from, $required));
+        }
+        $this->assertSame([], self::lines($required, $optional));
+        $this->assertSame([], self::lines($required, $required));
+    }
+
+    /**
      * Query parameters and the schemas behind references are compared, and recursion ends.
      */
     public function test_references_and_recursion(): void {
