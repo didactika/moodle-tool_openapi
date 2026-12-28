@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tool_openapi';
-$plugin->version = 2026122801;
+$plugin->version = 2026122802;
 $plugin->requires = 2026100500; // Moodle 5.3.
 $plugin->maturity = MATURITY_STABLE;
 $plugin->release = '2.0.0-m503';

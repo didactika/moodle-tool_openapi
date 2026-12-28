@@ -54,6 +54,8 @@ changed. The requests Moodle receives are the same.
 
 ### Changed
 
+- The administration pages open for whoever holds `tool/openapi:manage`, which
+  managers have by default. They used to need `moodle/site:config` too.
 - `wstoken` is a security scheme (`apiKey` in the query) instead of a
   parameter of every operation: the viewer asks for it once under
   Authorize, and a generated client takes it as auth. The request on the
