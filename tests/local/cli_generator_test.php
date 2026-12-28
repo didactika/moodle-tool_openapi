@@ -130,4 +130,34 @@ final class cli_generator_test extends \advanced_testcase {
         );
         $this->assertStringContainsString('Café/é', cli_generator::encode($doc));
     }
+
+    /**
+     * The combined document carries core's routes, with every server relative to the site.
+     */
+    public function test_generate_both_apis(): void {
+        $this->resetAfterTest();
+
+        $document = cli_generator::generate(null, 'rest', 'all');
+
+        $this->assertArrayHasKey('/core_webservice_get_site_info', $document['paths']);
+        $server = $document['paths']['/user/{user}/preferences']['servers'][0]['url'];
+        $this->assertStringStartsWith('/', $server);
+        $this->assertStringEndsWith('/api/rest/v2', $server);
+    }
+
+    /**
+     * An unknown API, or a service next to core's routes, is refused.
+     */
+    public function test_generate_refuses_bad_api(): void {
+        $this->resetAfterTest();
+
+        foreach ([[null, 'nonsense', 'invalidapi'], ['moodle_mobile_app', 'all', 'servicewithapi']] as [$service, $api, $code]) {
+            try {
+                cli_generator::generate($service, 'rest', $api);
+                $this->fail("{$api} was accepted.");
+            } catch (\moodle_exception $e) {
+                $this->assertSame($code, $e->errorcode);
+            }
+        }
+    }
 }

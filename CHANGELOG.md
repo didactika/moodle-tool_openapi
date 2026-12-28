@@ -7,8 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0-m405] - 2026-12-28
+
+**Regenerate every client built against 1.0.0.** The token is now a security
+scheme instead of a parameter, `wsfunction` is no longer a parameter, errors
+are documented inside the `200` response, and several types and required flags
+changed. The requests Moodle receives are the same.
+
 ### Added
 
+- One document for both APIs: `?api=core|all` on `openapi.php` and the
+  download page, `--api` on `cli/generate.php`, adds the routes of Moodle's
+  router, taken from core's own description of them, each with its own server
+  and security. `classic` stays the default. Only callers with the whole
+  catalog get them: a narrowed scope is answered `403 api_not_allowed`, and
+  `?service=` with them `400 service_not_allowed_with_api`. If core cannot
+  describe its routes, the gap is listed under `x-moodle-skipped-apis`. Schema
+  types core writes as PHP class names become `object`, and 3.0 gets one
+  `example` where core lists several.
+- `x-moodle-replaced-by`, in `?api=all`, on the user preference functions that
+  core's own JavaScript replaced with a route.
+- A Classic / Moodle API / Both switch in the viewer. Try it out calls core's
+  routes with the session and its key.
+- `cli/compare.php` compares two documents and reports what would break a
+  client, as text, JSON or Markdown, with an exit code for pipelines.
 - `cli/generate.php` writes the document from the command line, without a
   request or a token: `--service`, `--protocol` and `--output`, built fresh
   with server URLs relative to the site. An unknown service or protocol

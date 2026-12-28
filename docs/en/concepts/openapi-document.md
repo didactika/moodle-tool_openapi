@@ -147,6 +147,23 @@ validate, which still comes back as `200` with an error body.
 webservice_restful declares support for Moodle 4.2 to 4.5; this document was
 written against its code and checked on Moodle 5.3.
 
+## Moodle's router routes
+
+Since 4.5 Moodle also has a router with its own routes and its own OpenAPI description. `api=core` and `api=all` take
+that description from core's builder, on the server, and keep what it declares. Two things in core's schemas are not
+valid OpenAPI and are adjusted: a type that is a PHP class name (Moodle 5.3) becomes `object`, and in 3.0 a schema's
+`examples` list becomes its first `example`.
+
+- Every core path in `api=all` declares its own `servers`, the router's base (`/api/rest/v2`, under `/r.php` when the web
+  server does not route to it), and every core operation its own `security`, as core declares it: the session cookie and
+  an API key, and OAuth2 where the Moodle release has it.
+- A core component whose name a different classic one already uses gets the suffix `_moodleapi`.
+- `x-moodle-replaced-by` marks `core_user_get_user_preferences` and `core_user_set_user_preferences`, which core's own
+  JavaScript replaced with the preference routes. The routes only reach the preferences of the user making the request,
+  which the extension's `limitation` says.
+- Deprecated web service functions carry `deprecated: true`, as in the classic document.
+- If core's builder is missing or fails, the rest of the document is served and `x-moodle-skipped-apis` lists `core`.
+
 ## Extensions
 
 Each operation carries a few `x-moodle-*` fields that have no OpenAPI

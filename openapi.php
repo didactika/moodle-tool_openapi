@@ -62,6 +62,7 @@ $service = optional_param('service', null, PARAM_ALPHANUMEXT);
 $version = optional_param('version', '3.1', PARAM_RAW_TRIMMED);
 $format = optional_param('format', 'json', PARAM_ALPHA);
 $protocol = optional_param('protocol', 'rest', PARAM_ALPHA);
+$api = optional_param('api', 'classic', PARAM_ALPHA);
 
 if (!in_array($version, ['3.1', '3.0'], true)) {
     tool_openapi_send_error(400, 'invalid_version');
@@ -76,9 +77,20 @@ if (!in_array($protocol, ['rest', 'restful'], true)) {
     exit;
 }
 
+if (!in_array($api, \tool_openapi\generator\api_composer::APIS, true)) {
+    tool_openapi_send_error(400, 'invalid_api');
+    exit;
+}
+
 $scope = \tool_openapi\access\access_checker::default()->authorize($service);
 if ($scope === null) {
     tool_openapi_send_error(403, 'access_denied');
+    exit;
+}
+
+$refusal = \tool_openapi\access\api_access::refusal($api, $scope, $service);
+if ($refusal !== null) {
+    tool_openapi_send_error(...$refusal);
     exit;
 }
 
@@ -97,6 +109,11 @@ $document = $scope->restrict($document);
 
 if ($protocol === 'restful') {
     $document = \tool_openapi\generator\restful_converter::convert($document);
+}
+
+if ($api !== 'classic') {
+    $core = \tool_openapi\local\document_cache::get_core();
+    $document = \tool_openapi\generator\api_composer::compose($document, $api, $core);
 }
 
 if ($version === '3.0') {

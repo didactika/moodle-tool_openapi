@@ -20,6 +20,7 @@ page, and never redirects to a login form.
 | `version` | `3.1`, `3.0` | `3.1` | OpenAPI version to emit |
 | `service` | An external service shortname | — | Narrow to one service |
 | `protocol` | `rest`, `restful` | `rest` | Web service protocol the document targets |
+| `api` | `classic`, `core`, `all` | `classic` | Web service functions, router routes, or both |
 
 `version=3.0` exists because a good deal of tooling still cannot read 3.1.
 What it changes is described in
@@ -33,6 +34,11 @@ protocol instead of core's REST one, see
 `service` is applied **after** authorization and on top of the caller's own
 scope. Asking for a service your scope excludes returns the intersection,
 which may be empty; it is never a way to see more than the scope allows.
+
+`api` chooses what is documented, see
+[openapi-document.md](page:concepts/openapi-document#moodles-router-routes). The routes belong to no external service, so
+`core` and `all` are only served to a caller whose scope is the whole catalog, and cannot be combined with `service`.
+`protocol` applies to the classic operations only.
 
 ## Authentication
 
@@ -64,6 +70,9 @@ Errors are JSON, with a single `error` key:
 | `400` | `{"error":"invalid_format"}` | `format` was not `json` or `yaml` |
 | `400` | `{"error":"invalid_service"}` | No external service has that shortname |
 | `400` | `{"error":"invalid_protocol"}` | `protocol` was not `rest` or `restful` |
+| `400` | `{"error":"invalid_api"}` | `api` was not `classic`, `core` or `all` |
+| `400` | `{"error":"service_not_allowed_with_api"}` | `service` together with `api=core` or `api=all` |
+| `403` | `{"error":"api_not_allowed"}` | Authorized, but limited to a service or a list of functions and asking for `core` or `all` |
 | `403` | `{"error":"access_denied"}` | No enabled method authorized the request |
 
 `access_denied` never says *why*. Whether the method is off, the credential

@@ -159,4 +159,25 @@ final class documentation_page_test extends \advanced_testcase {
             $this->assertSame([], $data['protocols']);
         }
     }
+
+    /**
+     * Each API has its downloads, and the viewer switches between them.
+     */
+    public function test_every_api_is_offered(): void {
+        global $PAGE;
+
+        $this->resetAfterTest();
+
+        $downloads = (new page())->export_for_template($PAGE->get_renderer('core'))['apis'];
+        $this->assertStringNotContainsString('api=', $downloads[0]['jsonurl']);
+        $this->assertStringContainsString('api=core', $downloads[1]['jsonurl']);
+        $this->assertStringContainsString('api=all', $downloads[2]['yamlurl']);
+
+        $data = (new viewer_page('rest', 'core'))->export_for_template($PAGE->get_renderer('core'));
+        $this->assertSame([false, true, false], array_column($data['apis'], 'active'));
+        $this->assertStringContainsString('api=core', $data['specurl']);
+        $this->assertStringEndsWith('/api/rest/v2', $data['coreurl']);
+        $this->assertSame('', $data['tokenhint']);
+        $this->assertNotSame('', $data['corehint']);
+    }
 }

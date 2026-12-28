@@ -113,6 +113,23 @@ un valor de retorno que Moodle no consigue validar, que sigue llegando como `200
 webservice_restful declara compatibilidad con Moodle 4.2 a 4.5; este documento se escribió a partir de su código y se
 comprobó en Moodle 5.3. El visor sigue llamando al protocolo REST del núcleo.
 
+## Las rutas del enrutador de Moodle
+
+Desde la 4.5 Moodle tiene además un enrutador con sus propias rutas y su propia descripción OpenAPI. `api=core` y
+`api=all` toman esa descripción del generador del núcleo, en el servidor, y conservan lo que declara. Se ajustan dos
+cosas de sus esquemas que no son OpenAPI válido: un tipo que es el nombre de una clase PHP (Moodle 5.3) pasa a `object`
+y, en 3.0, la lista `examples` de un esquema pasa a ser su primer `example`.
+
+- Cada ruta del núcleo en `api=all` declara sus propios `servers`, la base del enrutador (`/api/rest/v2`, bajo `/r.php`
+  cuando el servidor web no la redirige), y cada operación del núcleo su propio `security`, tal como lo declara el núcleo:
+  la cookie de sesión y una clave de API, y OAuth2 cuando la versión de Moodle lo tiene.
+- Un componente del núcleo cuyo nombre ya usa otro distinto de la parte clásica recibe el sufijo `_moodleapi`.
+- `x-moodle-replaced-by` marca `core_user_get_user_preferences` y `core_user_set_user_preferences`, que el propio
+  JavaScript del núcleo sustituyó por las rutas de preferencias. Esas rutas solo alcanzan las preferencias de quien hace
+  la petición, como dice el campo `limitation` de la extensión.
+- Las funciones de servicios web obsoletas llevan `deprecated: true`, como en el documento clásico.
+- Si el generador del núcleo no existe o falla, se sirve el resto del documento y `x-moodle-skipped-apis` incluye `core`.
+
 ## Extensiones
 
 Cada operación lleva algunos campos `x-moodle-*` sin equivalente en OpenAPI:

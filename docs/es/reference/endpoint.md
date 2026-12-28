@@ -19,6 +19,7 @@ es para máquinas, nunca dibuja una página ni redirige a un formulario de acces
 | `version` | `3.1`, `3.0` | `3.1` | Versión de OpenAPI que se emite |
 | `service` | Nombre corto de un servicio externo | — | Reducir a un servicio |
 | `protocol` | `rest`, `restful` | `rest` | Protocolo de servicio web al que apunta el documento |
+| `api` | `classic`, `core`, `all` | `classic` | Funciones de servicios web, rutas del enrutador o ambas |
 
 `version=3.0` existe porque muchas herramientas aún no leen 3.1. Lo que cambia se describe en
 [el documento generado](page:concepts/openapi-document#versiones-y-formatos).
@@ -29,6 +30,11 @@ es para máquinas, nunca dibuja una página ni redirige a un formulario de acces
 
 `service` se aplica **después** de la autorización y sobre el alcance de quien llama. Nunca sirve para ver más de lo que
 permite el alcance.
+
+`api` elige qué se documenta, véase
+[el documento generado](page:concepts/openapi-document#las-rutas-del-enrutador-de-moodle). Las rutas no pertenecen a ningún
+servicio externo, así que `core` y `all` solo se sirven a quien tiene como alcance el catálogo completo, y no se combinan
+con `service`. `protocol` solo se aplica a las operaciones clásicas.
 
 ## Autenticación
 
@@ -58,6 +64,9 @@ Los errores son JSON con una sola clave `error`:
 | `400` | `{"error":"invalid_format"}` | `format` no era `json` ni `yaml` |
 | `400` | `{"error":"invalid_service"}` | Ningún servicio externo tiene ese nombre corto |
 | `400` | `{"error":"invalid_protocol"}` | `protocol` no era `rest` ni `restful` |
+| `400` | `{"error":"invalid_api"}` | `api` no era `classic`, `core` ni `all` |
+| `400` | `{"error":"service_not_allowed_with_api"}` | `service` junto con `api=core` o `api=all` |
+| `403` | `{"error":"api_not_allowed"}` | Autorizado, pero limitado a un servicio o a una lista de funciones y pidiendo `core` o `all` |
 | `403` | `{"error":"access_denied"}` | Ningún método activado autorizó la petición |
 
 `access_denied` nunca dice *por qué*. La petición se rechaza antes de mirar `service`, así que tampoco sirve para averiguar

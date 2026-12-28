@@ -45,14 +45,25 @@ class page implements \renderable, \templatable {
             'sesskey' => sesskey(),
         ]);
 
+        $apis = [];
+        foreach (\tool_openapi\generator\api_composer::APIS as $api) {
+            $params = $api === 'classic' ? [] : ['api' => $api];
+            $apis[] = [
+                'label' => get_string('api' . $api, 'tool_openapi'),
+                'jsonurl' => (new \moodle_url($downloadurl, $params + ['format' => 'json']))->out(false),
+                'yamlurl' => (new \moodle_url($downloadurl, $params + ['format' => 'yaml']))->out(false),
+            ];
+        }
+
         return [
+            'apis' => $apis,
             'catalogheading' => get_string('catalogheading', 'tool_openapi'),
             'catalogheadingdesc' => get_string('catalogheading_desc', 'tool_openapi'),
             'cacheheading' => get_string('cacheheading', 'tool_openapi'),
             'cacheheadingdesc' => get_string('cacheheading_desc', 'tool_openapi'),
-            'jsonurl' => (new \moodle_url($downloadurl, ['format' => 'json']))->out(false),
+            'jsonurl' => $apis[0]['jsonurl'],
             'jsonlabel' => get_string('downloadjson', 'tool_openapi'),
-            'yamlurl' => (new \moodle_url($downloadurl, ['format' => 'yaml']))->out(false),
+            'yamlurl' => $apis[0]['yamlurl'],
             'yamllabel' => get_string('downloadyaml', 'tool_openapi'),
             'downloadicon' => $output->pix_icon('t/download', ''),
             'purgeurl' => $purgeurl->out(false),

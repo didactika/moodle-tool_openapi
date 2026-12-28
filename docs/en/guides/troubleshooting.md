@@ -41,6 +41,12 @@ authorizes a request that also names a service: `?service=<shortname>`.
 Without one there is nothing to authorize, because a capability cannot carry
 a function list. `tool/openapi:viewfullcatalog` has no such requirement.
 
+## The endpoint answers `403 {"error":"api_not_allowed"}`
+
+The credential is valid but limited to a service or a list of functions, and the request asks for `api=core` or
+`api=all`. Router routes belong to no external service: use a token or IP rule without restriction, or a session with
+`tool/openapi:viewfullcatalog`.
+
 ## Try it out returns `403` with an empty body
 
 Not this plugin. `webservice/rest/server.php` answers a bare `403` with

@@ -32,6 +32,12 @@ página de Tokens.
 **¿Sesión con solo `tool/openapi:view`?** Esa capacidad solo autoriza una petición que además nombre un servicio:
 `?service=<nombre corto>`. `tool/openapi:viewfullcatalog` no lo exige.
 
+## El punto de acceso responde `403 {"error":"api_not_allowed"}`
+
+La credencial es válida pero está limitada a un servicio o a una lista de funciones, y la petición pide `api=core` o
+`api=all`. Las rutas del enrutador no pertenecen a ningún servicio externo: use un token o una regla de IP sin
+restricción, o una sesión con `tool/openapi:viewfullcatalog`.
+
 ## Try it out devuelve `403` con el cuerpo vacío
 
 No es este plugin. `webservice/rest/server.php` responde un `403` vacío cuando los servicios web o el protocolo REST están
