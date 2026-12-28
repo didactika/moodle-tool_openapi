@@ -20,11 +20,10 @@ namespace tool_openapi\access;
  * Tests for session_gate.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\access\session_gate
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\access\session_gate::class)]
 final class session_gate_test extends \advanced_testcase {
     /**
      * No session at all: this gate does not authorize.

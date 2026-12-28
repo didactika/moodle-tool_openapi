@@ -136,6 +136,17 @@ const retarget = (endpoint, request, getSystem) => {
 };
 
 /**
+ * Keeps Swagger UI's own dark style in step with the colour mode of the site: Boost writes the mode in the
+ * data-bs-theme attribute of the html element, Swagger UI reads the dark-mode class of the same element.
+ */
+const followColourMode = () => {
+    const root = document.documentElement;
+    const apply = () => root.classList.toggle('dark-mode', root.getAttribute('data-bs-theme') === 'dark');
+    apply();
+    new MutationObserver(apply).observe(root, {attributes: true, attributeFilter: ['data-bs-theme']});
+};
+
+/**
  * Renders the catalog into the viewer container.
  *
  * @param {String} specUrl Where to fetch the OpenAPI document from
@@ -150,6 +161,8 @@ export const init = (specUrl, endpoint, elementId, protocol = 'rest') => {
     if (!container || !swaggerUi) {
         return;
     }
+
+    followColourMode();
 
     // The interceptor reads the viewer's own state, so it needs the instance
     // this call returns: hence a getter, only called once a request is sent.

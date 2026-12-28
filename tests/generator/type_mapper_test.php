@@ -34,11 +34,10 @@ use core_external\external_value;
  * the live function version-fragile.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\generator\type_mapper
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\generator\type_mapper::class)]
 final class type_mapper_test extends \basic_testcase {
     /**
      * A null return description maps to null.
@@ -258,5 +257,26 @@ final class type_mapper_test extends \basic_testcase {
         $this->expectException(\coding_exception::class);
         type_mapper::map(new class ('', VALUE_REQUIRED, null, false) extends external_description {
         });
+    }
+
+    /**
+     * Moodle answers [] for a response structure whose keys are all absent,
+     * so such a schema also accepts the empty list. Parameters, and
+     * structures with a required key, stay plain objects.
+     */
+    public function test_response_structure_without_required_keys_may_be_an_empty_list(): void {
+        $optional = new external_single_structure([
+            'message' => new external_value(PARAM_TEXT, '', VALUE_OPTIONAL),
+        ]);
+        $required = new external_single_structure([
+            'message' => new external_value(PARAM_TEXT, ''),
+        ]);
+
+        $response = type_mapper::map($optional, true);
+        $this->assertSame(['object', 'array'], $response['type']);
+        $this->assertSame(0, $response['maxItems']);
+
+        $this->assertSame('object', type_mapper::map($optional)['type']);
+        $this->assertSame('object', type_mapper::map($required, true)['type']);
     }
 }

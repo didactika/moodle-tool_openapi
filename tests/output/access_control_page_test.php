@@ -22,11 +22,10 @@ use tool_openapi\output\access_control\page;
  * Tests for the access control renderable.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\output\access_control\page
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\output\access_control\page::class)]
 final class access_control_page_test extends \advanced_testcase {
     /**
      * All 4 gates are listed, in the order access_checker tries them.

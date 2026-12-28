@@ -31,7 +31,6 @@ require_once($CFG->libdir . '/formslib.php');
  * unlike ip_rule_form which also handles editing an existing row.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

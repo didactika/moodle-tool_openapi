@@ -66,24 +66,24 @@
 
 {{#hasrules}}
     <table class="table table-hover">
-        <caption class="sr-only">{{heading}}</caption>
+        <caption class="visually-hidden">{{heading}}</caption>
         <thead>
             <tr>
                 <th scope="col">{{headers.iprange}}</th>
                 <th scope="col">{{headers.description}}</th>
                 <th scope="col">{{headers.scope}}</th>
                 <th scope="col">{{headers.status}}</th>
-                <th scope="col"><span class="sr-only">{{#str}}actions{{/str}}</span></th>
+                <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
             </tr>
         </thead>
         <tbody>
             {{#rows}}
                 <tr>
-                    <th scope="row" class="font-weight-bold">{{iprange}}</th>
+                    <th scope="row" class="fw-bold">{{iprange}}</th>
                     <td>{{description}}</td>
                     <td>{{scope}}</td>
                     <td>{{status}}</td>
-                    <td class="text-right">{{{actions}}}</td>
+                    <td class="text-end">{{{actions}}}</td>
                 </tr>
             {{/rows}}
         </tbody>

@@ -52,7 +52,6 @@ use core_privacy\local\request\writer;
  * Tokens page, which is a separate, deliberate act.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

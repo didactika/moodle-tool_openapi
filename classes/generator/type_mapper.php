@@ -34,7 +34,6 @@ use core_external\external_warnings;
  * cache -- a live site's webservice traffic never reaches this class.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -162,6 +161,10 @@ final class type_mapper {
      * clean_returnvalue(), so it is always there: required, not defaulted.
      * A missing VALUE_DEFAULT structure is left out, so it stays optional.
      *
+     * A response structure with no required key can come back empty, and
+     * json_encode() writes an empty PHP array as [] rather than {}, so its
+     * schema accepts the empty list too.
+     *
      * @param external_single_structure $description
      * @param bool $response See map().
      * @return array
@@ -189,6 +192,9 @@ final class type_mapper {
         $schema = ['type' => 'object', 'properties' => $properties === [] ? new \stdClass() : $properties];
         if ($required !== []) {
             $schema['required'] = $required;
+        } else if ($response) {
+            $schema['type'] = ['object', 'array'];
+            $schema['maxItems'] = 0;
         }
 
         return $schema;

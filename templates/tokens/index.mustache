@@ -68,7 +68,7 @@
 
 {{#hastokens}}
     <table class="table table-hover">
-        <caption class="sr-only">{{heading}}</caption>
+        <caption class="visually-hidden">{{heading}}</caption>
         <thead>
             <tr>
                 <th scope="col">{{headers.name}}</th>
@@ -76,18 +76,18 @@
                 <th scope="col">{{headers.iprestriction}}</th>
                 <th scope="col">{{headers.created}}</th>
                 <th scope="col">{{headers.lastused}}</th>
-                <th scope="col"><span class="sr-only">{{#str}}actions{{/str}}</span></th>
+                <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
             </tr>
         </thead>
         <tbody>
             {{#rows}}
                 <tr>
-                    <th scope="row" class="font-weight-bold">{{name}}</th>
+                    <th scope="row" class="fw-bold">{{name}}</th>
                     <td>{{scope}}</td>
                     <td>{{iprestriction}}</td>
                     <td>{{created}}</td>
                     <td>{{lastused}}</td>
-                    <td class="text-right">{{{deleteicon}}}</td>
+                    <td class="text-end">{{{deleteicon}}}</td>
                 </tr>
             {{/rows}}
         </tbody>

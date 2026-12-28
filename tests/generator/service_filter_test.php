@@ -20,11 +20,10 @@ namespace tool_openapi\generator;
  * Tests for service_filter.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\generator\service_filter
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\generator\service_filter::class)]
 final class service_filter_test extends \advanced_testcase {
     /**
      * Insert a bare external service and assign it a set of functions.

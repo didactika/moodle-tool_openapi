@@ -23,11 +23,10 @@ namespace tool_openapi\access;
  * setup, which each gate's own test already covers.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\access\access_checker
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\access\access_checker::class)]
 final class access_checker_test extends \basic_testcase {
     /**
      * A gate that is enabled and always authorizes with the given scope.

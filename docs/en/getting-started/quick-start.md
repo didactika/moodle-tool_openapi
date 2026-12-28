@@ -1,14 +1,17 @@
-# Quick start
+---
+title: Quick start
+summary: "From a fresh install to a first authorized request."
+order: 20
+---
 
 From a fresh install to a first authorized request. Five minutes, and you
 need site administrator access.
 
 ## 1. Install
 
-Unpack the plugin into `admin/tool/openapi` — on Moodle 5.x that is
-`public/admin/tool/openapi`, since 5.0 moved the webroot — and visit **Site
+Unpack the plugin into `public/admin/tool/openapi` and visit **Site
 administration → Notifications**. Other install routes are in
-[installation.md](installation.md).
+[installation.md](page:getting-started/installation).
 
 ## 2. Find it
 
@@ -24,8 +27,8 @@ There are two pages, and the tab bar is on both:
 
 You do not need to turn on any access method to see the document yourself.
 Go to **Documentation → Open the interactive viewer**. The pages of this
-plugin answer to the `tool/openapi:manage` capability, not to the access
-methods, so an administrator can always get at the catalog.
+plugin answer to Moodle capabilities, not to the access methods, so an
+administrator can always get at the catalog.
 
 If you only wanted to read the spec, you are done: download it as JSON or
 YAML from the same page.
@@ -51,7 +54,7 @@ Pick the one that matches who is asking:
 | An integration with no Moodle account | Plugin token |
 | An integration that already has a webservice token | Existing webservice token |
 
-The full description of each is in [access-control.md](access-control.md).
+The full description of each is in [access-control.md](page:concepts/access-control).
 
 ## 5. Issue a token
 
@@ -80,7 +83,7 @@ The token goes in the header, never in the query string: a query parameter
 ends up in web server access logs, in proxies and in browser history.
 
 If you get `403 {"error":"access_denied"}`, work through
-[troubleshooting.md](troubleshooting.md) — the usual causes are the method
+[troubleshooting.md](page:guides/troubleshooting) — the usual causes are the method
 still being off, the header not reaching PHP, or an IP restriction on the
 token.
 
@@ -88,11 +91,11 @@ token.
 
 The viewer's **Try it out** sends a real request to Moodle's REST endpoint.
 That needs Moodle's own web services enabled, which is separate from this
-plugin — see [viewer.md](viewer.md). The viewer tells you if they are off.
+plugin — see [viewer.md](page:guides/viewer). The viewer tells you if they are off.
 
 ## Where to go next
 
-- Narrow what an integration can see: [tokens.md](tokens.md).
+- Narrow what an integration can see: [tokens.md](page:guides/tokens).
 - Understand the document you just downloaded:
-  [openapi-document.md](openapi-document.md).
-- Keep a copy up to date automatically: [automation.md](automation.md).
+  [openapi-document.md](page:concepts/openapi-document).
+- Keep a copy up to date automatically: [automation.md](page:guides/automation).

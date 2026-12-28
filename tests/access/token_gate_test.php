@@ -24,11 +24,10 @@ namespace tool_openapi\access;
  * that directly is how these tests simulate the header.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\access\token_gate
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\access\token_gate::class)]
 final class token_gate_test extends \advanced_testcase {
     /**
      * Cleans up the simulated header after each test.

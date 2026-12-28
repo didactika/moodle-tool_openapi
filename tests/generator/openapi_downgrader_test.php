@@ -20,11 +20,10 @@ namespace tool_openapi\generator;
  * Tests for openapi_downgrader.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\generator\openapi_downgrader
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\generator\openapi_downgrader::class)]
 final class openapi_downgrader_test extends \basic_testcase {
     /**
      * Wrap one request body schema in a minimal, otherwise-empty document.
@@ -195,5 +194,20 @@ final class openapi_downgrader_test extends \basic_testcase {
 
         $this->assertArrayNotHasKey('enum', $schema);
         $this->assertSame(['type' => 'string'], $schema['properties']['const']);
+    }
+
+    /**
+     * An object that may come back as an empty list becomes an anyOf, whose
+     * array branch has the items schema 3.0 requires.
+     */
+    public function test_object_or_empty_list_becomes_an_any_of_with_items(): void {
+        $document = $this->document_with_schema(['type' => ['object', 'array'], 'maxItems' => 0]);
+
+        $schema = $this->schema_from(openapi_downgrader::to_3_0($document));
+
+        $this->assertArrayNotHasKey('type', $schema);
+        $this->assertSame(['type' => 'object'], $schema['anyOf'][0]);
+        $this->assertSame('array', $schema['anyOf'][1]['type']);
+        $this->assertEquals(new \stdClass(), $schema['anyOf'][1]['items']);
     }
 }

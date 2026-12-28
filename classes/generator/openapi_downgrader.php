@@ -37,7 +37,6 @@ namespace tool_openapi\generator;
  * schemas.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -100,10 +99,11 @@ final class openapi_downgrader {
 
     /**
      * Rewrite a 3.1 type array. One real type plus "null" becomes that type
-     * with nullable: true. Several real types (PARAM_RAW in a response) have
-     * no 3.0 spelling as a type, so they become an anyOf of single types,
-     * each nullable when null was one of them: 3.0 ignores nullable on a
-     * schema without a type.
+     * with nullable: true. Several real types (PARAM_RAW in a response, or a
+     * structure that may come back as an empty list) have no 3.0 spelling as
+     * a type, so they become an anyOf of single types, each nullable when
+     * null was one of them: 3.0 ignores nullable on a schema without a type.
+     * The array branch carries an empty items schema, which 3.0 requires.
      *
      * @param array $node A schema whose "type" is an array.
      * @return array
@@ -118,7 +118,10 @@ final class openapi_downgrader {
         }
 
         unset($node['type']);
-        $node['anyOf'] = array_map(fn(string $type): array => ['type' => $type] + $nullable, $realtypes);
+        $node['anyOf'] = array_map(
+            fn(string $type): array => ['type' => $type] + ($type === 'array' ? ['items' => new \stdClass()] : []) + $nullable,
+            $realtypes
+        );
         return $node;
     }
 

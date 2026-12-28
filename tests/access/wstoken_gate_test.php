@@ -20,11 +20,10 @@ namespace tool_openapi\access;
  * Tests for wstoken_gate.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\access\wstoken_gate
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\access\wstoken_gate::class)]
 final class wstoken_gate_test extends \advanced_testcase {
     /**
      * Cleans up the simulated request param after each test.

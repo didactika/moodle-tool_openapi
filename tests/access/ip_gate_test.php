@@ -25,11 +25,10 @@ namespace tool_openapi\access;
  * network setup.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\access\ip_gate
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\access\ip_gate::class)]
 final class ip_gate_test extends \advanced_testcase {
     /**
      * Inserts a tool_openapi_ip_rules row.

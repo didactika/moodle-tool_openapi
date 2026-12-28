@@ -20,11 +20,10 @@ namespace tool_openapi\generator;
  * Tests for tag_mapper.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\generator\tag_mapper
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\generator\tag_mapper::class)]
 final class tag_mapper_test extends \basic_testcase {
     /**
      * A function a plugin registered is tagged with that plugin.
@@ -39,8 +38,8 @@ final class tag_mapper_test extends \basic_testcase {
      *
      * @param string $name
      * @param string $expected
-     * @dataProvider core_function_provider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('core_function_provider')]
     public function test_core_function_is_tagged_with_its_subsystem(string $name, string $expected): void {
         $this->assertSame($expected, tag_mapper::for_function('moodle', $name));
     }
