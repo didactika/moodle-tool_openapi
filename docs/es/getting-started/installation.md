@@ -68,14 +68,15 @@ Tres, todas a nivel de sistema y concedidas por defecto a `manager` (gestor):
 
 | Capacidad | Concede |
 | --- | --- |
-| `tool/openapi:manage` | Los conmutadores de los métodos de acceso, las descargas y la purga de la caché; las páginas de administración del plugin, véase abajo |
+| `tool/openapi:manage` | Los conmutadores de los métodos de acceso, las descargas y la purga de la caché; las páginas de administración del plugin |
 | `tool/openapi:view` | Leer la documentación de un servicio con una sesión de Moodle |
 | `tool/openapi:viewfullcatalog` | Leer el catálogo completo con una sesión de Moodle |
 
 Los administradores del sitio se saltan las comprobaciones de capacidades, como en todo Moodle.
 
-Las páginas del plugin solo se registran en la Administración del sitio para quienes además tienen `moodle/site:config`.
-Un gestor que solo tenga `tool/openapi:manage` no puede abrirlas.
+Las páginas del plugin aparecen en la Administración del sitio para quien tenga `tool/openapi:manage`, con o sin
+`moodle/site:config`. Están en Extensiones → Herramientas de administración o, para un gestor sin `moodle/site:config`
+en Moodle 4.5, directamente en Extensiones. Para que los gestores no entren, quite la capacidad al rol.
 
 ## Desinstalar
 

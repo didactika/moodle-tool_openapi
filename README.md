@@ -105,7 +105,7 @@ All capabilities apply in the system context.
 |---|---|---|
 | `tool/openapi:view` | Manager | Read one service at a time through the Moodle session method |
 | `tool/openapi:viewfullcatalog` | Manager | Read the whole catalog through the Moodle session method |
-| `tool/openapi:manage` | Manager | Manage access and download the document. The pages appear in the administration tree only for users who can also change the site configuration |
+| `tool/openapi:manage` | Manager | Manage access and download the document. The pages appear in the administration tree for whoever holds it |
 
 An hourly scheduled task rebuilds the cached document.
 
