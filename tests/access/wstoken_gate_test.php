@@ -253,7 +253,7 @@ final class wstoken_gate_test extends \advanced_testcase {
         $this->assertFalse($this->accepts($userid));
 
         unset($_GET['wstoken']);
-        $this->create_token($this->create_service(), 'admintoken123');
+        $this->create_token($this->create_service(1, ['name' => 'svc2', 'shortname' => 'svc2']), 'admintoken123');
         $_GET['wstoken'] = 'admintoken123';
         $this->assertNotNull((new wstoken_gate())->authorize(null));
     }
