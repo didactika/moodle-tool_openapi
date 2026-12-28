@@ -7,9 +7,11 @@
     "es": "Publica el catálogo de servicios web del sitio como documento OpenAPI, con un visor y con sus propias reglas sobre quién puede leerlo."
   },
   "directory": { "published": "auto", "url": null },
+  "redirects": { "guides/developers/development": "guides/development" },
   "standard": {
-    "actors": ["developers"],
+    "actors": [],
     "paths": { "getting-started/first-steps": "getting-started/quick-start" },
+    "skip": { "guides/automation": "Runs in a terminal or a pipeline and has no screen." },
     "external": ["technical"],
     "brand": "didactika",
     "languages": ["en", "es"],

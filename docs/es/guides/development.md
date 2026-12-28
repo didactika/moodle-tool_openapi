@@ -1,7 +1,7 @@
 ---
 title: Desarrollo
 summary: "Ejecutar las comprobaciones de la integración continua y orientarse en el código."
-order: 10
+order: 45
 ---
 
 ## Ejecutar las comprobaciones

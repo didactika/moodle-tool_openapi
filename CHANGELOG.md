@@ -57,6 +57,8 @@ changed. The requests Moodle receives are the same.
 
 ### Changed
 
+- Turning an access method on or off is written to the configuration changes
+  report of the site.
 - The administration pages open for whoever holds `tool/openapi:manage`, which
   managers have by default. They used to need `moodle/site:config` too.
 - `wstoken` is a security scheme (`apiKey` in the query) instead of a
