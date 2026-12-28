@@ -65,6 +65,9 @@ its own $plugin->release line -- no need to reconcile entries across branches.
 
 ### Added
 
+- `cli/generate.php` writes the document from the command line, without a
+  request or a token: `--service` and `--output`, built fresh with server
+  URLs relative to the site. An unknown service exits non-zero.
 - The viewer's Try it out sends the body in Moodle's bracket syntax, rebuilt
   from the values typed in: arrays as `name[0]`, JSON objects flattened to
   `name[key]`, booleans as `1`/`0`, empty values left out. Swagger UI's own
