@@ -1,4 +1,8 @@
-# Privacy
+---
+title: Privacy
+summary: "The personal data stored, and how it is exported and deleted."
+order: 20
+---
 
 ## What is stored
 

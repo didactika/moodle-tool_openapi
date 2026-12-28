@@ -1,10 +1,14 @@
-# The endpoint
+---
+title: The endpoint
+summary: "Every parameter and response of openapi.php, with examples."
+order: 10
+---
 
 ```
 GET <site>/admin/tool/openapi/openapi.php
 ```
 
-The one URL the [access methods](access-control.md) govern. It returns the
+The one URL the [access methods](page:concepts/access-control) govern. It returns the
 OpenAPI document and nothing else: it is machine-facing, never renders a
 page, and never redirects to a login form.
 
@@ -19,12 +23,12 @@ page, and never redirects to a login form.
 
 `version=3.0` exists because a good deal of tooling still cannot read 3.1.
 What it changes is described in
-[openapi-document.md](openapi-document.md#versions-and-formats).
+[openapi-document.md](page:concepts/openapi-document#versions-and-formats).
 
 `protocol=restful` documents Catalyst's
 [webservice_restful](https://github.com/catalyst/moodle-webservice_restful)
 protocol instead of core's REST one, see
-[openapi-document.md](openapi-document.md#the-restful-protocol).
+[openapi-document.md](page:concepts/openapi-document#the-restful-protocol).
 
 `service` is applied **after** authorization and on top of the caller's own
 scope. Asking for a service your scope excludes returns the intersection,
@@ -89,10 +93,10 @@ curl -fsS -H "Authorization: Bearer $TOKEN" \
 
 ## Size
 
-A stock site exposes around 750 functions. That is roughly **10 MB of JSON**
-or **5 MB of YAML** — measured, not estimated. If you are storing or diffing
+A stock site exposes close to 800 functions. That is roughly **11 MB of JSON**
+or **5.5 MB of YAML**, measured. If you are storing or diffing
 the result, narrow it with `service` first; see
-[automation.md](automation.md).
+[automation.md](page:guides/automation).
 
 ## Cost
 

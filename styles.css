@@ -1,0 +1,15 @@
+/* The viewer fits a phone screen: long names wrap, headers break onto lines and wide tables scroll on their own. */
+#tool_openapi-viewer .swagger-ui .info .link,
+#tool_openapi-viewer .swagger-ui .opblock-tag a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#tool_openapi-viewer .swagger-ui .opblock-section-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+#tool_openapi-viewer .swagger-ui .table-container {
+    overflow-x: auto;
+}

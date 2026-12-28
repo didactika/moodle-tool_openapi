@@ -1,12 +1,20 @@
-# Files excluded from `git archive` output (the release package built by
-# .github/workflows/release.yml). These are development/CI/VCS-only files
-# that should not ship inside the installable plugin zip.
-/.github        export-ignore
-/.gitignore     export-ignore
-/.gitattributes export-ignore
+# Line endings are LF everywhere, and the built AMD modules are generated code.
+* text=auto eol=lf
+amd/build/** linguist-generated=true
 
-# Vendored library files, kept byte-for-byte as shipped upstream: no line
-# ending conversion, so what is checked out on Windows is still what the
-# upstream release contained.
+# Vendored library files, kept byte-for-byte as shipped upstream: no line ending conversion, so what is checked out on
+# Windows is still what the upstream release contained.
 /thirdparty/** -text
 
+# Files excluded from `git archive` output (the release package built by .github/workflows/release.yml): development, CI,
+# VCS and documentation files that should not ship inside the installable plugin ZIP.
+/.github        export-ignore
+/.gitattributes export-ignore
+/.gitignore     export-ignore
+/.phpunit.cache export-ignore
+/CONTRIBUTING.md export-ignore
+/docs           export-ignore
+
+# Translations: they are kept in the repository, but only English is part of the release package.
+/lang/*         export-ignore
+/lang/en        -export-ignore

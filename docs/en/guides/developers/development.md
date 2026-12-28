@@ -1,4 +1,8 @@
-# Development
+---
+title: Development
+summary: "Run the checks CI runs, and find your way around the code."
+order: 10
+---
 
 ## Running the checks CI runs
 
@@ -60,6 +64,7 @@ they keep the bytes upstream shipped and are exempt from all of this.
 checkout with the plugin in place:
 
 ```console
+# public/admin/tool/openapi on Moodle 5.1 and 5.2.
 npx grunt amd --root=admin/tool/openapi
 ```
 
@@ -67,7 +72,8 @@ npx grunt amd --root=admin/tool/openapi
 
 `lang/en/tool_openapi.php` is the source. The plugin also ships Spanish,
 Portuguese, Italian and French; a string added to English and not to those
-leaves them incomplete, and nothing fails to tell you. Keep the four in step,
+leaves them incomplete, and nothing fails to tell you. The release ZIP
+carries English only. Keep the four in step,
 and keep every file alphabetically ordered — phpcs enforces it.
 
 Other languages belong to Moodle's translation system (AMOS) once the plugin
@@ -79,7 +85,10 @@ is listed in the Plugins Directory, and are not kept here.
 | --- | --- |
 | `classes/access/` | The four gates, the scope they return, and the checker that composes them |
 | `classes/generator/` | Turning `external_functions` into the document |
+| `classes/local/` | The document cache, the command line generator and other helpers |
 | `classes/output/` | One renderable per page, each with an `export_for_template()` |
+| `cli/` | `generate.php` |
+| `amd/` | The access method switches and the viewer |
 | `classes/privacy/` | The privacy provider |
 | `pages/` | Admin pages, grouped by feature |
 | `templates/` | Mustache, mirroring `pages/` |

@@ -1,4 +1,8 @@
-# IP rules
+---
+title: IP rules
+summary: "Authorize a network without a credential."
+order: 20
+---
 
 An IP rule authorizes a request **by where it came from, with no credential
 at all**. It is the right tool for a server you control on a fixed address —
@@ -20,7 +24,7 @@ That makes two mistakes worth naming:
 - **Do not list an address you do not control.** An address can be reassigned;
   a rule cannot notice.
 
-If neither of those is comfortably false, issue a [token](tokens.md) instead.
+If neither of those is comfortably false, issue a [token](page:guides/tokens) instead.
 
 ## Creating a rule
 

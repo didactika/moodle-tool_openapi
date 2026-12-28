@@ -1,14 +1,17 @@
-# Tokens
+---
+title: Tokens
+summary: "Issue, restrict and delete plugin tokens."
+order: 10
+---
 
 A token issued by this plugin authorizes reading the OpenAPI document, and
 nothing else. It is not a Moodle webservice token: it cannot call a single
 function. If what you want is an integration that both reads the
 documentation and calls the API, see
-[Existing webservice token](access-control.md#existing-webservice-token)
+[Existing webservice token](page:concepts/access-control#existing-webservice-token)
 instead — one credential is better than two.
 
-**Where:** Access control → the cog on *Plugin token*. The page is also in
-the admin tree under OpenAPI documentation.
+**Where:** Access control → the cog on *Plugin token*.
 
 ## Issuing one
 
@@ -81,4 +84,4 @@ token or its hash.
 ## Privacy
 
 The only personal datum on a token is who issued it. What that means for a
-subject access request or a deletion request is in [privacy.md](privacy.md).
+subject access request or a deletion request is in [privacy.md](page:reference/privacy).

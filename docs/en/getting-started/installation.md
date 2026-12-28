@@ -1,13 +1,20 @@
-# Installation
+---
+title: Installation
+summary: "Requirements, and how to install, update and remove the plugin."
+order: 10
+---
 
 ## Requirements
 
-- **Moodle 4.5 through 5.2.** The authoritative statement is
-  `$plugin->supported` in `version.php`; CI builds its test matrix from that
-  array and from nowhere else.
+- **Moodle 4.5 to 5.2.** For Moodle 5.3, use the `main` branch and its releases.
 - **PHP** as required by your Moodle release. The plugin adds no requirement
   of its own beyond what Moodle already demands.
 - **A database Moodle supports.** CI runs against PostgreSQL and MariaDB.
+
+| Moodle | Branch | Releases |
+|---|---|---|
+| 4.5 to 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
+| 5.3 | `main` | `X.Y.Z-m503` |
 
 No PHP extensions beyond Moodle's own, and no external services: the viewer's
 library is shipped with the plugin rather than loaded from a CDN.
@@ -15,12 +22,11 @@ library is shipped with the plugin rather than loaded from a CDN.
 ## Where it goes
 
 ```
-<moodle>/admin/tool/openapi          Moodle 4.5
-<moodle>/public/admin/tool/openapi   Moodle 5.0 and later
+<moodle>/admin/tool/openapi          Moodle 4.5 and 5.0
+<moodle>/public/admin/tool/openapi   Moodle 5.1 and 5.2
 ```
 
-Moodle 5.0 moved the webroot into `public/`. Installing into the wrong one on
-5.x produces a plugin Moodle never sees.
+Moodle 5.1 moved the webroot into `public/`. Installing into the wrong directory produces a plugin Moodle never sees.
 
 ## Installing
 
@@ -34,7 +40,8 @@ Notifications.
 **From git.**
 
 ```console
-git clone https://github.com/didactika/moodle-tool_openapi.git admin/tool/openapi
+# Moodle 4.5 and 5.0; on 5.1 and 5.2 the target is public/admin/tool/openapi.
+git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-tool_openapi.git admin/tool/openapi
 ```
 
 Then Notifications, or `php admin/cli/upgrade.php` on the server.
@@ -43,7 +50,7 @@ Then Notifications, or `php admin/cli/upgrade.php` on the server.
 
 Nothing is exposed. Every access method is off, and
 `admin/tool/openapi/openapi.php` answers `403` to every caller until an
-administrator turns one on. See [access-control.md](access-control.md).
+administrator turns one on. See [access-control.md](page:concepts/access-control).
 
 The plugin adds one scheduled task, **Regenerate the cached OpenAPI catalog
 document**, which runs hourly. It is not required for correctness — a cache
@@ -66,11 +73,15 @@ Three, all at system level, all granted to `manager` by default:
 
 | Capability | Grants |
 | --- | --- |
-| `tool/openapi:manage` | The plugin's admin pages: access methods, tokens, IP rules, viewer, downloads |
+| `tool/openapi:manage` | The access method switches, the downloads and the cache purge; the plugin's admin pages, see below |
 | `tool/openapi:view` | Reading one service's documentation with a Moodle session |
 | `tool/openapi:viewfullcatalog` | Reading the whole catalog with a Moodle session |
 
 Site administrators bypass capability checks, as everywhere in Moodle.
+
+The plugin's pages are registered in Site administration only for users who
+also hold `moodle/site:config`. A manager with `tool/openapi:manage` alone
+cannot open them.
 
 ## Uninstalling
 
