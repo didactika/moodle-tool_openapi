@@ -43,7 +43,7 @@ const appendBracketed = (out, name, value) => {
         Object.entries(value).forEach(([key, item]) => appendBracketed(out, `${name}[${key}]`, item));
         return;
     }
-    out.append(name, typeof value === 'boolean' ? (value ? '1' : '0') : String(value));
+    out.append(name, String(typeof value === 'boolean' ? Number(value) : value));
 };
 
 /**
@@ -162,7 +162,7 @@ export const init = (specUrl, endpoint, elementId, protocol = 'rest') => {
         defaultModelsExpandDepth: 0,
         tryItOutEnabled: true,
         withCredentials: true,
-        // webservice_restful's document already names the real URL, JSON body
+        // The webservice_restful document already names the real URL, JSON body
         // and Authorization header: Swagger UI's own request is the right one.
         requestInterceptor: protocol === 'restful'
             ? (request) => Object.assign(request, {credentials: 'same-origin'})
