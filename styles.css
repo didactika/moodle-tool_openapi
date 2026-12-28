@@ -13,3 +13,9 @@
 #tool_openapi-viewer .swagger-ui .table-container {
     overflow-x: auto;
 }
+
+/* Swagger UI's note on per-path servers stays readable in the dark color mode. */
+#tool_openapi-viewer .swagger-ui .operation-servers .opblock-description-wrapper,
+#tool_openapi-viewer .swagger-ui .operation-servers .opblock-description-wrapper h4.message {
+    color: inherit;
+}

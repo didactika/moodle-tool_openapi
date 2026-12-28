@@ -73,9 +73,18 @@ conmutador **REST / RESTful** sobre el catálogo. RESTful carga el documento `?p
 documento describe: `POST /webservice/restful/server.php/<función>`, el token de Authorize en la cabecera `Authorization` y
 el cuerpo como JSON. El protocolo debe estar activado y el usuario del token necesita `webservice/restful:use`.
 
+### El conmutador Clásica / API de Moodle / Ambas
+
+Sobre el catálogo, **Clásica** muestra las funciones de servicios web, **API de Moodle** las rutas del enrutador de
+Moodle y **Ambas** las dos juntas, agrupadas por los mismos componentes.
+
+Try it out llama a una ruta como usted: envía la sesión del navegador y, cuando la petición escribe, su clave de sesión
+en `X-Moodle-Sesskey`. En Authorize puede introducir en su lugar una clave de API. No se puede iniciar sesión con OAuth2 desde el visor: el plugin no registra ningún cliente. Cada ruta aplica además sus propias comprobaciones: las de preferencias, por ejemplo,
+solo alcanzan las preferencias propias (escriba `current` como `{user}`).
+
 ## Descargas
 
-La misma página descarga el documento como JSON o YAML. Ambas exigen `tool/openapi:manage` y devuelven siempre el catálogo
+La misma página descarga el documento como JSON o YAML, para cada una de las tres API. Ambas exigen `tool/openapi:manage` y devuelven siempre el catálogo
 completo.
 
 ## La caché

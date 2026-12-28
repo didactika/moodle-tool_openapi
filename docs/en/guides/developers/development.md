@@ -86,7 +86,7 @@ is listed in the Plugins Directory, and are not kept here.
 | `classes/generator/` | Turning `external_functions` into the document |
 | `classes/local/` | The document cache, the command line generator and other helpers |
 | `classes/output/` | One renderable per page, each with an `export_for_template()` |
-| `cli/` | `generate.php` |
+| `cli/` | `generate.php`, `compare.php` |
 | `amd/` | The access method switches and the viewer |
 | `classes/privacy/` | The privacy provider |
 | `pages/` | Admin pages, grouped by feature |
