@@ -52,8 +52,23 @@ its own $plugin->release line -- no need to reconcile entries across branches.
   the tags its operations use, instead of every group on the site.
 - Blank lines in descriptions are kept as paragraph breaks.
 
+### Changed
+
+- `wstoken` is a security scheme (`apiKey` in the query) instead of a
+  parameter of every operation: the viewer asks for it once under
+  Authorize, and a generated client takes it as auth. The request on the
+  wire is unchanged. Clients generated before this pass it per call and need
+  regenerating.
+- `wsfunction` is no longer a parameter: the path's last segment already
+  names the function, and the viewer adds it when it retargets Try it out to
+  `server.php`. A client maps the path the same way.
+
 ### Added
 
+- The viewer's Try it out sends the body in Moodle's bracket syntax, rebuilt
+  from the values typed in: arrays as `name[0]`, JSON objects flattened to
+  `name[key]`, booleans as `1`/`0`, empty values left out. Swagger UI's own
+  encoding (comma-joined arrays, JSON strings, `true`) is rejected by Moodle.
 - `x-moodle-skipped-functions` at the document root lists the functions that
   could not be introspected, instead of dropping them silently.
 - Core's warning and file items are shared as `components/schemas/Warning`

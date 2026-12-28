@@ -47,7 +47,8 @@ final class document_builder_test extends \advanced_testcase {
         $this->assertSame($CFG->wwwroot, $doc['servers'][0]['url']);
         $this->assertArrayHasKey('paths', $doc);
         $this->assertArrayHasKey('components', $doc);
-        $this->assertArrayHasKey('wstoken', $doc['components']['parameters']);
+        $this->assertSame('apiKey', $doc['components']['securitySchemes']['wstoken']['type']);
+        $this->assertSame([['wstoken' => []]], $doc['security']);
         $this->assertArrayHasKey('moodlewsrestformat', $doc['components']['parameters']);
     }
 
@@ -149,10 +150,10 @@ final class document_builder_test extends \advanced_testcase {
             $operation['responses']['200']['content']['application/json']['schema']['anyOf']
         );
 
-        $wsfunctionparam = end($operation['parameters']);
-        $this->assertSame('wsfunction', $wsfunctionparam['name']);
-        $this->assertSame('core_webservice_get_site_info', $wsfunctionparam['schema']['const']);
-        $this->assertContains(['$ref' => '#/components/parameters/wstoken'], $operation['parameters']);
+        // Both travel outside the operation's parameters: wstoken as the
+        // security scheme, wsfunction as the path's own name.
+        $this->assertSame([['$ref' => '#/components/parameters/moodlewsrestformat']], $operation['parameters']);
+        $this->assertStringContainsString('?wsfunction=core_webservice_get_site_info', $operation['description']);
     }
 
     /**
