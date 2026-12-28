@@ -6,6 +6,12 @@ order: 30
 
 **Documentation → Open the interactive viewer.**
 
+![The Documentation page with the viewer button, the downloads and the cache purge](asset:en/documentation.png)
+
+1. **Open the interactive viewer** opens the viewer.
+2. **Download JSON** and **Download YAML** save the document, with one pair of buttons for each API.
+3. **Purge OpenAPI catalog cache** makes the next read build the document again.
+
 Swagger UI, shipped with the plugin, rendering this site's own catalog. It
 browses the document and, with web services enabled, sends real requests.
 
@@ -36,6 +42,12 @@ parameters, its return shape, the capabilities it requires and whether it is
 deprecated.
 
 ## Try it out
+
+![An operation open in the viewer, with the API switch, the Authorize button and the Execute button](asset:en/viewer.png)
+
+1. Choose what the viewer shows: **Classic**, **Moodle API** or **Both**.
+2. Select **Authorize** and enter the web service token.
+3. Open a group and an operation, fill in its fields and select **Execute**.
 
 **Try it out** sends a real request to this site's REST endpoint. Three
 things have to be true first.

@@ -13,6 +13,11 @@ instead — one credential is better than two.
 
 **Where:** Access control → the cog on *Plugin token*.
 
+![The token list with the Create token button and the delete icon of a token](asset:en/tokens.png)
+
+1. Select **Create token** to issue one.
+2. Select the bin on the row of a token to delete it, and confirm.
+
 ## Issuing one
 
 **Create token** takes a name and two optional restrictions. The name is for
@@ -28,6 +33,14 @@ page. Only a SHA-256 hash is stored, so:
   session-scoped cache for five minutes and dropped the first time it is
   displayed.
 - Losing it means issuing a new one and deleting the old.
+
+![The Create token form with a name, the two restrictions and an IP range](asset:en/tokens-create.png)
+
+1. Write a **Name**.
+2. Leave **Restrict to specific webservices** off for the whole catalog, or turn it on and choose the functions.
+3. Turn on **Allow only requests from certain IP addresses** if the token must work only from some addresses.
+4. Write the **IP address or CIDR range**.
+5. Select **Create token** and copy the token from the next page.
 
 ## Using one
 

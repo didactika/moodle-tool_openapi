@@ -6,6 +6,12 @@ order: 30
 
 **Documentación → Abrir el visor interactivo.**
 
+![La página Documentación con el botón del visor, las descargas y la purga de la caché](asset:es/documentation.png)
+
+1. **Abrir el visor interactivo** abre el visor.
+2. **Descargar JSON** y **Descargar YAML** guardan el documento, con un par de botones para cada API.
+3. **Purgar la caché del catálogo OpenAPI** hace que la siguiente lectura reconstruya el documento.
+
 Swagger UI, incluido con el plugin, muestra el catálogo del propio sitio. Explora el documento y, con los servicios web
 activados, envía peticiones reales.
 
@@ -28,6 +34,12 @@ Todo empieza plegado. Despliegue un grupo y luego una operación para ver sus pa
 capacidades que exige y si está obsoleta.
 
 ## Try it out
+
+![Una operación abierta en el visor, con el conmutador de API, el botón Authorize y el botón Execute](asset:es/viewer.png)
+
+1. Elija qué muestra el visor: **Clásica**, **API de Moodle** o **Ambas**.
+2. Pulse **Authorize** e introduzca el token de servicio web.
+3. Abra un grupo y una operación, rellene sus campos y pulse **Execute**.
 
 **Try it out** envía una petición real al punto de acceso REST del sitio. Antes deben cumplirse tres cosas.
 

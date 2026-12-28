@@ -1,7 +1,7 @@
 ---
 title: Development
 summary: "Run the checks CI runs, and find your way around the code."
-order: 10
+order: 45
 ---
 
 ## Running the checks CI runs

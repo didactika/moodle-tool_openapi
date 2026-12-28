@@ -13,7 +13,7 @@ sourceOfTruth: code
 | Framework | Moodle 4.5 to 5.2 (`version.php:32`) |
 | Persistence | Moodle database, tables in `db/install.xml`; caches in `db/caches.php` |
 | Testing | PHPUnit |
-| Build and run | Scripts: the JavaScript build of Moodle. Explained in [Development](page:guides/developers/development) |
+| Build and run | Scripts: the JavaScript build of Moodle. Explained in [Development](page:guides/development) |
 | Continuous integration | `.github/workflows/ci.yml` |
 
 ## Settings of the site

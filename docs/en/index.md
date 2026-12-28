@@ -10,11 +10,14 @@ installed, so a plugin that adds functions adds operations.
 
 **Closed by default.** On a fresh install every access method is off and the endpoint answers `403` to everyone.
 
+![The Access control page with the endpoint address and the four access methods, all off](asset:en/access-control.png)
+
 ## Where to start
 
 - [Install the plugin](page:getting-started/installation) and follow the [quick start](page:getting-started/quick-start).
 - Decide who may read the document in [access control](page:concepts/access-control).
 - Understand [the generated document](page:concepts/openapi-document).
 - Browse the catalog in [the viewer](page:guides/viewer), or [automate](page:guides/automation) it.
-- Look up [the endpoint](page:reference/endpoint) and [privacy](page:reference/privacy).
+- Look up [the endpoint](page:reference/endpoint), [settings](page:reference/settings), [permissions](page:reference/permissions),
+  [compatibility](page:reference/compatibility) and [privacy](page:reference/privacy).
 - See how the plugin is built in the [technical documentation](page:technical/index).

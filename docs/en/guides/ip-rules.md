@@ -11,6 +11,12 @@ egress IP — and the wrong tool for anything else.
 
 **Where:** Access control → the cog on *IP address*.
 
+![The IP rule list with the Add IP rule button and the edit and delete icons of a rule](asset:en/ip-rules.png)
+
+1. Select **Add IP rule** to create a rule.
+2. Select the pencil of a rule to change it.
+3. Select the bin of a rule to delete it, and confirm.
+
 ## Before using this
 
 Anyone able to reach the site from a listed address is authorized. There is
@@ -41,6 +47,14 @@ If neither of those is comfortably false, issue a [token](page:guides/tokens) in
   catalog. Turned on, this rule authorizes only the functions you choose.
 - **Enabled** — a rule can be switched off without being deleted, which is
   what you want while diagnosing whether it is the one letting something in.
+
+![The Add IP rule form with a range, a description and the Enabled box](asset:en/ip-rule-form.png)
+
+1. Write the **IP address or CIDR range**.
+2. Write a **Description**.
+3. Leave **Restrict to specific webservices** off for the whole catalog, or turn it on and choose the functions.
+4. Keep **Enabled** selected for the rule to count.
+5. Select **Save rule**.
 
 ## How rules combine
 
