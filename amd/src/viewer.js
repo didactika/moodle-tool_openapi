@@ -43,7 +43,7 @@ const appendBracketed = (out, name, value) => {
         Object.entries(value).forEach(([key, item]) => appendBracketed(out, `${name}[${key}]`, item));
         return;
     }
-    out.append(name, typeof value === 'boolean' ? (value ? '1' : '0') : String(value));
+    out.append(name, String(typeof value === 'boolean' ? Number(value) : value));
 };
 
 /**
