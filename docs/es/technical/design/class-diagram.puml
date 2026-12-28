@@ -1,0 +1,48 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+package "Puntos de entrada" {
+  class "openapi.php" as openapi
+  class "pages" as pages
+  class "cli" as cli
+  class "task" as task
+}
+package "access" as ns_access {
+  class access_checker
+  class scope
+}
+package "local" as ns_local {
+  class document_cache
+  class cli_generator
+  class document_comparator
+}
+package "generator" as ns_generator {
+  class api_composer
+  class document_builder
+  class core_document
+}
+
+openapi -down-> access_checker
+openapi -down-> document_cache
+pages -down-> document_cache
+task -down-> document_cache
+cli -down-> cli_generator
+cli -down-> document_comparator
+openapi -down-> api_composer
+cli_generator -down-> api_composer
+cli_generator -down-> document_builder
+document_cache -down-> document_builder
+document_cache -down-> core_document
+access_checker -down-> scope
+scope -down-> document_builder
+
+legend
+  No dibujadas: las clases de cada espacio de nombres, en las vistas siguientes
+end legend
+
+@enduml

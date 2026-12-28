@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Document" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DownloadDocumentView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DocumentController" as DocumentController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Document
+  }
+}
+
+actor1 -down-> view : 1: selects a download
+view -down-> DocumentController : 2: findDocument(api, protocol) : Document
+DocumentController -down-> Document : 3: read()
+view -down-> DocumentController : 4: writeFile(document, format)
+
+@enduml

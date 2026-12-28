@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as A
+participant "tokens/delete.php" as page
+database "Base de datos de Moodle" as db
+participant "token_deleted" as event
+
+A -> page : id
+page -> db : lee el token
+opt A2 ya no existe
+  page --> A : lista
+end
+page --> A : pregunta
+alt confirma
+  A -> page : confirm, sesskey
+  page -> db : elimina la fila
+  page -> event : trigger()
+  page --> A : lista y aviso
+else A1 cancela
+  A -> page : vuelta a la lista
+end
+
+@enduml

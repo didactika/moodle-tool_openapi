@@ -1,0 +1,55 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Acceso" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary ChangeAccessMethodView
+    boundary OpenTokensView
+    boundary CreateTokenView
+    boundary DeleteTokenView
+    boundary OpenIpRulesView
+    boundary CreateIpRuleView
+    boundary EditIpRuleView
+    boundary DeleteIpRuleView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control AccessMethodController
+    control TokenController
+    control IpRuleController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Método de acceso\n(AccessMethod)" as AccessMethod
+    entity Token
+    entity "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction
+    entity "Regla de IP\n(IpRule)" as IpRule
+  }
+}
+
+ChangeAccessMethodView -down-> AccessMethodController
+AccessMethodController -down-> AccessMethod
+OpenTokensView -down-> TokenController
+TokenController -down-> Token
+CreateTokenView -down-> TokenController
+TokenController -down-> WebServiceFunction
+DeleteTokenView -down-> TokenController
+OpenIpRulesView -down-> IpRuleController
+IpRuleController -down-> IpRule
+CreateIpRuleView -down-> IpRuleController
+IpRuleController -down-> WebServiceFunction
+EditIpRuleView -down-> IpRuleController
+DeleteIpRuleView -down-> IpRuleController
+ChangeAccessMethodView -[hidden]down- DeleteTokenView
+OpenTokensView -[hidden]down- OpenIpRulesView
+CreateTokenView -[hidden]down- CreateIpRuleView
+DeleteTokenView -[hidden]down- EditIpRuleView
+OpenIpRulesView -[hidden]down- DeleteIpRuleView
+
+legend
+  No dibujadas: las clases de otros paquetes y MoodleLog
+end legend
+
+@enduml

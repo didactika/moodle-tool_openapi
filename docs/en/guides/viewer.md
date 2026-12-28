@@ -108,7 +108,7 @@ own preferences (write `current` as the `{user}`).
 
 ## Downloads
 
-The same page downloads the document as JSON or YAML, for each of the three APIs. Both need
+The **Documentation** page downloads the document as JSON or YAML, for each of the three APIs. Both need
 `tool/openapi:manage`, and both always return the full catalog: an
 administrator who can reach that page can already see everything, so
 filtering it there would hide nothing and only confuse.

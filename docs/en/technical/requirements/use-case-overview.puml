@@ -1,0 +1,24 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Operator" as A_Operator
+actor "Reader" as A_Reader
+actor "System" as A_System
+
+rectangle "tool_openapi" {
+  rectangle "Document\n6 use cases" as P_Document
+  rectangle "Access\n8 use cases" as P_Access
+  rectangle "Automation\n2 use cases" as P_Automation
+}
+
+A_Reader --> P_Document
+A_Administrator --> P_Access
+A_Administrator --> P_Document
+A_Operator --> P_Automation
+A_System --> P_Document
+
+@enduml

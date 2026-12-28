@@ -1,0 +1,46 @@
+entity,operation,use_case,reason
+Document,list,,"Hay uno para el sitio"
+Document,open,readDocument;browseCatalog;downloadDocument,
+Document,create,rebuildDocument;generateDocument,
+Document,edit,,"Se construye de nuevo entero"
+Document,delete,purgeDocumentCache,
+Operation,list,browseCatalog,
+Operation,open,browseCatalog;tryOperation,
+Operation,create,,"Llega con su función o su ruta"
+Operation,edit,,"Dice lo que declara su función"
+Operation,delete,,"Se va con su función o su ruta"
+AccessMethod,list,changeAccessMethod,
+AccessMethod,open,,"No tiene página; es una fila de Control de acceso"
+AccessMethod,create,,"Hay cuatro, que son parte del código"
+AccessMethod,edit,changeAccessMethod,
+AccessMethod,delete,,"Hay cuatro, que son parte del código"
+Scope,list,,"No se guarda: dura una petición"
+Scope,open,,"No se guarda: dura una petición"
+Scope,create,readDocument,
+Scope,edit,,"No cambia una vez creado"
+Scope,delete,,"No se guarda: dura una petición"
+Token,list,openTokens,
+Token,open,,"La lista lo muestra todo de él"
+Token,create,createToken,
+Token,edit,,"Se elimina y se crea otro"
+Token,delete,deleteToken,
+IpRule,list,openIpRules,
+IpRule,open,editIpRule,
+IpRule,create,createIpRule,
+IpRule,edit,editIpRule,
+IpRule,delete,deleteIpRule,
+WebServiceFunction,list,createToken;createIpRule;editIpRule,
+WebServiceFunction,open,,"Se ve como una operación del documento"
+WebServiceFunction,create,,"Lo hace Moodle al instalar un plugin"
+WebServiceFunction,edit,,"Lo hace Moodle al actualizar un plugin"
+WebServiceFunction,delete,,"Lo hace Moodle al quitar un plugin"
+ExternalService,list,,"Con las páginas de servicios web de Moodle"
+ExternalService,open,,"Con las páginas de servicios web de Moodle"
+ExternalService,create,,"Con las páginas de servicios web de Moodle"
+ExternalService,edit,,"Con las páginas de servicios web de Moodle"
+ExternalService,delete,,"Con las páginas de servicios web de Moodle"
+Change,list,compareDocuments,
+Change,open,,"Es una línea del informe"
+Change,create,compareDocuments,
+Change,edit,,"No se guarda: dura una comparación"
+Change,delete,,"No se guarda: dura una comparación"

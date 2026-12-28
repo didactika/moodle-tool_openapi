@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 130
+top to bottom direction
+
+state "createIpRule" as createIpRule {
+  state "Rellenando el formulario" as FillingForm
+  state valid <<choice>>
+  state "Regla guardada" as RuleSaved
+  [*] -down[bold]-> FillingForm : Administrador: selecciona Añadir regla de IP
+  FillingForm -down[bold]-> valid : Administrador: guarda
+  FillingForm -down[dotted]-> [*] : cancelar A2
+  valid -up[dashed]-> FillingForm : error: [no válido] A1
+  valid -down[bold]-> RuleSaved : [válido]
+  RuleSaved -down[bold]-> [*]
+}
+
+@enduml

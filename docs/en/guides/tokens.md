@@ -17,8 +17,7 @@ instead — one credential is better than two.
 
 **Create token** takes a name and two optional restrictions. The name is for
 you: it is what tells you six months from now which integration a token
-belongs to, and it is what appears in the site log when the token is created
-or deleted.
+belongs to. The site log identifies the token by its id, not by its name.
 
 The token itself is shown **once**, immediately after creation, on the list
 page. Only a SHA-256 hash is stored, so:

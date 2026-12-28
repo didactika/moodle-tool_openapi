@@ -1,0 +1,44 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Reader" as A
+participant "openapi.php" as page
+participant "access_checker" as checker
+participant "document_cache" as cache
+participant "generator" as generator
+
+A -> page : GET with its parameters
+opt A1 value not in the list
+  page --> A : 400
+end
+page -> checker : authorize(service)
+checker --> page : scope or null
+opt A2 nobody accepts
+  page --> A : 403 access_denied
+end
+opt A3 routes not allowed
+  page --> A : 403 api_not_allowed or 400
+end
+page -> cache : get()
+opt A5 not kept
+  cache -> generator : document_builder::build()
+end
+cache --> page : document
+opt a service
+  page -> generator : service_filter::filter()
+  opt A4 no such service
+    page --> A : 400 invalid_service
+  end
+end
+page -> page : scope->restrict()
+opt routes of Moodle
+  page -> cache : get_core()
+  cache --> page : routes, or null in A6
+  page -> generator : api_composer::compose()
+end
+page -> generator : protocol, version and format
+page --> A : 200 JSON or YAML
+
+@enduml

@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Crear token</b>
+  { Nombre | "Sitio de documentación" }
+  [X] Restringir a servicios web concretos
+  { Funciones permitidas | ^core_user_get_users^ }
+  [X] Permitir solo peticiones desde determinadas direcciones IP
+  { Dirección IP o rango CIDR | "192.0.2.0/24" }
+  {[Crear token] | [Cancelar] }
+}
+@endsalt

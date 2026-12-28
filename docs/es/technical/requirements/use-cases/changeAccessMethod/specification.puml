@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "changeAccessMethod" as changeAccessMethod {
+  state "Métodos mostrados" as MethodsShown
+  state "Guardando el cambio" as SavingChange
+  state saved <<choice>>
+  state "Método cambiado" as MethodChanged
+  [*] -down[bold]-> MethodsShown : Administrador: abre Control de acceso
+  MethodsShown -down[bold]-> SavingChange : Administrador: mueve un conmutador
+  SavingChange -down[bold]-> saved
+  saved -down[bold]-> MethodChanged : [guardado]
+  saved -up[dashed]-> MethodsShown : error: [rechazado] A1
+  MethodChanged -down[bold]-> [*]
+}
+
+@enduml

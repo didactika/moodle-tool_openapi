@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "ip_rules/create.php" as page
+participant "ip_rule_form" as form
+participant "ip_range_validator" as validator
+database "Moodle database" as db
+
+A -> page : Add IP rule
+page -> form : display()
+opt A2 cancel
+  page --> A : back to the list
+end
+A -> form : data
+form -> validator : is_valid(iprange)
+opt A1 not valid
+  form --> A : errors
+end
+page -> db : creates the rule
+page --> A : list and notice
+
+@enduml

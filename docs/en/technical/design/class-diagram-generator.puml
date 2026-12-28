@@ -1,0 +1,56 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+package "generator" as ns_generator {
+  class api_composer {
+    +{static} compose(classic, api, core): array
+  }
+  class restful_converter {
+    +{static} convert(document): array
+  }
+  class service_filter {
+    +{static} filter(document, shortname): array
+  }
+  class document_builder {
+    +{static} build(): array
+    +{static} keep_functions(document, names): array
+  }
+  class core_document {
+    +{static} build(source): array
+  }
+  class type_mapper {
+    +{static} map(description, response): array
+    +{static} shared_schemas(): array
+  }
+  class tag_mapper {
+    +{static} for_function(component, name): string
+    +{static} describe(tag): string
+  }
+  class openapi_downgrader {
+    +{static} to_3_0(document): array
+  }
+  class yaml_encoder {
+    +{static} encode(document): string
+  }
+}
+
+service_filter -down-> document_builder
+api_composer -down-> document_builder
+api_composer -down-> tag_mapper
+document_builder -down-> type_mapper
+document_builder -down-> tag_mapper
+restful_converter -[hidden]down- core_document
+core_document -[hidden]down- openapi_downgrader
+openapi_downgrader -[hidden]down- yaml_encoder
+
+legend
+  The classes without arrows do not depend on the others.
+  Not drawn: who calls them, in the diagram of packages
+end legend
+
+@enduml

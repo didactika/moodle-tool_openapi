@@ -1,0 +1,54 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+package "access" as ns_access {
+  class access_checker {
+    +{static} default(): self
+    +authorize(requestedservice): scope
+  }
+  interface access_gate {
+    +is_enabled(): bool
+    +authorize(requestedservice): scope
+  }
+  class session_gate
+  class ip_gate
+  class token_gate
+  class wstoken_gate
+  class scope {
+    +{static} full_catalog(): self
+    +{static} limited_to(functionnames): self
+    +is_unrestricted(): bool
+    +restrict(document): array
+  }
+  class api_access {
+    +{static} refusal(api, scope, service): array
+  }
+}
+package "local" as ns_local {
+  class service_functions {
+    +{static} for_shortname(shortname): string[]
+    +{static} for_id(serviceid): string[]
+    +{static} all(): string[]
+  }
+}
+
+access_checker "1" *-down- "4" access_gate
+access_checker -right-> scope
+api_access -left-> scope
+access_gate <|.down. session_gate
+access_gate <|.down. ip_gate
+access_gate <|.down. token_gate
+access_gate <|.down. wstoken_gate
+session_gate -down-> service_functions
+wstoken_gate -down-> service_functions
+
+legend
+  Not drawn: document_builder; every method creates a scope
+end legend
+
+@enduml

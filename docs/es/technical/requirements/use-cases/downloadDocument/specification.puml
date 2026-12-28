@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "downloadDocument" as downloadDocument {
+  state "Descargas mostradas" as DownloadsShown
+  state valid <<choice>>
+  state "Preparando el fichero" as PreparingFile
+  state "Fichero recibido" as FileReceived
+  state "Error mostrado" as ErrorShown
+  [*] -down[bold]-> DownloadsShown : Administrador: abre Documentación
+  DownloadsShown -down[bold]-> valid : Administrador: selecciona una descarga
+  valid -down[bold]-> PreparingFile : [válida]
+  valid -down[dashed]-> ErrorShown : error: [valor] A1
+  PreparingFile -down[bold]-> FileReceived : Sistema: envía el fichero\nsin las rutas A2
+  FileReceived -down[bold]-> [*]
+  ErrorShown -down-> [*]
+}
+
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as A
+participant "tokens/index.php" as page
+participant "index_page" as list
+database "Base de datos de Moodle" as db
+
+A -> page : abre los tokens
+page -> db : lee los tokens, el más reciente primero
+page -> list : export_for_template()
+alt hay alguno
+  page --> A : lista
+else A1 ninguno
+  page --> A : mensaje y Crear token
+end
+
+@enduml

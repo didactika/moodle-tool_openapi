@@ -1,0 +1,64 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+package "local" as ns_local {
+  class document_cache {
+    +{static} get(): array
+    +{static} get_core(): array
+    +{static} purge()
+  }
+  class cli_generator {
+    +{static} generate(service, protocol, api): array
+    +{static} encode(document): string
+  }
+  class document_comparator {
+    +{static} load(file): array
+    +{static} compare(from, to): document_change[]
+  }
+  class comparison_report {
+    +{static} render(changes, format): string
+    +{static} exit_code(changes, failon): int
+  }
+  class document_change {
+    +path
+    +method
+    +direction
+    +change
+    +subject
+    +breaking
+    +detail
+  }
+}
+package "generator" as ns_generator {
+  class document_builder
+  class service_filter
+  class restful_converter
+  class core_document
+  class api_composer
+}
+
+document_cache -down-> document_builder
+document_cache -down-> core_document
+cli_generator -down-> document_builder
+cli_generator -down-> core_document
+document_builder -[hidden]down- service_filter
+service_filter -[hidden]down- api_composer
+core_document -[hidden]down- restful_converter
+cli_generator -down-> service_filter
+cli_generator -down-> restful_converter
+cli_generator -down-> api_composer
+document_change -[hidden]down- document_cache
+document_change -[hidden]down- cli_generator
+document_comparator -down-> document_change
+comparison_report -down-> document_change
+
+legend
+  Not drawn: ip_range_validator, service_functions, settings_nav
+end legend
+
+@enduml

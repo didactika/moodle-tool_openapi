@@ -1,0 +1,54 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Documento" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary DocumentApi
+    boundary BrowseCatalogView
+    boundary TryOperationView
+    boundary DownloadDocumentView
+    boundary PurgeDocumentCacheView
+    boundary MoodleScheduler
+  }
+  rectangle "Control" <<controlLayer>> {
+    control AccessMethodController
+    control DocumentController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Método de acceso\n(AccessMethod)" as AccessMethod
+    entity "Alcance\n(Scope)" as Scope
+    entity "Servicio externo\n(ExternalService)" as ExternalService
+    entity "Documento\n(Document)" as Document
+    entity "Operación\n(Operation)" as Operation
+    entity "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction
+  }
+}
+
+DocumentApi -down-> AccessMethodController
+AccessMethodController -down-> AccessMethod
+AccessMethodController -down-> Scope
+DocumentApi -down-> DocumentController
+DocumentController -down-> Scope
+DocumentController -down-> ExternalService
+DocumentController -down-> Document
+BrowseCatalogView -down-> DocumentController
+Document -right-> Operation
+TryOperationView -down-> DocumentController
+DocumentController -down-> Operation
+DownloadDocumentView -down-> DocumentController
+PurgeDocumentCacheView -down-> DocumentController
+MoodleScheduler -down-> DocumentController
+DocumentController -down-> WebServiceFunction
+DocumentApi -[hidden]down- DownloadDocumentView
+BrowseCatalogView -[hidden]down- PurgeDocumentCacheView
+TryOperationView -[hidden]down- MoodleScheduler
+
+legend
+  No dibujadas: las clases de otros paquetes y MoodleWebServices
+end legend
+
+@enduml

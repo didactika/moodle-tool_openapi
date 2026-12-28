@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 45
+skinparam ranksep 60
+top to bottom direction
+
+actor "Lector" as actor1
+
+package "Documento" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "DocumentApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "AccessMethodController" as AccessMethodController
+    control "DocumentController" as DocumentController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Método de acceso\n(AccessMethod)" as AccessMethod
+    entity "Alcance\n(Scope)" as Scope
+    entity "Servicio externo\n(ExternalService)" as ExternalService
+    entity "Documento\n(Document)" as Document
+  }
+}
+
+actor1 -down-> view : 1: pide el documento
+view -down-> AccessMethodController : 2: authorize(service) : Scope
+AccessMethodController -down-> AccessMethod : 3: isEnabled() : boolean
+AccessMethodController -down-> Scope : 4: create(functions)
+view -down-> DocumentController : 5: prepareDocument(options)
+DocumentController -down-> Scope : 6: isUnrestricted()
+DocumentController -down-> ExternalService : 7: findNames(service)
+DocumentController -down-> Document : 8: narrow(functions)
+
+@enduml

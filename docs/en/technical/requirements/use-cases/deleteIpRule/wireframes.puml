@@ -1,0 +1,7 @@
+@startsalt
+{+
+  Delete the IP rule for '192.0.2.0/24'?
+  This cannot be undone.
+  {[Continue] | [Cancel] }
+}
+@endsalt

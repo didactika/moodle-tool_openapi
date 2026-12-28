@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Document" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "PurgeDocumentCacheView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DocumentController" as DocumentController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Document
+  }
+}
+
+actor1 -down-> view : 1: purges the cache
+view -down-> DocumentController : 2: forgetDocument()
+DocumentController -down-> Document : 3: delete()
+
+@enduml

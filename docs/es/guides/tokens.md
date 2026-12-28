@@ -14,7 +14,7 @@ que dos.
 ## Emitir uno
 
 **Crear token** pide un nombre y dos restricciones opcionales. El nombre es para usted: le dice dentro de seis meses a qué
-integración pertenece, y es lo que aparece en el registro del sitio al crearlo o borrarlo.
+integración pertenece. El registro del sitio identifica el token por su id, no por su nombre.
 
 El token se muestra **una sola vez**, justo tras crearlo, en la página de la lista. Solo se guarda un resumen SHA-256:
 

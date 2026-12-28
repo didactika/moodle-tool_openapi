@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Create token</b>
+  { Name | "Documentation site" }
+  [X] Restrict to specific webservices
+  { Allowed functions | ^core_user_get_users^ }
+  [X] Allow only requests from certain IP addresses
+  { IP address or CIDR range | "192.0.2.0/24" }
+  {[Create token] | [Cancel] }
+}
+@endsalt

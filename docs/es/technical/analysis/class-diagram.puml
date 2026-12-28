@@ -1,0 +1,48 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 20
+skinparam ranksep 120
+left to right direction
+
+package "Documentación OpenAPI" {
+  rectangle "Control" <<controlLayer>> {
+    control AccessMethodController
+    control TokenController
+    control IpRuleController
+    control DocumentController
+    control CompareDocumentsController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Documento\n(Document)" as Document
+    entity "Operación\n(Operation)" as Operation
+    entity "Método de acceso\n(AccessMethod)" as AccessMethod
+    entity "Alcance\n(Scope)" as Scope
+    entity Token
+    entity "Regla de IP\n(IpRule)" as IpRule
+    entity "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction
+    entity "Servicio externo\n(ExternalService)" as ExternalService
+    entity "Cambio\n(Change)" as Change
+  }
+}
+
+AccessMethodController --> AccessMethod
+AccessMethodController --> Scope
+TokenController --> Token
+TokenController --> WebServiceFunction
+IpRuleController --> IpRule
+IpRuleController --> WebServiceFunction
+DocumentController --> WebServiceFunction
+DocumentController --> ExternalService
+DocumentController --> Document
+DocumentController --> Operation
+DocumentController --> Scope
+CompareDocumentsController --> Document
+CompareDocumentsController --> Operation
+CompareDocumentsController --> Change
+
+legend
+  No dibujadas: las fronteras, en el diagrama de cada paquete
+end legend
+
+@enduml

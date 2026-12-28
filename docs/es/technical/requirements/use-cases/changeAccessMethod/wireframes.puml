@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Métodos de acceso</b>
+  {#
+    Sesión de Moodle | . | [X]
+    Dirección IP | [Configurar] | [ ]
+    Token del plugin | [Configurar] | [ ]
+    Token de servicio web existente | [Configurar] | [ ]
+  }
+}
+@endsalt

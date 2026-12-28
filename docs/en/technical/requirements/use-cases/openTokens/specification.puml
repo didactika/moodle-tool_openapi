@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openTokens" as openTokens {
+  state "Looking for the tokens" as LookingForTokens
+  state any <<choice>>
+  state "List shown" as ListShown
+  state "Empty list shown" as EmptyListShown
+  [*] -down[bold]-> LookingForTokens : Administrator: opens the tokens
+  LookingForTokens -down[bold]-> any
+  any -down[bold]-> ListShown : [there are some]
+  any -down[dashed]-> EmptyListShown : [none] A1
+  ListShown -down[bold]-> [*]
+  EmptyListShown -down-> [*]
+}
+
+@enduml

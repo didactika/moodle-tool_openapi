@@ -1,0 +1,16 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Contexto - Sistema
+
+state "DOCUMENTO_LISTO" as DOCUMENT_READY
+
+[*] -down-> DOCUMENT_READY : rebuildDocument
+DOCUMENT_READY --> DOCUMENT_READY : rebuildDocument
+DOCUMENT_READY -down-> [*]
+
+@enduml

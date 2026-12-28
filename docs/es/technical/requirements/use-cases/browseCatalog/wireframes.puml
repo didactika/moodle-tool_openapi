@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Visor interactivo</b>
+  { [Clásica] | [API de Moodle] | [Ambas] | [REST] | [RESTful] }
+  [Authorize]
+  {T
+  + core_course
+  + core_user
+  ++ core_user_get_users
+  + mod_quiz
+  }
+}
+@endsalt

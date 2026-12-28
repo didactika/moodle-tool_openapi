@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Acceso" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "DeleteTokenView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "TokenController" as TokenController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity Token
+  }
+}
+package "Sistemas externos" as ext {
+  boundary "MoodleLog" as log
+}
+
+actor1 -down-> view : 1: confirma
+view -down-> TokenController : 2: deleteToken(token)
+TokenController -down-> Token : 3: delete()
+TokenController -right-> log : 4: recordDeletion(token)
+
+@enduml

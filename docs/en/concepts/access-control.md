@@ -93,8 +93,12 @@ The token must not have expired, and its service must still be enabled.
 
 Scope: always exactly that token's service functions, computed live from
 `external_services_functions`. Never the full catalog, not even for an
-administrator's token. Enabling this method therefore adds no authorization
-surface: whoever holds such a token could already call those functions.
+administrator's token.
+
+Only those two conditions are checked here. Moodle also checks the address
+restriction of the token, the state of its user and the conditions of its
+service when a function is called. A token that Moodle would refuse for one of
+those reasons can still read the documentation.
 
 The tokens themselves are created and revoked on Moodle's own page (**Site
 administration → Server → Web services → Manage tokens**), which is where

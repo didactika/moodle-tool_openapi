@@ -17,3 +17,4 @@ installed, so a plugin that adds functions adds operations.
 - Understand [the generated document](page:concepts/openapi-document).
 - Browse the catalog in [the viewer](page:guides/viewer), or [automate](page:guides/automation) it.
 - Look up [the endpoint](page:reference/endpoint) and [privacy](page:reference/privacy).
+- See how the plugin is built in the [technical documentation](page:technical/index).

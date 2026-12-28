@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Access methods</b>
+  {#
+    Moodle session | . | [X]
+    IP address | [Configure] | [ ]
+    Plugin token | [Configure] | [ ]
+    Existing webservice token | [Configure] | [ ]
+  }
+}
+@endsalt

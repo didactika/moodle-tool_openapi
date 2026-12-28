@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as A
+participant "ip_rules/index.php" as page
+participant "index_page" as list
+database "Base de datos de Moodle" as db
+
+A -> page : abre las reglas
+page -> db : lee las reglas en orden
+page -> list : export_for_template()
+alt hay alguna
+  page --> A : lista
+else A1 ninguna
+  page --> A : mensaje y Añadir regla de IP
+end
+
+@enduml

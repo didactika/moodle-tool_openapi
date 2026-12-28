@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Operador" as actor1
+
+package "Automatización" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "GenerateDocumentCommand" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DocumentController" as DocumentController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Servicio externo\n(ExternalService)" as ExternalService
+    entity "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction
+    entity "Documento\n(Document)" as Document
+  }
+}
+
+actor1 -down-> view : 1: ejecuta la orden
+view -down-> DocumentController : 2: generateDocument(service, protocol, api)
+DocumentController -down-> WebServiceFunction : 3: findAll()
+DocumentController -down-> ExternalService : 4: findFunctions(service)
+DocumentController -down-> Document : 5: create(operations)
+
+@enduml

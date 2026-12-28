@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as A
+participant "ip_rules/edit.php" as page
+participant "ip_rule_form" as form
+participant "ip_range_validator" as validator
+database "Base de datos de Moodle" as db
+
+A -> page : id
+page -> db : lee la regla
+opt A3 ya no existe
+  page --> A : lista
+end
+page -> form : display()
+opt A2 cancelar
+  page --> A : vuelta a la lista
+end
+A -> form : datos
+form -> validator : is_valid(iprange)
+opt A1 no válido
+  form --> A : errores
+end
+page -> db : actualiza la regla
+page --> A : lista y aviso
+
+@enduml

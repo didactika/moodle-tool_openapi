@@ -1,0 +1,7 @@
+@startsalt
+{+
+  ¿Eliminar la regla de IP de «192.0.2.0/24»?
+  Esta acción no se puede deshacer.
+  {[Continuar] | [Cancelar] }
+}
+@endsalt

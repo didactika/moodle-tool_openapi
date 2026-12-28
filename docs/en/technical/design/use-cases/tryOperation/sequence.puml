@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "Swagger UI" as ui
+participant "viewer.js" as js
+participant "Moodle web services" as ws
+
+A -> ui : token and values
+A -> ui : Execute
+ui -> js : requestInterceptor(request)
+alt REST
+  js -> js : retarget(), encodeBody()
+else A1 RESTful
+  js -> js : request unchanged
+else A2 route of Moodle
+  js -> js : authenticate()
+end
+js --> ui : request
+ui -> ws : real request
+alt accepted
+  ws --> ui : result
+else A3 refused
+  ws --> ui : error
+end
+ui --> A : answer
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+title Contexto - Administrador
+
+state "METODOS_ELEGIDOS" as METHODS_CHOSEN
+state "TOKENS_ENUMERADOS" as TOKENS_LISTED
+state "TEXTO_DEL_TOKEN_MOSTRADO" as TOKEN_TEXT_SHOWN
+state "REGLAS_ENUMERADAS" as IP_RULES_LISTED
+state "REGLA_GUARDADA" as IP_RULE_SAVED
+state "CACHE_VACIA" as CACHE_EMPTY
+state "CATALOGO_MOSTRADO" as CATALOG_SHOWN
+state "FICHERO_RECIBIDO" as FILE_RECEIVED
+
+[*] -down-> METHODS_CHOSEN : changeAccessMethod
+[*] -down-> CATALOG_SHOWN : browseCatalog
+METHODS_CHOSEN -down-> TOKENS_LISTED : openTokens
+METHODS_CHOSEN -down-> IP_RULES_LISTED : openIpRules
+TOKENS_LISTED -down-> TOKEN_TEXT_SHOWN : createToken
+TOKEN_TEXT_SHOWN -up-> TOKENS_LISTED : openTokens
+TOKENS_LISTED --> TOKENS_LISTED : deleteToken
+IP_RULES_LISTED --> IP_RULES_LISTED : deleteIpRule
+IP_RULES_LISTED -down-> IP_RULE_SAVED : createIpRule
+IP_RULE_SAVED --> IP_RULE_SAVED : editIpRule
+IP_RULE_SAVED -up-> IP_RULES_LISTED : openIpRules
+CATALOG_SHOWN --> CATALOG_SHOWN : tryOperation
+CATALOG_SHOWN -down-> CACHE_EMPTY : purgeDocumentCache
+CACHE_EMPTY -down-> [*]
+CATALOG_SHOWN -down-> FILE_RECEIVED : downloadDocument
+TOKEN_TEXT_SHOWN -down-> [*]
+IP_RULE_SAVED -down-> [*]
+FILE_RECEIVED -down-> [*]
+
+@enduml

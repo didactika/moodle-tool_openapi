@@ -18,3 +18,4 @@ responde `403` a cualquiera.
 - Entender [el documento generado](page:concepts/openapi-document).
 - Explorar el catálogo en [el visor](page:guides/viewer) o [automatizarlo](page:guides/automation).
 - Consultar [el punto de acceso](page:reference/endpoint) y la [privacidad](page:reference/privacy).
+- Ver cómo está construido el plugin en la [documentación técnica](page:technical/index).

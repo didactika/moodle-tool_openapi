@@ -1,0 +1,81 @@
+@startuml
+!theme plain
+hide empty members
+hide circle
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 70
+top to bottom direction
+
+package "Nivel 1 - Núcleo" <<level1>> {
+  class "Documento\n(Document)" as Document {
+    openapi
+    servers
+    security
+    tags
+  }
+}
+
+package "Nivel 2 - Estructural" <<level2>> {
+  class "Operación\n(Operation)" as Operation {
+    operationId
+    tags
+    deprecated
+    requestBody
+    responses
+  }
+  class "Alcance\n(Scope)" as Scope {
+    unrestricted
+    functions
+  }
+  class "Método de acceso\n(AccessMethod)" as AccessMethod {
+    name
+    enabled
+  }
+}
+
+package "Nivel 3 - Detalle" <<level3>> {
+  class "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction {
+    name
+    component
+  }
+  class "Servicio externo\n(ExternalService)" as ExternalService {
+    shortname
+    enabled
+  }
+  class Token {
+    name
+    tokenhash
+    allowedfunctions
+    iprestriction
+    lastused
+  }
+  class "Regla de IP\n(IpRule)" as IpRule {
+    iprange
+    description
+    allowedfunctions
+    enabled
+  }
+}
+
+package "Nivel 4 - Soporte" <<level4>> {
+  class "Cambio\n(Change)" as Change {
+    change
+    direction
+    subject
+    breaking
+  }
+}
+
+Document "1" *-down- "0..*" Operation : se compone de
+Scope "1" -up- "0..*" Document : reduce
+AccessMethod "0..*" -left- "0..1" Scope : da al lector
+Operation "0..1" -down- "0..1" WebServiceFunction : describe
+Scope "0..*" -down- "0..*" WebServiceFunction : nombra
+ExternalService "0..*" -left- "0..*" WebServiceFunction : enumera
+AccessMethod "1" -down- "0..*" Token : acepta
+AccessMethod "1" -down- "0..*" IpRule : acepta
+WebServiceFunction -[hidden]down- Change
+Change "0..*" .up.> "1..2" Operation : afecta a
+
+@enduml

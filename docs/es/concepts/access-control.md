@@ -77,8 +77,11 @@ punto de acceso REST de Moodle, no como cabecera `Bearer`, que es la de los toke
 El token no debe haber caducado y su servicio debe seguir activado.
 
 Alcance: siempre exactamente las funciones del servicio de ese token, calculadas en el momento a partir de
-`external_services_functions`. Nunca el catálogo completo, ni siquiera con el token de un administrador. Por tanto,
-activar este método no añade superficie de autorización: quien tiene ese token ya podía llamar a esas funciones.
+`external_services_functions`. Nunca el catálogo completo, ni siquiera con el token de un administrador.
+
+Aquí solo se comprueban esas dos condiciones. Al llamar a una función, Moodle comprueba además la restricción de
+direcciones del token, el estado de su usuario y las condiciones de su servicio. Un token que Moodle rechazaría por una de
+esas razones puede leer igualmente la documentación.
 
 Los tokens se crean y revocan en la página propia de Moodle (**Administración del sitio → Servidor → Servicios web →
 Administrar fichas (tokens)**), que es adonde lleva la rueda dentada de este método.

@@ -1,0 +1,71 @@
+@startuml
+!theme plain
+hide empty members
+hide circle
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 70
+top to bottom direction
+
+entity "tool_openapi_tokens" as tokens {
+  * id : int <<PK>>
+  --
+  * name : char(255)
+  * tokenhash : char(64) <<UK>>
+  allowedfunctions : text
+  iprestriction : char(255)
+  * createdby : int <<FK user>>
+  * timecreated : int
+  lastused : int
+}
+
+entity "tool_openapi_ip_rules" as rules {
+  * id : int <<PK>>
+  --
+  * iprange : char(255)
+  description : char(255)
+  allowedfunctions : text
+  * enabled : int(1)
+  * timecreated : int
+}
+
+entity "external_functions (Moodle)" as functions {
+  * id : int <<PK>>
+  --
+  * name : char(200)
+  * component : char(100)
+}
+
+entity "external_services (Moodle)" as services {
+  * id : int <<PK>>
+  --
+  shortname : char(255)
+  * enabled : int(1)
+}
+
+entity "external_services_functions (Moodle)" as links {
+  * id : int <<PK>>
+  --
+  * externalserviceid : int <<FK>>
+  * functionname : char(200)
+}
+
+entity "external_tokens (Moodle)" as wstokens {
+  * id : int <<PK>>
+  --
+  * token : char(128)
+  * externalserviceid : int <<FK>>
+  validuntil : int
+}
+
+tokens }o.down.o{ functions : names
+rules }o.down.o{ functions : names
+services ||-up-o{ links : lists
+functions ||-down-o{ links : is in
+services ||-right-o{ wstokens : is opened by
+
+legend
+  Dotted: by name, without a foreign key. The tables of Moodle are only read.
+end legend
+
+@enduml

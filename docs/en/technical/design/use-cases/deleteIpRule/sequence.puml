@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "ip_rules/delete.php" as page
+database "Moodle database" as db
+
+A -> page : id
+page -> db : reads the rule
+opt A2 gone
+  page --> A : list
+end
+page --> A : question
+alt confirms
+  A -> page : confirm, sesskey
+  page -> db : deletes the row
+  page --> A : list and notice
+else A1 cancels
+  A -> page : back to the list
+end
+
+@enduml

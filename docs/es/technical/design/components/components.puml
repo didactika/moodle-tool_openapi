@@ -1,0 +1,44 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 70
+top to bottom direction
+
+package "Navegador" {
+  component "Scripts\namd/src" as front
+  component "Swagger UI\nthirdparty" as swagger
+}
+package "tool_openapi" {
+  component "Dirección del documento\nopenapi.php" as endpoint
+  component "Páginas de administración\npages" as pages
+  component "Órdenes\ncli" as cli
+  component "Acceso\nclasses/access" as access
+  component "Caché y automatización\nclasses/local" as local
+  component "Generación\nclasses/generator" as generator
+  component "Tarea programada\nclasses/task" as task
+}
+package "Moodle" {
+  component "Servicios web" as ws
+  component "Enrutador" as router
+  component "Cachés" as muc
+  database "Base de datos" as db
+}
+
+front -right-> swagger
+swagger -down-> pages : lee el documento
+front -down-> pages
+endpoint -down-> access
+endpoint -down-> local
+endpoint -down-> generator
+pages -down-> local
+task -down-> local
+cli -down-> local
+local -down-> generator
+local -down-> muc
+access -down-> db
+pages -down-> db
+generator -down-> ws
+generator -down-> router
+
+@enduml

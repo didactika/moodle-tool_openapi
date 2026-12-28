@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Acceso" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "CreateTokenView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "TokenController" as TokenController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity Token
+    entity "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction
+  }
+}
+
+actor1 -down-> view : 1: escribe los datos y guarda
+view -down-> TokenController : 2: validateToken(data) : boolean
+TokenController -down-> WebServiceFunction : 3: findNames()
+view -down-> TokenController : 4: createToken(data)
+TokenController -down-> Token : 5: create(hash, functions, address)
+view -down-> TokenController : 6: takeText(token) : text
+
+@enduml

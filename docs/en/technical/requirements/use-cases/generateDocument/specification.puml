@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "generateDocument" as generateDocument {
+  state "Checking the options" as CheckingOptions
+  state valid <<choice>>
+  state "Building the document" as BuildingDocument
+  state written <<choice>>
+  state "Document written" as DocumentWritten
+  state "Reason written" as ReasonWritten
+  [*] -down[bold]-> CheckingOptions : Operator: runs the command
+  CheckingOptions -down[bold]-> valid
+  valid -down[bold]-> BuildingDocument : [valid]
+  valid -down[dashed]-> ReasonWritten : error: [not valid] A1
+  BuildingDocument -down[bold]-> written : System: writes it\nwithout the routes A2
+  written -down[bold]-> DocumentWritten : [written]
+  written -down[dashed]-> ReasonWritten : error: [file] A3
+  DocumentWritten -down[bold]-> [*]
+  ReasonWritten -down-> [*]
+}
+
+@enduml

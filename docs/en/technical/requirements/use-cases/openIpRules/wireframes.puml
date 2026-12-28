@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>IP rules</b>
+  [Add IP rule]
+  {#
+    <b>IP address or CIDR range</b> | <b>Description</b> | <b>Status</b> | . | .
+    192.0.2.0/24 | Build server | Enabled | [Edit] | [Delete]
+  }
+}
+@endsalt
