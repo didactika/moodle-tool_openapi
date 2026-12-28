@@ -28,11 +28,7 @@ use renderer_base;
  * manage capability, not by any of this -- are easy to mistake for what is
  * being gated.
  *
- * The switches carry their state in data attributes rather than
- * extraattributes, which core added later and 4.5 does not have.
- *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -93,13 +89,13 @@ class page implements \renderable, \templatable {
                 'toggle' => $output->render_from_template('core/toggle', [
                     'id' => 'tool_openapi-gate-' . $configkey,
                     'checked' => (bool) get_config('tool_openapi', $configkey),
-                    'dataattributes' => [
-                        ['name' => 'gate', 'value' => $configkey],
-                        ['name' => 'sesskey', 'value' => sesskey()],
-                        ['name' => 'actionurl', 'value' => $toggleurl->out(false)],
+                    'extraattributes' => [
+                        ['name' => 'data-gate', 'value' => $configkey],
+                        ['name' => 'data-sesskey', 'value' => sesskey()],
+                        ['name' => 'data-actionurl', 'value' => $toggleurl->out(false)],
                     ],
                     'label' => $name,
-                    'labelclasses' => 'sr-only',
+                    'labelclasses' => 'visually-hidden',
                 ]),
                 'configicon' => '',
             ];

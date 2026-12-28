@@ -27,11 +27,10 @@ namespace tool_openapi\generator;
  * ported PHP implementation instead of re-proving the algorithm.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\generator\yaml_encoder
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\generator\yaml_encoder::class)]
 final class yaml_encoder_test extends \basic_testcase {
     /**
      * An empty document is an empty YAML list -- the same call json_encode()

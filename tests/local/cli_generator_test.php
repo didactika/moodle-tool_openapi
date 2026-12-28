@@ -22,8 +22,8 @@ namespace tool_openapi\local;
  * @package    tool_openapi
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\local\cli_generator
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\local\cli_generator::class)]
 final class cli_generator_test extends \advanced_testcase {
     /**
      * Insert a bare external service and assign it a set of functions.

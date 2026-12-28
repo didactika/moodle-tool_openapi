@@ -22,11 +22,10 @@ use tool_openapi\output\ip_rules\index_page;
  * Tests for the IP rule list renderable.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\output\ip_rules\index_page
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\output\ip_rules\index_page::class)]
 final class ip_rules_index_page_test extends \advanced_testcase {
     /**
      * An empty list flags itself as empty so the template can swap the

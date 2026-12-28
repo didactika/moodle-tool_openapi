@@ -43,7 +43,7 @@
             {
                 "name": "Moodle session",
                 "description": "A logged-in user with the right capability can view the catalog.",
-                "toggle": "<div class=\"custom-control custom-switch\"></div>",
+                "toggle": "<div class=\"form-check form-switch\"></div>",
                 "configicon": ""
             }
         ]
@@ -55,7 +55,7 @@
         <p class="text-muted">{{endpointdesc}}</p>
         <div class="d-flex justify-content-start align-middle">
             <code class="text-break pt-1" id="tool_openapi-endpoint">{{endpointurl}}</code>
-            <button class="btn btn-secondary btn-sm ml-2" data-action="copytoclipboard"
+            <button class="btn btn-secondary btn-sm ms-2" data-action="copytoclipboard"
                 data-clipboard-target="#tool_openapi-endpoint"
                 data-clipboard-success-message="{{#str}}textcopiedtoclipboard{{/str}}">
                 {{#pix}}t/copy, core{{/pix}} {{#str}}copytoclipboard{{/str}}
@@ -68,8 +68,8 @@
 <p class="text-muted">{{headingdesc}}</p>
 
 <table class="table table-hover">
-    <caption class="sr-only">{{heading}}</caption>
-    <thead class="sr-only">
+    <caption class="visually-hidden">{{heading}}</caption>
+    <thead class="visually-hidden">
         <tr>
             <th scope="col">{{heading}}</th>
             <th scope="col">{{#str}}description{{/str}}</th>
@@ -80,10 +80,10 @@
     <tbody>
         {{#rows}}
             <tr>
-                <th scope="row" class="font-weight-bold align-middle">{{name}}</th>
+                <th scope="row" class="fw-bold align-middle">{{name}}</th>
                 <td class="align-middle text-muted">{{description}}</td>
-                <td class="align-middle text-right" style="width: 3rem;">{{{configicon}}}</td>
-                <td class="align-middle text-right" style="width: 4rem;">{{{toggle}}}</td>
+                <td class="align-middle text-end" style="width: 3rem;">{{{configicon}}}</td>
+                <td class="align-middle text-end" style="width: 4rem;">{{{toggle}}}</td>
             </tr>
         {{/rows}}
     </tbody>

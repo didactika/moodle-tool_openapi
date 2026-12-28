@@ -20,11 +20,10 @@ namespace tool_openapi\access;
  * Tests for scope.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\access\scope
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\access\scope::class)]
 final class scope_test extends \basic_testcase {
     /**
      * full_catalog() allows anything and has no function list.

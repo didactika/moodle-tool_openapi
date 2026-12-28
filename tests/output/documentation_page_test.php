@@ -23,12 +23,11 @@ use tool_openapi\output\documentation\viewer_page;
  * Tests for the documentation renderables.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\output\documentation\page
- * @covers     \tool_openapi\output\documentation\viewer_page
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\output\documentation\page::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\output\documentation\viewer_page::class)]
 final class documentation_page_test extends \advanced_testcase {
     /**
      * Both formats are offered, and each asks the download endpoint for

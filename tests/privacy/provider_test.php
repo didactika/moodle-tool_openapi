@@ -25,11 +25,10 @@ use core_privacy\local\request\writer;
  * Tests for the privacy provider.
  *
  * @package    tool_openapi
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\privacy\provider
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\privacy\provider::class)]
 final class provider_test extends \core_privacy\tests\provider_testcase {
     /**
      * Inserts a token issued by the given user.

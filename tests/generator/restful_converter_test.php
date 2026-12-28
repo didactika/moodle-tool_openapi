@@ -22,8 +22,8 @@ namespace tool_openapi\generator;
  * @package    tool_openapi
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_openapi\generator\restful_converter
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_openapi\generator\restful_converter::class)]
 final class restful_converter_test extends \advanced_testcase {
     /**
      * The whole document moves to the restful protocol: per-function URLs,

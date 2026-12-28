@@ -1,4 +1,8 @@
-# Automation
+---
+title: Automation
+summary: "Pull the document from a pipeline or the command line."
+order: 40
+---
 
 Pulling the document from a pipeline: keeping a snapshot under version
 control, generating clients, or checking that an upgrade did not change the
@@ -6,7 +10,7 @@ API surface underneath you.
 
 ## Fetching it
 
-Issue a [token](tokens.md), store it as a pipeline secret, and:
+Issue a [token](page:guides/tokens), store it as a pipeline secret, and:
 
 ```console
 curl -fsS \
@@ -45,7 +49,7 @@ On a machine that runs the site (or a container of it), skip HTTP and the
 token entirely:
 
 ```console
-php admin/tool/openapi/cli/generate.php --service=<shortname> --protocol=restful --output=openapi.json
+php public/admin/tool/openapi/cli/generate.php --service=<shortname> --protocol=restful --output=openapi.json
 ```
 
 | Option | Default | |
@@ -65,7 +69,7 @@ exits non-zero, so a pipeline fails instead of committing an error.
 
 ## Three things that will bite you
 
-**Size.** The full catalog is around 10 MB of JSON or 5 MB of YAML. Committed
+**Size.** The full catalog is around 11 MB of JSON or 5.5 MB of YAML. Committed
 daily, that is a repository nobody can clone within a year. Narrow it with
 `?service=<shortname>` to what you actually consume, or publish it as a
 release asset instead of committing it.
@@ -90,7 +94,7 @@ normalised copy, not on the raw bytes.
 A client generated from the default document cannot call Moodle as is: core's
 REST protocol wants one URL and a PHP-bracket form body. With
 `webservice_restful` installed, generate from `?protocol=restful` instead, see
-[openapi-document.md](openapi-document.md#the-restful-protocol).
+[openapi-document.md](page:concepts/openapi-document#the-restful-protocol).
 
 If a generator rejects the document, try `?version=3.0` first: plenty of
 tooling still cannot read OpenAPI 3.1, and the plugin emits a 3.0 rendering of
@@ -108,8 +112,6 @@ of minutes. That is how you produce a document for a Moodle version you do
 not run anywhere, and how you would build a document per version across many
 versions at once.
 
-Two limits to plan around. The plugin declares Moodle 4.5 as its floor, so
-earlier releases are out without a compatibility layer for the
-`core_external` namespace. And a fresh install exposes core plus the plugins
-Moodle bundles — if you need the catalog of a particular site, that comes
-from the site, not from a clean install.
+Two limits to plan around. This line of the plugin supports Moodle 5.3 only, and
+a fresh install exposes core plus the plugins Moodle bundles: if you need the
+catalog of a particular site, that comes from the site.
