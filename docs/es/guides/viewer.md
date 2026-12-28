@@ -84,7 +84,7 @@ solo alcanzan las preferencias propias (escriba `current` como `{user}`).
 
 ## Descargas
 
-La misma página descarga el documento como JSON o YAML, para cada una de las tres API. Ambas exigen `tool/openapi:manage` y devuelven siempre el catálogo
+La página **Documentación** descarga el documento como JSON o YAML, para cada una de las tres API. Ambas exigen `tool/openapi:manage` y devuelven siempre el catálogo
 completo.
 
 ## La caché
