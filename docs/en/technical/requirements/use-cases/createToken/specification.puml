@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "createToken" as createToken {
+  state "Filling in the form" as FillingForm
+  state valid <<choice>>
+  state "Token created" as TokenCreated
+  state kept <<choice>>
+  state "Text shown once" as TextShown
+  state "List without the text" as ListWithoutText
+  [*] -down[bold]-> FillingForm : Administrator: selects Create token
+  FillingForm -down[bold]-> valid : Administrator: saves
+  valid -up[dashed]-> FillingForm : error: [not valid] A1
+  valid -down[bold]-> TokenCreated : [valid]
+  FillingForm -down[dotted]-> [*] : cancel A2
+  TokenCreated -down[bold]-> kept
+  kept -down[bold]-> TextShown : [first time]
+  kept -down[dashed]-> ListWithoutText : [later] A3
+  TextShown -down[bold]-> [*]
+  ListWithoutText -down-> [*]
+}
+
+@enduml

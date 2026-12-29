@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Documento" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "PurgeDocumentCacheView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DocumentController" as DocumentController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Documento\n(Document)" as Document
+  }
+}
+
+actor1 -down-> view : 1: purga la caché
+view -down-> DocumentController : 2: forgetDocument()
+DocumentController -down-> Document : 3: delete()
+
+@enduml

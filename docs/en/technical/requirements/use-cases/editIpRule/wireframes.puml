@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Edit IP rule</b>
+  { IP address or CIDR range | "192.0.2.0/24" }
+  { Description | "Build server" }
+  [X] Restrict to specific webservices
+  { Allowed functions | ^core_user_get_users^ }
+  [ ] Enabled
+  {[Save rule] | [Cancel] }
+}
+@endsalt

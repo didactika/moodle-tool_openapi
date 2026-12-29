@@ -6,6 +6,12 @@ order: 30
 
 **Documentation → Open the interactive viewer.**
 
+![The Documentation page with the viewer button, the downloads and the cache purge](asset:en/documentation.png)
+
+1. **Open the interactive viewer** opens the viewer.
+2. **Download JSON** and **Download YAML** save the document, with one pair of buttons for each API.
+3. **Purge OpenAPI catalog cache** makes the next read build the document again.
+
 Swagger UI, shipped with the plugin, rendering this site's own catalog. It
 browses the document and, with web services enabled, sends real requests.
 
@@ -36,6 +42,12 @@ parameters, its return shape, the capabilities it requires and whether it is
 deprecated.
 
 ## Try it out
+
+![An operation open in the viewer, with the API switch, the Authorize button and the Execute button](asset:en/viewer.png)
+
+1. Choose what the viewer shows: **Classic**, **Moodle API** or **Both**.
+2. Select **Authorize** and enter the web service token.
+3. Open a group and an operation, fill in its fields and select **Execute**.
 
 **Try it out** sends a real request to this site's REST endpoint. Three
 things have to be true first.
@@ -97,9 +109,18 @@ out sends what that document describes, untouched: `POST
 The protocol must be enabled, and the token's user needs
 `webservice/restful:use`.
 
+### The Classic / Moodle API / Both switch
+
+Above the catalog, **Classic** shows the web service functions, **Moodle API** the routes of Moodle's router and
+**Both** the two together, grouped by the same components.
+
+Try it out calls a route as yourself: it sends your browser session and, when the request writes, its session key in
+`X-Moodle-Sesskey`. On Moodle 4.5 the session is the only way in: core declares an API key there but does not check it, so entering one under Authorize has no effect. Where the site's Moodle has API keys, the page says so and accepts one under Authorize. OAuth2 sign-in from the viewer is not supported. A route still applies its own checks: the preference routes, for example, only reach your
+own preferences (write `current` as the `{user}`).
+
 ## Downloads
 
-The same page downloads the document as JSON or YAML. Both need
+The **Documentation** page downloads the document as JSON or YAML, for each of the three APIs. Both need
 `tool/openapi:manage`, and both always return the full catalog: an
 administrator who can reach that page can already see everything, so
 filtering it there would hide nothing and only confuse.

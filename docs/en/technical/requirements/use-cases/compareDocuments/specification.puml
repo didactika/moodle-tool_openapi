@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "compareDocuments" as compareDocuments {
+  state "Reading the documents" as ReadingDocuments
+  state valid <<choice>>
+  state "Comparing" as Comparing
+  state found <<choice>>
+  state "Changes written, 0" as ChangesWritten
+  state "Changes written, 1" as StopWritten
+  state "Reason written, 2" as ReasonWritten
+  [*] -down[bold]-> ReadingDocuments : Operator: runs the command
+  ReadingDocuments -down[bold]-> valid
+  valid -down[bold]-> Comparing : [valid]
+  valid -down[dashed]-> ReasonWritten : error: [not valid] A1
+  Comparing -down[bold]-> found : System: writes the changes
+  found -down[bold]-> ChangesWritten : [none to stop at]
+  found -down[dashed]-> StopWritten : [there is one] A2
+  ChangesWritten -down[bold]-> [*]
+  StopWritten -down-> [*]
+  ReasonWritten -down-> [*]
+}
+
+@enduml

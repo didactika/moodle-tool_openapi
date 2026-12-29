@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "purge_cache.php" as page
+participant "document_cache" as cache
+
+A -> page : sesskey
+page -> page : require_sesskey()
+opt A1 key not valid
+  page --> A : error
+end
+page -> cache : purge()
+page --> A : Documentation and notice
+
+@enduml

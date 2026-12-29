@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Contexto - Operador
+
+state "DOCUMENTO_ESCRITO" as DOCUMENT_WRITTEN
+state "CAMBIOS_CONOCIDOS" as CHANGES_KNOWN
+
+[*] -down-> DOCUMENT_WRITTEN : generateDocument
+DOCUMENT_WRITTEN --> DOCUMENT_WRITTEN : generateDocument
+DOCUMENT_WRITTEN -down-> CHANGES_KNOWN : compareDocuments
+CHANGES_KNOWN -down-> [*]
+DOCUMENT_WRITTEN -down-> [*]
+
+@enduml

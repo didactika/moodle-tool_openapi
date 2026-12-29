@@ -37,11 +37,16 @@ $pagetitle = get_string('viewerheading', 'tool_openapi');
 
 $protocol = optional_param('protocol', 'rest', PARAM_ALPHA) === 'restful' ? 'restful' : 'rest';
 
-$PAGE->set_url(new moodle_url('/admin/tool/openapi/pages/documentation/viewer.php', ['protocol' => $protocol]));
+$api = optional_param('api', 'classic', PARAM_ALPHA);
+if (!in_array($api, \tool_openapi\generator\api_composer::APIS, true)) {
+    $api = 'classic';
+}
+
+$PAGE->set_url(new moodle_url('/admin/tool/openapi/pages/documentation/viewer.php', ['protocol' => $protocol, 'api' => $api]));
 $PAGE->navbar->add($pagetitle);
 $PAGE->set_title($pagetitle);
 
-$renderable = new \tool_openapi\output\documentation\viewer_page($protocol);
+$renderable = new \tool_openapi\output\documentation\viewer_page($protocol, $api);
 $context = $renderable->export_for_template($OUTPUT);
 
 $PAGE->requires->css(new moodle_url('/admin/tool/openapi/thirdparty/swagger-ui/swagger-ui.css'));
@@ -50,6 +55,7 @@ $PAGE->requires->js_call_amd('tool_openapi/viewer', 'init', [
     $context['endpoint'],
     $context['elementid'],
     $protocol,
+    $context['coreurl'],
 ]);
 
 echo $OUTPUT->header();

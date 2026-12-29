@@ -163,6 +163,17 @@ final class document_builder {
     }
 
     /**
+     * The site's full name as a document title shows it.
+     *
+     * @return string
+     */
+    public static function site_name(): string {
+        global $SITE;
+
+        return format_string($SITE->fullname, true, ['context' => \context_system::instance()]);
+    }
+
+    /**
      * The document's info block, tied to the Moodle site's own version --
      * this documents whatever the site currently exposes, not tool_openapi's
      * own version.
@@ -177,11 +188,10 @@ final class document_builder {
      * @return array
      */
     private static function build_info(): array {
-        global $CFG, $SITE;
+        global $CFG;
 
         return [
-            'title' => format_string($SITE->fullname, true, ['context' => \context_system::instance()])
-                . ' web services',
+            'title' => self::site_name() . ' web services',
             'version' => $CFG->release,
             'description' => 'Generated from this site\'s external_functions catalog by tool_openapi.',
         ];

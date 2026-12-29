@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Documento" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "MoodleScheduler" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DocumentController" as DocumentController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction
+    entity "Documento\n(Document)" as Document
+  }
+}
+
+actor1 -down-> view : 1: minuto 5 de la hora
+view -down-> DocumentController : 2: rebuildDocument()
+DocumentController -down-> WebServiceFunction : 3: findAll()
+DocumentController -down-> Document : 4: create(operations)
+
+@enduml

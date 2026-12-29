@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Documento" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "TryOperationView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DocumentController" as DocumentController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Operación\n(Operation)" as Operation
+  }
+}
+package "Sistemas externos" as ext {
+  boundary "MoodleWebServices" as ws
+}
+
+actor1 -down-> view : 1: rellena los valores y ejecuta
+view -down-> DocumentController : 2: findOperation(path)
+DocumentController -down-> Operation : 3: readTypes()
+view -right-> ws : 4: execute(function, values)
+
+@enduml

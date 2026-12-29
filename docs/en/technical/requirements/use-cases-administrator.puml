@@ -1,0 +1,45 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+
+rectangle "tool_openapi" {
+  package "Access" {
+    usecase "Turn an access method on or off" as UC_changeAccessMethod
+    usecase "See the tokens" as UC_openTokens
+    usecase "Create a token" as UC_createToken
+    usecase "Delete a token" as UC_deleteToken
+    usecase "See the IP rules" as UC_openIpRules
+    usecase "Add an IP rule" as UC_createIpRule
+    usecase "Edit an IP rule" as UC_editIpRule
+    usecase "Delete an IP rule" as UC_deleteIpRule
+  }
+  package "Document" {
+    usecase "Browse the catalog" as UC_browseCatalog
+    usecase "Try an operation" as UC_tryOperation
+    usecase "Download the document" as UC_downloadDocument
+    usecase "Purge the kept document" as UC_purgeDocumentCache
+  }
+}
+
+A_Administrator --> UC_changeAccessMethod
+A_Administrator --> UC_openTokens
+A_Administrator --> UC_createToken
+A_Administrator --> UC_deleteToken
+A_Administrator --> UC_openIpRules
+A_Administrator --> UC_createIpRule
+A_Administrator --> UC_editIpRule
+A_Administrator --> UC_deleteIpRule
+A_Administrator --> UC_browseCatalog
+A_Administrator --> UC_tryOperation
+A_Administrator --> UC_downloadDocument
+A_Administrator --> UC_purgeDocumentCache
+
+legend
+  Not drawn: 4 use cases of other actors
+end legend
+
+@enduml

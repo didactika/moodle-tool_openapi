@@ -408,4 +408,37 @@ final class wstoken_gate_test extends \advanced_testcase {
         $_SERVER['REMOTE_ADDR'] = '192.0.2.5';
         $this->assertNotNull((new wstoken_gate())->authorize(null));
     }
+
+    /**
+     * A refusal only reads: the token stays where it was and nothing is logged.
+     */
+    public function test_refusal_leaves_the_token_and_logs_nothing(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->request_with_token(['sid' => 'nosuchsession']);
+        $sink = $this->redirectEvents();
+
+        $this->assertNull((new wstoken_gate())->authorize(null));
+
+        $this->assertTrue($DB->record_exists('external_tokens', ['token' => 'validtoken123']));
+        $this->assertSame([], $sink->get_events());
+        $sink->close();
+    }
+
+    /**
+     * In maintenance mode only a user with maintenance access is accepted.
+     */
+    public function test_maintenance_mode_admits_only_users_with_maintenance_access(): void {
+        $this->resetAfterTest();
+        $user = $this->create_rest_user();
+        $this->request_with_token(['userid' => $user->id]);
+        set_config('maintenance_enabled', 1);
+
+        $this->assertNull((new wstoken_gate())->authorize(null));
+
+        $roleid = $this->getDataGenerator()->create_role();
+        assign_capability('moodle/site:maintenanceaccess', CAP_ALLOW, $roleid, \context_system::instance());
+        role_assign($roleid, $user->id, \context_system::instance());
+        $this->assertNotNull((new wstoken_gate())->authorize(null));
+    }
 }

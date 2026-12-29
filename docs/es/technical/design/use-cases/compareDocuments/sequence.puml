@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Operador" as A
+participant "cli/compare.php" as cli
+participant "document_comparator" as comparator
+participant "comparison_report" as report
+
+A -> cli : --from, --to, --format, --fail-on
+cli -> comparator : load(from), load(to)
+cli -> comparator : compare(from, to)
+opt A1 no válidos
+  cli --> A : motivo, 2
+end
+comparator --> cli : document_change[]
+cli -> report : render(changes, format)
+cli -> report : exit_code(changes, failon)
+alt ninguno por el que parar
+  cli --> A : cambios, 0
+else A2 hay alguno
+  cli --> A : cambios, 1
+end
+
+@enduml

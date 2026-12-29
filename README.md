@@ -26,9 +26,10 @@ The catalog is built by reading the functions the site has registered, so a plug
 
 - **Formats:** OpenAPI 3.1 or 3.0, as JSON or YAML.
 - **Protocols:** Moodle's REST server, or Catalyst's `webservice_restful` protocol.
+- **APIs:** the web service functions, the routes of Moodle's router, or both in one document.
 - **Access:** a Moodle session, an IP allowlist, a token issued by the plugin, or an existing web service token, each limited to what you choose.
 - **Viewer:** browse the catalog and send real requests with **Try it out**.
-- **Command line:** write the document without a request or a token.
+- **Command line:** write the document without a request or a token, and compare two of them.
 
 The plugin documents the API. It reads the web service configuration of the site and never changes it, and no access method grants more than it states.
 
@@ -69,11 +70,20 @@ curl -fsS -H "Authorization: Bearer $TOKEN" \
 | `version` | `3.1`, `3.0` | `3.1` |
 | `service` | An external service shortname | All functions in the caller's scope |
 | `protocol` | `rest`, `restful` | `rest` |
+| `api` | `classic`, `core`, `all` | `classic` |
+
+`api=core` documents the routes of Moodle's router, and `api=all` puts them next to the web service functions. Those routes belong to no external service, so only a caller with the whole catalog gets them.
 
 Whoever can run PHP on the server can write the same document from the command line (on 5.1 and 5.2 the path starts with `public/`):
 
 ```console
 php admin/tool/openapi/cli/generate.php --service=my_service --output=openapi.json
+```
+
+To see what an upgrade would break for a client, compare two saved documents. The exit code is `1` on a breaking change and `2` on bad input:
+
+```console
+php admin/tool/openapi/cli/compare.php --from=before.json --to=after.json
 ```
 
 ## Configuration
@@ -87,6 +97,8 @@ Every method is off after installation. A request is authorised when any enabled
 | Plugin token | `Authorization: Bearer <token>` | The functions of the token, or all of them |
 | Existing web service token | `?wstoken=<token>` | The functions of that token's service |
 
+An existing web service token is accepted only while Moodle would let it call a function: web services and the REST or RESTful protocol are enabled, the user of the token holds the capability of that protocol and may log in, the token is permanent, and the token and its service admit the user and the address. In maintenance mode, the user also needs maintenance access.
+
 ### Capabilities
 
 All capabilities apply in the system context.
@@ -95,7 +107,7 @@ All capabilities apply in the system context.
 |---|---|---|
 | `tool/openapi:view` | Manager | Read one service at a time through the Moodle session method |
 | `tool/openapi:viewfullcatalog` | Manager | Read the whole catalog through the Moodle session method |
-| `tool/openapi:manage` | Manager | Manage access and download the document. The pages appear in the administration tree only for users who can also change the site configuration |
+| `tool/openapi:manage` | Manager | Manage access and download the document. The pages appear in the administration tree for whoever holds it |
 
 An hourly scheduled task rebuilds the cached document.
 
@@ -110,6 +122,7 @@ The plugin stores which user issued each token. That is exported with the user's
 | `403 {"error":"access_denied"}` | No access method is enabled for that credential, the token or the IP rule does not allow the request, or `Authorization` does not reach PHP (Apache with PHP-FPM or CGI needs `CGIPassAuth On`) |
 | **Try it out** answers `403` with an empty body | Web services or the REST protocol are disabled on the site |
 | **Try it out** answers `200` with an `exception` | That is how Moodle reports web service errors; read `errorcode`. A token of this plugin does not work to call functions |
+| `403 {"error":"api_not_allowed"}` | `api=core` or `api=all` with a credential limited to a service or a list of functions |
 | A function is missing | Its plugin is not installed, the caller's scope excludes it, or it is listed under `x-moodle-skipped-functions` |
 
 ## Bundled libraries

@@ -46,10 +46,13 @@ class viewer_page implements \renderable, \templatable {
      *
      * @param string $protocol 'rest' (core) or 'restful' (Catalyst's
      *     webservice_restful): which protocol the document and Try it out use.
+     * @param string $api One of generator\api_composer::APIS: which API the viewer shows.
      */
     public function __construct(
         /** @var string Which protocol the viewer documents. */
         private readonly string $protocol = 'rest',
+        /** @var string Which API the viewer shows. */
+        private readonly string $api = 'classic',
     ) {
     }
 
@@ -68,6 +71,7 @@ class viewer_page implements \renderable, \templatable {
             'format' => 'json',
             'inline' => 1,
             'protocol' => $this->protocol,
+            'api' => $this->api,
         ]);
 
         $library = new \moodle_url('/admin/tool/openapi/thirdparty/swagger-ui/swagger-ui-bundle.js');
@@ -75,20 +79,83 @@ class viewer_page implements \renderable, \templatable {
         return [
             'heading' => get_string('viewerheading', 'tool_openapi'),
             'headingdesc' => get_string('viewerheading_desc', 'tool_openapi'),
-            'tokenhint' => $output->notification(
-                get_string($this->protocol === 'restful' ? 'viewertokenhint_restful' : 'viewertokenhint', 'tool_openapi'),
-                \core\output\notification::NOTIFY_INFO,
-                false
-            ),
-            'restwarning' => $this->rest_warning($output),
+            'tokenhint' => $this->token_hint($output),
+            'corehint' => $this->core_hint($output),
+            'restwarning' => $this->api === 'core' ? '' : $this->rest_warning($output),
             'backurl' => (new \moodle_url('/admin/tool/openapi/pages/documentation/index.php'))->out(false),
             'backlabel' => get_string('backtodocumentation', 'tool_openapi'),
             'elementid' => self::ELEMENT_ID,
             'specurl' => $specurl->out(false),
             'libraryurl' => $library->out(false),
             'endpoint' => $CFG->wwwroot . '/webservice/rest/server.php',
-            'protocols' => $this->protocol_switch(),
+            'coreurl' => \core\url::routed_path(\core\router\route_loader_interface::ROUTE_GROUP_API)->out(false),
+            'apis' => $this->api_switch(),
+            'protocols' => $this->api === 'core' ? [] : $this->protocol_switch(),
         ];
+    }
+
+    /**
+     * What Try it out needs for the classic operations.
+     *
+     * @param renderer_base $output
+     * @return string Empty when the viewer shows none.
+     */
+    private function token_hint(renderer_base $output): string {
+        if ($this->api === 'core') {
+            return '';
+        }
+
+        return $output->notification(
+            get_string($this->protocol === 'restful' ? 'viewertokenhint_restful' : 'viewertokenhint', 'tool_openapi'),
+            \core\output\notification::NOTIFY_INFO,
+            false
+        );
+    }
+
+    /**
+     * How Try it out authenticates core's routes, or that core could not describe them.
+     *
+     * @param renderer_base $output
+     * @return string Empty when the viewer shows no core routes.
+     */
+    private function core_hint(renderer_base $output): string {
+        if ($this->api === 'classic') {
+            return '';
+        }
+
+        if (\tool_openapi\local\document_cache::get_core() === null) {
+            return $output->notification(
+                get_string('viewercoreunavailable', 'tool_openapi'),
+                \core\output\notification::NOTIFY_WARNING,
+                false
+            );
+        }
+
+        $hint = class_exists(\core\api\token_manager::class) ? 'viewercorehint_token' : 'viewercorehint';
+
+        return $output->notification(get_string($hint, 'tool_openapi'), \core\output\notification::NOTIFY_INFO, false);
+    }
+
+    /**
+     * The Classic / Moodle API / Both switch.
+     *
+     * @return array[] One entry per API: label, url, active.
+     */
+    private function api_switch(): array {
+        $switch = [];
+        foreach (\tool_openapi\generator\api_composer::APIS as $api) {
+            $url = new \moodle_url('/admin/tool/openapi/pages/documentation/viewer.php', [
+                'protocol' => $this->protocol,
+                'api' => $api,
+            ]);
+            $switch[] = [
+                'label' => get_string('api' . $api, 'tool_openapi'),
+                'url' => $url->out(false),
+                'active' => $api === $this->api,
+            ];
+        }
+
+        return $switch;
     }
 
     /**
@@ -131,7 +198,10 @@ class viewer_page implements \renderable, \templatable {
 
         $switch = [];
         foreach (['rest' => 'REST', 'restful' => 'RESTful'] as $protocol => $label) {
-            $url = new \moodle_url('/admin/tool/openapi/pages/documentation/viewer.php', ['protocol' => $protocol]);
+            $url = new \moodle_url('/admin/tool/openapi/pages/documentation/viewer.php', [
+                'protocol' => $protocol,
+                'api' => $this->api,
+            ]);
             $switch[] = ['label' => $label, 'url' => $url->out(false), 'active' => $protocol === $this->protocol];
         }
 

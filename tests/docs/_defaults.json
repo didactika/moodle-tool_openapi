@@ -1,0 +1,7 @@
+{
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "oamanager",
+    "passwordEnv": "DOCS_PASSWORD"
+  }
+}

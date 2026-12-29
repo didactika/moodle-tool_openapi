@@ -1,0 +1,81 @@
+@startuml
+!theme plain
+hide empty members
+hide circle
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 70
+top to bottom direction
+
+package "Level 1 - Core" <<level1>> {
+  class Document {
+    openapi
+    servers
+    security
+    tags
+  }
+}
+
+package "Level 2 - Structural" <<level2>> {
+  class Operation {
+    operationId
+    tags
+    deprecated
+    requestBody
+    responses
+  }
+  class Scope {
+    unrestricted
+    functions
+  }
+  class AccessMethod {
+    name
+    enabled
+  }
+}
+
+package "Level 3 - Detail" <<level3>> {
+  class WebServiceFunction {
+    name
+    component
+  }
+  class ExternalService {
+    shortname
+    enabled
+  }
+  class Token {
+    name
+    tokenhash
+    allowedfunctions
+    iprestriction
+    lastused
+  }
+  class IpRule {
+    iprange
+    description
+    allowedfunctions
+    enabled
+  }
+}
+
+package "Level 4 - Support" <<level4>> {
+  class Change {
+    change
+    direction
+    subject
+    breaking
+  }
+}
+
+Document "1" *-down- "0..*" Operation : is made of
+Scope "1" -up- "0..*" Document : narrows
+AccessMethod "0..*" -left- "0..1" Scope : gives the reader
+Operation "0..1" -down- "0..1" WebServiceFunction : describes
+Scope "0..*" -down- "0..*" WebServiceFunction : names
+ExternalService "0..*" -left- "0..*" WebServiceFunction : lists
+AccessMethod "1" -down- "0..*" Token : accepts
+AccessMethod "1" -down- "0..*" IpRule : accepts
+WebServiceFunction -[hidden]down- Change
+Change "0..*" .up.> "1..2" Operation : affects
+
+@enduml

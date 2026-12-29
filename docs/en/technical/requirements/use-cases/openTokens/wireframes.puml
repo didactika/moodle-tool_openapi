@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Tokens</b>
+  [Create token]
+  {#
+    <b>Name</b> | <b>Allowed functions</b> | <b>Last used</b> | .
+    Documentation site | Full catalog | Never | [Delete token]
+  }
+}
+@endsalt

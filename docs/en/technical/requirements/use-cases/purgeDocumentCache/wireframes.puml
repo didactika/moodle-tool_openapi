@@ -1,0 +1,6 @@
+@startsalt
+{+
+  <b>Cache</b>
+  [Purge OpenAPI catalog cache]
+}
+@endsalt

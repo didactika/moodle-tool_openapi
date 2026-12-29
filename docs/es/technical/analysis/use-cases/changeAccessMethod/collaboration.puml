@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Acceso" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ChangeAccessMethodView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "AccessMethodController" as AccessMethodController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Método de acceso\n(AccessMethod)" as AccessMethod
+  }
+}
+
+actor1 -down-> view : 1: mueve el conmutador
+view -down-> AccessMethodController : 2: change(enabled)
+AccessMethodController -down-> AccessMethod : 3: setEnabled(enabled)
+
+@enduml

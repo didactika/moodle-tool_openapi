@@ -1,0 +1,39 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Automatización" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary GenerateDocumentCommand
+    boundary CompareDocumentsCommand
+  }
+  rectangle "Control" <<controlLayer>> {
+    control DocumentController
+    control CompareDocumentsController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Servicio externo\n(ExternalService)" as ExternalService
+    entity "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction
+    entity "Documento\n(Document)" as Document
+    entity "Operación\n(Operation)" as Operation
+    entity "Cambio\n(Change)" as Change
+  }
+}
+
+GenerateDocumentCommand -down-> DocumentController
+DocumentController -down-> WebServiceFunction
+DocumentController -down-> ExternalService
+DocumentController -down-> Document
+CompareDocumentsCommand -down-> CompareDocumentsController
+CompareDocumentsController -down-> Document
+CompareDocumentsController -down-> Operation
+CompareDocumentsController -down-> Change
+
+legend
+  No dibujadas: las clases de otros paquetes
+end legend
+
+@enduml

@@ -1,0 +1,7 @@
+@startsalt
+{+
+  ¿Eliminar el token «Sitio de documentación»?
+  Cualquier integración que lo use perderá el acceso de inmediato.
+  {[Continuar] | [Cancelar] }
+}
+@endsalt

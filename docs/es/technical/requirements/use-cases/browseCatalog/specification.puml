@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "browseCatalog" as browseCatalog {
+  state "Catálogo mostrado" as CatalogShown
+  state "Otra API u otro protocolo mostrado" as OtherShown
+  state "Operación mostrada" as OperationShown
+  [*] -down[bold]-> CatalogShown : Administrador: abre el visor
+  CatalogShown -down[bold]-> OtherShown : Administrador: elige API y protocolo
+  OtherShown -down[bold]-> OperationShown : Administrador: abre una operación
+  OperationShown -down[bold]-> [*]
+  CatalogShown -right[dashed]-> CatalogShown : [protocolo desactivado, avisa] A1
+  OtherShown -right[dashed]-> OtherShown : [sin rutas, avisa] A2
+}
+
+@enduml

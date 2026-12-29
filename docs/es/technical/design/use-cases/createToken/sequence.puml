@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as A
+participant "tokens/create.php" as page
+participant "token_form" as form
+database "Base de datos" as db
+participant "caché newtoken" as cache
+participant "tokens/index.php" as list
+
+A -> page : Crear token
+page -> form : display()
+opt A2 cancelar
+  page --> A : vuelta a la lista
+end
+A -> form : datos
+form -> form : validation()
+opt A1 no válido
+  form --> A : errores
+end
+page -> db : guarda el resumen
+page -> page : token_created
+page -> cache : texto, cinco minutos
+page -> list : redirige
+list -> cache : toma el texto y lo borra
+alt primera vez
+  list --> A : texto y lista
+else A3 después
+  list --> A : solo la lista
+end
+
+@enduml

@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Reglas de IP</b>
+  [Añadir regla de IP]
+  {#
+    <b>Dirección IP o rango CIDR</b> | <b>Descripción</b> | <b>Estado</b> | . | .
+    192.0.2.0/24 | Servidor de compilación | Activado | [Editar] | [Eliminar]
+  }
+}
+@endsalt

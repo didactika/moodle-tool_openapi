@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "tokens/index.php" as page
+participant "index_page" as list
+database "Moodle database" as db
+
+A -> page : opens the tokens
+page -> db : reads the tokens, newest first
+page -> list : export_for_template()
+alt there are some
+  page --> A : list
+else A1 none
+  page --> A : message and Create token
+end
+
+@enduml

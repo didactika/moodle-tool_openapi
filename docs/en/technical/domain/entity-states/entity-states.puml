@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+top to bottom direction
+
+state "Token" as TokenLife {
+  state "Never used" as NeverUsed
+  state "In use" as InUse
+  [*] -down-> NeverUsed : createToken
+  NeverUsed -down-> InUse : readDocument
+  NeverUsed -right-> [*] : deleteToken
+  InUse -down-> [*] : deleteToken
+}
+
+state "IP rule" as RuleLife {
+  state "Enabled" as Enabled
+  state "Disabled" as Disabled
+  [*] -down-> Enabled : createIpRule
+  [*] -down-> Disabled : createIpRule
+  Enabled -down-> Disabled : editIpRule
+  Disabled -up-> Enabled : editIpRule
+  Enabled -down-> [*] : deleteIpRule
+  Disabled -down-> [*] : deleteIpRule
+}
+
+legend
+  A token has no other states: it does not expire and is not switched off.
+end legend
+
+@enduml

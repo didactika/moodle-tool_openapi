@@ -31,7 +31,9 @@
     Context variables required for this template:
     * heading - Section heading
     * headingdesc - Sentence under the heading
-    * tokenhint - Pre-rendered notification: what a reader needs before Try it out will work
+    * tokenhint - Pre-rendered notification: what a reader needs before Try it out will work on classic operations
+    * corehint - Pre-rendered notification about core routes, empty when the viewer shows none
+    * apis - Classic / Moodle API / Both switch (label, url, active)
     * restwarning - Pre-rendered notification, empty unless the REST protocol is off
     * backurl / backlabel - The way back to the documentation page
     * libraryurl - The bundled Swagger UI script
@@ -43,11 +45,16 @@
         "heading": "Interactive viewer",
         "headingdesc": "Browse every function this site exposes.",
         "tokenhint": "<div class=\"alert alert-info\">Paste a token into the wstoken field.</div>",
+        "corehint": "",
         "restwarning": "",
         "backurl": "https://example.com/documentation/index.php",
         "backlabel": "Back to documentation",
         "libraryurl": "https://example.com/thirdparty/swagger-ui/swagger-ui-bundle.js",
         "elementid": "tool_openapi-viewer",
+        "apis": [
+            {"label": "Classic", "url": "https://example.com/viewer.php?api=classic", "active": true},
+            {"label": "Moodle API", "url": "https://example.com/viewer.php?api=core", "active": false}
+        ],
         "protocols": [
             {"label": "REST", "url": "https://example.com/viewer.php?protocol=rest", "active": true},
             {"label": "RESTful", "url": "https://example.com/viewer.php?protocol=restful", "active": false}
@@ -59,6 +66,14 @@
 <h3>{{heading}}</h3>
 <p class="text-muted">{{headingdesc}}</p>
 
+{{#apis.0}}
+<div class="btn-group mb-3 mr-2" role="group">
+    {{#apis}}
+    <a href="{{url}}" class="btn btn-sm {{#active}}btn-primary{{/active}}{{^active}}btn-outline-primary{{/active}}"{{#active}} aria-current="page"{{/active}}>{{label}}</a>
+    {{/apis}}
+</div>
+{{/apis.0}}
+
 {{#protocols.0}}
 <div class="btn-group mb-3" role="group">
     {{#protocols}}
@@ -69,6 +84,7 @@
 
 {{{restwarning}}}
 {{{tokenhint}}}
+{{{corehint}}}
 
 <script src="{{libraryurl}}"></script>
 <div id="{{elementid}}"></div>

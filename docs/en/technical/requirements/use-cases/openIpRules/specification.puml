@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openIpRules" as openIpRules {
+  state "Looking for the rules" as LookingForRules
+  state any <<choice>>
+  state "List shown" as ListShown
+  state "Empty list shown" as EmptyListShown
+  [*] -down[bold]-> LookingForRules : Administrator: opens the rules
+  LookingForRules -down[bold]-> any
+  any -down[bold]-> ListShown : [there are some]
+  any -down[dashed]-> EmptyListShown : [none] A1
+  ListShown -down[bold]-> [*]
+  EmptyListShown -down-> [*]
+}
+
+@enduml

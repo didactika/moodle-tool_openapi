@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Operator" as actor1
+
+package "Automation" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "CompareDocumentsCommand" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "CompareDocumentsController" as CompareDocumentsController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Document
+    entity Operation
+    entity Change
+  }
+}
+
+actor1 -down-> view : 1: runs the command
+view -down-> CompareDocumentsController : 2: compareDocuments(from, to) : Change[]
+CompareDocumentsController -down-> Document : 3: read(file)
+CompareDocumentsController -down-> Operation : 4: findAll()
+CompareDocumentsController -down-> Change : 5: create(kind, breaking)
+view -down-> CompareDocumentsController : 6: mustStop(changes, level) : boolean
+
+@enduml

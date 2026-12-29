@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "purgeDocumentCache" as purgeDocumentCache {
+  state "Documentación mostrada" as DocumentationShown
+  state valid <<choice>>
+  state "Caché vacía" as CacheEmpty
+  state "Error mostrado" as ErrorShown
+  [*] -down[bold]-> DocumentationShown : Administrador: abre Documentación
+  DocumentationShown -down[bold]-> valid : Administrador: purga la caché
+  valid -down[bold]-> CacheEmpty : [clave válida]
+  valid -down[dashed]-> ErrorShown : error: [clave] A1
+  CacheEmpty -down[bold]-> [*]
+  ErrorShown -down-> [*]
+}
+
+@enduml

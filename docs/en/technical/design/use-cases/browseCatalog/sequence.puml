@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "viewer.php" as page
+participant "viewer.js" as js
+participant "Swagger UI" as ui
+participant "download.php" as download
+
+A -> page : protocol, api
+page --> A : switches and warnings (A1, A2)
+page -> js : init(specUrl, endpoint, ...)
+js -> ui : starts it
+ui -> download : format=json, inline=1
+download --> ui : document
+ui --> A : groups of operations
+A -> ui : opens an operation
+ui --> A : parameters and answer
+
+@enduml

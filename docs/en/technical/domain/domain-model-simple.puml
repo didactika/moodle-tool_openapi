@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+hide empty members
+hide circle
+skinparam linetype polyline
+skinparam nodesep 80
+top to bottom direction
+
+class Document
+class Operation
+class Scope
+class AccessMethod
+class WebServiceFunction
+class Token
+class IpRule
+
+Document "1" *-down- "0..*" Operation
+Document "0..*" -down- "1" Scope
+AccessMethod "0..*" -left- "0..1" Scope
+Operation "0..1" -down- "0..1" WebServiceFunction
+Scope "0..*" -down- "0..*" WebServiceFunction
+AccessMethod "1" -down- "0..*" Token
+AccessMethod "1" -down- "0..*" IpRule
+
+legend
+  Not drawn: ExternalService, Change
+end legend
+
+@enduml

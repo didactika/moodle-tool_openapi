@@ -1,0 +1,7 @@
+@startsalt
+{+
+  Delete the token 'Documentation site'?
+  Any integrator using it will lose access immediately.
+  {[Continue] | [Cancel] }
+}
+@endsalt

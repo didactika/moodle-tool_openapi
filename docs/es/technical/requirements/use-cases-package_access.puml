@@ -1,0 +1,35 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+
+rectangle "tool_openapi" {
+  package "Acceso" {
+    usecase "Activar o desactivar un método de acceso" as UC_changeAccessMethod
+    usecase "Ver los tokens" as UC_openTokens
+    usecase "Crear un token" as UC_createToken
+    usecase "Eliminar un token" as UC_deleteToken
+    usecase "Ver las reglas de IP" as UC_openIpRules
+    usecase "Añadir una regla de IP" as UC_createIpRule
+    usecase "Editar una regla de IP" as UC_editIpRule
+    usecase "Eliminar una regla de IP" as UC_deleteIpRule
+  }
+}
+
+A_Administrator --> UC_changeAccessMethod
+A_Administrator --> UC_openTokens
+A_Administrator --> UC_createToken
+A_Administrator --> UC_deleteToken
+A_Administrator --> UC_openIpRules
+A_Administrator --> UC_createIpRule
+A_Administrator --> UC_editIpRule
+A_Administrator --> UC_deleteIpRule
+
+legend
+  No dibujados: 8 casos de uso de otros paquetes
+end legend
+
+@enduml

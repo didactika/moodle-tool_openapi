@@ -6,6 +6,12 @@ order: 30
 
 **Documentación → Abrir el visor interactivo.**
 
+![La página Documentación con el botón del visor, las descargas y la purga de la caché](asset:es/documentation.png)
+
+1. **Abrir el visor interactivo** abre el visor.
+2. **Descargar JSON** y **Descargar YAML** guardan el documento, con un par de botones para cada API.
+3. **Purgar la caché del catálogo OpenAPI** hace que la siguiente lectura reconstruya el documento.
+
 Swagger UI, incluido con el plugin, muestra el catálogo del propio sitio. Explora el documento y, con los servicios web
 activados, envía peticiones reales.
 
@@ -28,6 +34,12 @@ Todo empieza plegado. Despliegue un grupo y luego una operación para ver sus pa
 capacidades que exige y si está obsoleta.
 
 ## Try it out
+
+![Una operación abierta en el visor, con el conmutador de API, el botón Authorize y el botón Execute](asset:es/viewer.png)
+
+1. Elija qué muestra el visor: **Clásica**, **API de Moodle** o **Ambas**.
+2. Pulse **Authorize** e introduzca el token de servicio web.
+3. Abra un grupo y una operación, rellene sus campos y pulse **Execute**.
 
 **Try it out** envía una petición real al punto de acceso REST del sitio. Antes deben cumplirse tres cosas.
 
@@ -68,9 +80,18 @@ conmutador **REST / RESTful** sobre el catálogo. RESTful carga el documento `?p
 documento describe: `POST /webservice/restful/server.php/<función>`, el token de Authorize en la cabecera `Authorization` y
 el cuerpo como JSON. El protocolo debe estar activado y el usuario del token necesita `webservice/restful:use`.
 
+### El conmutador Clásica / API de Moodle / Ambas
+
+Sobre el catálogo, **Clásica** muestra las funciones de servicios web, **API de Moodle** las rutas del enrutador de
+Moodle y **Ambas** las dos juntas, agrupadas por los mismos componentes.
+
+Try it out llama a una ruta como usted: envía la sesión del navegador y, cuando la petición escribe, su clave de sesión
+en `X-Moodle-Sesskey`. En Moodle 4.5 la sesión es la única vía: el núcleo declara ahí una clave de API pero no la comprueba, así que introducirla en Authorize no tiene efecto. Si el Moodle del sitio tiene claves de API, la página lo dice y admite una en Authorize. No se puede iniciar sesión con OAuth2 desde el visor. Cada ruta aplica además sus propias comprobaciones: las de preferencias, por ejemplo,
+solo alcanzan las preferencias propias (escriba `current` como `{user}`).
+
 ## Descargas
 
-La misma página descarga el documento como JSON o YAML. Ambas exigen `tool/openapi:manage` y devuelven siempre el catálogo
+La página **Documentación** descarga el documento como JSON o YAML, para cada una de las tres API. Ambas exigen `tool/openapi:manage` y devuelven siempre el catálogo
 completo.
 
 ## La caché

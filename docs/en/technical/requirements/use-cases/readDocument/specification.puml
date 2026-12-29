@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "readDocument" as readDocument {
+  state "Checking the request" as CheckingRequest
+  state valid <<choice>>
+  state "Looking for a method that accepts" as Authorizing
+  state allowed <<choice>>
+  state "Preparing the document" as PreparingDocument
+  state found <<choice>>
+  state "Document received" as DocumentReceived
+  state "Error received" as ErrorReceived
+  [*] -down[bold]-> CheckingRequest : Reader: requests the document
+  CheckingRequest -down[bold]-> valid
+  valid -down[bold]-> Authorizing : [valid]
+  Authorizing -down[bold]-> allowed
+  allowed -down[bold]-> PreparingDocument : [accepted]
+  PreparingDocument -down[bold]-> found : System: narrows and converts\nbuilds it if not kept A5\nwithout the routes A6
+  found -down[bold]-> DocumentReceived : [found]
+  valid -down[dashed]-> ErrorReceived : error: [value] A1
+  allowed -down[dashed]-> ErrorReceived : error: [nobody accepts] A2\nerror: [API not allowed] A3
+  found -down[dashed]-> ErrorReceived : error: [no such service] A4
+  DocumentReceived -down[bold]-> [*]
+  ErrorReceived -down-> [*]
+}
+
+@enduml

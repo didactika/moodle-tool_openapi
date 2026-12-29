@@ -1,0 +1,33 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+actor "Lector" as A_Reader
+actor "Sistema" as A_System
+
+rectangle "tool_openapi" {
+  package "Documento" {
+    usecase "Leer el documento" as UC_readDocument
+    usecase "Explorar el catálogo" as UC_browseCatalog
+    usecase "Probar una operación" as UC_tryOperation
+    usecase "Descargar el documento" as UC_downloadDocument
+    usecase "Purgar el documento conservado" as UC_purgeDocumentCache
+    usecase "Reconstruir el documento conservado" as UC_rebuildDocument
+  }
+}
+
+A_Reader --> UC_readDocument
+A_Administrator --> UC_browseCatalog
+A_Administrator --> UC_tryOperation
+A_Administrator --> UC_downloadDocument
+A_Administrator --> UC_purgeDocumentCache
+A_System --> UC_rebuildDocument
+
+legend
+  No dibujados: 10 casos de uso de otros paquetes
+end legend
+
+@enduml

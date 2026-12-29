@@ -89,12 +89,11 @@ to read the documentation. It is passed as `?wstoken=<token>`, the same way
 Moodle's own REST endpoint takes it -- not as a `Bearer` header, which is
 this plugin's own tokens.
 
-The token must not have expired, and its service must still be enabled.
+The token, its user and its service must meet every condition that Moodle checks on them when the token is used.
 
 Scope: always exactly that token's service functions, computed live from
 `external_services_functions`. Never the full catalog, not even for an
-administrator's token. Enabling this method therefore adds no authorization
-surface: whoever holds such a token could already call those functions.
+administrator's token.
 
 The tokens themselves are created and revoked on Moodle's own page (**Site
 administration → Server → Web services → Manage tokens**), which is where

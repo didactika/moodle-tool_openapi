@@ -1,0 +1,25 @@
+entry_point,kind,location,use_case,reason
+openapi.php,page,openapi.php:85,readDocument,
+pages/access_control/index.php,page,pages/access_control/index.php:34,changeAccessMethod,
+pages/access_control/toggle.php,page,pages/access_control/toggle.php:45,changeAccessMethod,
+pages/tokens/index.php,page,pages/tokens/index.php:36,openTokens,
+pages/tokens/create.php,page,pages/tokens/create.php:48,createToken,
+pages/tokens/delete.php,page,pages/tokens/delete.php:52,deleteToken,
+pages/ip_rules/index.php,page,pages/ip_rules/index.php:31,openIpRules,
+pages/ip_rules/create.php,page,pages/ip_rules/create.php:48,createIpRule,
+pages/ip_rules/edit.php,page,pages/ip_rules/edit.php:61,editIpRule,
+pages/ip_rules/delete.php,page,pages/ip_rules/delete.php:50,deleteIpRule,
+pages/documentation/index.php,page,pages/documentation/index.php:28,downloadDocument,
+pages/documentation/download.php,page,pages/documentation/download.php:61,downloadDocument,
+pages/documentation/viewer.php,page,pages/documentation/viewer.php:49,browseCatalog,
+pages/documentation/purge_cache.php,page,pages/documentation/purge_cache.php:35,purgeDocumentCache,
+amd/src/viewer.js,export,amd/src/viewer.js:185,tryOperation,
+token_form,form,classes/form/token_form.php:90,createToken,
+ip_rule_form,form,classes/form/ip_rule_form.php:79,createIpRule,
+ip_rule_form (edit),form,classes/form/ip_rule_form.php:37,editIpRule,
+cli/generate.php,command,cli/generate.php:71,generateDocument,
+cli/compare.php,command,cli/compare.php:76,compareDocuments,
+regenerate_spec_task,job,classes/task/regenerate_spec_task.php:47,rebuildDocument,
+settings.php,settings,settings.php:53,,"It adds the pages to the menu of the site administration"
+privacy provider,privacy,classes/privacy/provider.php:58,,"Moodle calls it to export or delete the data of a person"
+xmldb_tool_openapi_upgrade,setup,db/upgrade.php:31,,"Runs once for each version and changes the table of tokens"

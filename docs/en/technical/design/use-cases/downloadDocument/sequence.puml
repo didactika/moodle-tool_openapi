@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "download.php" as page
+participant "document_cache" as cache
+participant "generator" as generator
+
+A -> page : format, api
+opt A1 value that does not exist
+  page --> A : error
+end
+page -> cache : get()
+cache --> page : document
+opt routes of Moodle
+  page -> cache : get_core()
+  cache --> page : routes, or null in A2
+  page -> generator : api_composer::compose()
+end
+opt YAML
+  page -> generator : yaml_encoder::encode()
+end
+page --> A : file
+
+@enduml

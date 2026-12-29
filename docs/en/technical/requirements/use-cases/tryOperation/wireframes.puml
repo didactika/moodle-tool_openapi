@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>core_user_get_users_by_field</b>
+  { field | "email" }
+  { values | "ana@example.org" }
+  { moodlewsrestformat | ^json^ }
+  [Execute]
+  --
+  <b>200</b>
+  The answer of Moodle, in JSON
+}
+@endsalt

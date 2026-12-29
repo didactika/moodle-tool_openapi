@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Acceso" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "CreateIpRuleView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "IpRuleController" as IpRuleController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Regla de IP\n(IpRule)" as IpRule
+    entity "Función de servicio web\n(WebServiceFunction)" as WebServiceFunction
+  }
+}
+
+actor1 -down-> view : 1: escribe los datos y guarda
+view -down-> IpRuleController : 2: validateRule(data) : boolean
+IpRuleController -down-> WebServiceFunction : 3: findNames()
+view -down-> IpRuleController : 4: createRule(data)
+IpRuleController -down-> IpRule : 5: create(range, functions, enabled)
+
+@enduml

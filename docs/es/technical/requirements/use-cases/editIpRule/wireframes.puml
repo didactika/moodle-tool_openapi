@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Editar regla de IP</b>
+  { Dirección IP o rango CIDR | "192.0.2.0/24" }
+  { Descripción | "Servidor de compilación" }
+  [X] Restringir a servicios web concretos
+  { Funciones permitidas | ^core_user_get_users^ }
+  [ ] Activada
+  {[Guardar regla] | [Cancelar] }
+}
+@endsalt

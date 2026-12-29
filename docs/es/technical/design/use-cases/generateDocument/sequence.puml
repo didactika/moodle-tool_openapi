@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Operador" as A
+participant "cli/generate.php" as cli
+participant "cli_generator" as service
+participant "generator" as generator
+
+A -> cli : --service, --protocol, --api, --output
+cli -> service : generate(service, protocol, api)
+opt A1 no válidas
+  cli --> A : motivo, 1
+end
+service -> generator : document_builder::build()
+service -> generator : servicio y protocolo
+opt rutas de Moodle
+  service -> generator : core_document::build()
+  generator --> service : rutas, o null en A2
+end
+service -> service : relative_to_site()
+service --> cli : documento
+opt A3 fichero no escrito
+  cli --> A : motivo, 1
+end
+cli --> A : fichero o salida, 0
+
+@enduml

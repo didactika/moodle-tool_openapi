@@ -29,8 +29,8 @@ require(__DIR__ . '/../../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 
 [$options, $unrecognized] = cli_get_params(
-    ['service' => null, 'protocol' => 'rest', 'output' => null, 'help' => false],
-    ['s' => 'service', 'p' => 'protocol', 'o' => 'output', 'h' => 'help']
+    ['service' => null, 'protocol' => 'rest', 'api' => 'classic', 'output' => null, 'help' => false],
+    ['s' => 'service', 'p' => 'protocol', 'a' => 'api', 'o' => 'output', 'h' => 'help']
 );
 
 if ($unrecognized) {
@@ -45,6 +45,9 @@ Options:
 -p, --protocol=rest|restful
                            rest: core's webservice/rest/server.php (default);
                            restful: webservice_restful's per-function URLs
+-a, --api=classic|core|all
+                           classic: the web service functions (default); core: the routes of
+                           Moodle's router; all: both. core and all cannot be used with --service
 -o, --output=<file>        Write to this file instead of standard output
 -h, --help                 Print this help
 
@@ -58,14 +61,18 @@ Example:
 }
 
 // An option given without "=value" comes back as true.
-foreach (['service', 'protocol', 'output'] as $name) {
+foreach (['service', 'protocol', 'api', 'output'] as $name) {
     if ($options[$name] === true || $options[$name] === '') {
         cli_error("--{$name} needs a value, see --help");
     }
 }
 
 try {
-    $document = \tool_openapi\local\cli_generator::generate($options['service'], (string) $options['protocol']);
+    $document = \tool_openapi\local\cli_generator::generate(
+        $options['service'],
+        (string) $options['protocol'],
+        (string) $options['api']
+    );
 } catch (\moodle_exception $e) {
     cli_error($e->getMessage());
 }

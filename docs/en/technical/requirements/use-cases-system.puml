@@ -1,0 +1,21 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "System" as A_System
+
+rectangle "tool_openapi" {
+  package "Document" {
+    usecase "Rebuild the kept document" as UC_rebuildDocument
+  }
+}
+
+A_System --> UC_rebuildDocument
+
+legend
+  Not drawn: 15 use cases of other actors
+end legend
+
+@enduml

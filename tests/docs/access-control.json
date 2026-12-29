@@ -1,0 +1,1 @@
+{"name":"access-control","path":"/admin/tool/openapi/pages/access_control/index.php?lang={lang}","actions":[{"action":"dismissTours"},{"action":"waitForIdle"}],"crop":"#region-main","padding":{"top":4,"right":16,"bottom":16,"left":16},"hide": ["[data-region=footer-container-popover]"]}

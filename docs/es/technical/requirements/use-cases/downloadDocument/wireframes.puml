@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Catálogo</b>
+  [Abrir el visor interactivo]
+  {
+    Clásica | [Descargar JSON] | [Descargar YAML]
+    API de Moodle | [Descargar JSON] | [Descargar YAML]
+    Ambas | [Descargar JSON] | [Descargar YAML]
+  }
+}
+@endsalt

@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Operator" as A_Operator
+
+rectangle "tool_openapi" {
+  package "Automation" {
+    usecase "Generate the document from the command line" as UC_generateDocument
+    usecase "Compare two documents" as UC_compareDocuments
+  }
+}
+
+A_Operator --> UC_generateDocument
+A_Operator --> UC_compareDocuments
+
+legend
+  Not drawn: 14 use cases of other packages
+end legend
+
+@enduml

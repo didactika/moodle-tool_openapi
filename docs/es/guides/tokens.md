@@ -11,10 +11,15 @@ que dos.
 
 **Dónde:** Control de acceso → la rueda dentada de *Token del plugin*.
 
+![La lista de tokens con el botón Crear token y el icono para eliminar un token](asset:es/tokens.png)
+
+1. Pulse **Crear token** para emitir uno.
+2. Pulse la papelera de la fila de un token para borrarlo y confírmelo.
+
 ## Emitir uno
 
 **Crear token** pide un nombre y dos restricciones opcionales. El nombre es para usted: le dice dentro de seis meses a qué
-integración pertenece, y es lo que aparece en el registro del sitio al crearlo o borrarlo.
+integración pertenece. El registro del sitio identifica el token por su id, no por su nombre.
 
 El token se muestra **una sola vez**, justo tras crearlo, en la página de la lista. Solo se guarda un resumen SHA-256:
 
@@ -22,6 +27,14 @@ El token se muestra **una sola vez**, justo tras crearlo, en la página de la li
 - Recargar la página no lo vuelve a mostrar. Se guarda cinco minutos en una caché de sesión y se descarta la primera vez que
   se muestra.
 - Perderlo significa emitir uno nuevo y borrar el antiguo.
+
+![El formulario Crear token con un nombre, las dos restricciones y un rango de IP](asset:es/tokens-create.png)
+
+1. Escriba un **Nombre**.
+2. Deje **Restringir a servicios web concretos** sin marcar para todo el catálogo, o márquelo y elija las funciones.
+3. Marque **Permitir solo peticiones desde determinadas direcciones IP** si el token solo debe servir desde algunas direcciones.
+4. Escriba la **Dirección IP o rango CIDR**.
+5. Pulse **Crear token** y copie el token en la página siguiente.
 
 ## Usar uno
 

@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Sistema" as A
+participant "regenerate_spec_task" as task
+participant "document_cache" as cache
+participant "document_builder" as builder
+participant "core_document" as core
+
+A -> task : execute()
+task -> cache : purge()
+task -> cache : get()
+cache -> builder : build()
+builder --> cache : documento
+task -> cache : get_core()
+cache -> core : build()
+alt con rutas
+  core --> cache : rutas
+else A1 sin rutas
+  core --> cache : null
+end
+
+@enduml

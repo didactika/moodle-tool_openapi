@@ -210,4 +210,21 @@ final class openapi_downgrader_test extends \basic_testcase {
         $this->assertSame('array', $schema['anyOf'][1]['type']);
         $this->assertEquals(new \stdClass(), $schema['anyOf'][1]['items']);
     }
+
+    /**
+     * A schema's examples list becomes one example; named example maps stay.
+     */
+    public function test_schema_examples_become_one_example(): void {
+        $schema = ['type' => 'string', 'examples' => ['a', 'b']];
+        $named = ['one' => ['value' => 'a']];
+
+        $document = openapi_downgrader::to_3_0([
+            'openapi' => '3.1.0',
+            'paths' => [],
+            'components' => ['schemas' => ['s' => $schema], 'parameters' => ['p' => ['examples' => $named]]],
+        ]);
+
+        $this->assertSame(['type' => 'string', 'example' => 'a'], $document['components']['schemas']['s']);
+        $this->assertSame($named, $document['components']['parameters']['p']['examples']);
+    }
 }

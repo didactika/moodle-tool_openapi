@@ -1,0 +1,46 @@
+entity,operation,use_case,reason
+Document,list,,"There is one for the site"
+Document,open,readDocument;browseCatalog;downloadDocument,
+Document,create,rebuildDocument;generateDocument,
+Document,edit,,"It is built again as a whole"
+Document,delete,purgeDocumentCache,
+Operation,list,browseCatalog,
+Operation,open,browseCatalog;tryOperation,
+Operation,create,,"It comes with its function or its route"
+Operation,edit,,"It says what its function declares"
+Operation,delete,,"It goes with its function or its route"
+AccessMethod,list,changeAccessMethod,
+AccessMethod,open,,"It has no page; it is a row of Access control"
+AccessMethod,create,,"There are four, part of the code"
+AccessMethod,edit,changeAccessMethod,
+AccessMethod,delete,,"There are four, part of the code"
+Scope,list,,"It is not stored: it lasts one request"
+Scope,open,,"It is not stored: it lasts one request"
+Scope,create,readDocument,
+Scope,edit,,"It does not change once created"
+Scope,delete,,"It is not stored: it lasts one request"
+Token,list,openTokens,
+Token,open,,"The list shows everything about it"
+Token,create,createToken,
+Token,edit,,"It is deleted and another one is created"
+Token,delete,deleteToken,
+IpRule,list,openIpRules,
+IpRule,open,editIpRule,
+IpRule,create,createIpRule,
+IpRule,edit,editIpRule,
+IpRule,delete,deleteIpRule,
+WebServiceFunction,list,createToken;createIpRule;editIpRule,
+WebServiceFunction,open,,"It is seen as an operation of the document"
+WebServiceFunction,create,,"Moodle does it when a plugin is installed"
+WebServiceFunction,edit,,"Moodle does it when a plugin is updated"
+WebServiceFunction,delete,,"Moodle does it when a plugin is removed"
+ExternalService,list,,"With the web services pages of Moodle"
+ExternalService,open,,"With the web services pages of Moodle"
+ExternalService,create,,"With the web services pages of Moodle"
+ExternalService,edit,,"With the web services pages of Moodle"
+ExternalService,delete,,"With the web services pages of Moodle"
+Change,list,compareDocuments,
+Change,open,,"It is a line of the report"
+Change,create,compareDocuments,
+Change,edit,,"It is not stored: it lasts one comparison"
+Change,delete,,"It is not stored: it lasts one comparison"

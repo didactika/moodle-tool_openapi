@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "rebuildDocument" as rebuildDocument {
+  state "Construyendo el documento" as BuildingDocument
+  state described <<choice>>
+  state "Todo conservado" as EverythingKept
+  state "Solo las funciones conservadas" as FunctionsKept
+  [*] -down[bold]-> BuildingDocument : Sistema: minuto 5 de la hora
+  BuildingDocument -down[bold]-> described : Sistema: vacía la caché y construye
+  described -down[bold]-> EverythingKept : [con rutas]
+  described -down[dashed]-> FunctionsKept : [sin rutas] A1
+  EverythingKept -down[bold]-> [*]
+  FunctionsKept -down-> [*]
+}
+
+@enduml

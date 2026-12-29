@@ -1,0 +1,21 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Lector" as A_Reader
+
+rectangle "tool_openapi" {
+  package "Documento" {
+    usecase "Leer el documento" as UC_readDocument
+  }
+}
+
+A_Reader --> UC_readDocument
+
+legend
+  No dibujados: 15 casos de uso de otros actores
+end legend
+
+@enduml

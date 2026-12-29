@@ -1,0 +1,54 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Document" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary DocumentApi
+    boundary BrowseCatalogView
+    boundary TryOperationView
+    boundary DownloadDocumentView
+    boundary PurgeDocumentCacheView
+    boundary MoodleScheduler
+  }
+  rectangle "Control" <<controlLayer>> {
+    control AccessMethodController
+    control DocumentController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity AccessMethod
+    entity Scope
+    entity ExternalService
+    entity Document
+    entity Operation
+    entity WebServiceFunction
+  }
+}
+
+DocumentApi -down-> AccessMethodController
+AccessMethodController -down-> AccessMethod
+AccessMethodController -down-> Scope
+DocumentApi -down-> DocumentController
+DocumentController -down-> Scope
+DocumentController -down-> ExternalService
+DocumentController -down-> Document
+BrowseCatalogView -down-> DocumentController
+Document -right-> Operation
+TryOperationView -down-> DocumentController
+DocumentController -down-> Operation
+DownloadDocumentView -down-> DocumentController
+PurgeDocumentCacheView -down-> DocumentController
+MoodleScheduler -down-> DocumentController
+DocumentController -down-> WebServiceFunction
+DocumentApi -[hidden]down- DownloadDocumentView
+BrowseCatalogView -[hidden]down- PurgeDocumentCacheView
+TryOperationView -[hidden]down- MoodleScheduler
+
+legend
+  Not drawn: the classes of other packages and MoodleWebServices
+end legend
+
+@enduml

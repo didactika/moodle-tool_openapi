@@ -31,6 +31,10 @@
  * admin_externalpage_setup() to work. Same approach core takes for its own
  * webservice service pages, see admin/settings/server.php.
  *
+ * The pages are registered for whoever holds tool/openapi:manage, not only for
+ * site administrators. In Moodle 4.5 the 'tools' category exists only for the
+ * latter, so a manager finds the pages directly under Plugins.
+ *
  * There is no admin_settingpage: every gate is stored via set_config() from
  * pages/access_control/toggle.php, so the plugin has no setting an
  * administrator edits through a settings form.
@@ -42,8 +46,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-if ($hassiteconfig) {
-    $ADMIN->add('tools', new admin_category('tool_openapi', get_string('pluginname', 'tool_openapi')));
+if ($hassiteconfig || has_capability('tool/openapi:manage', \context_system::instance())) {
+    $parent = $ADMIN->locate('tools') ? 'tools' : 'modules';
+    $ADMIN->add($parent, new admin_category('tool_openapi', get_string('pluginname', 'tool_openapi')));
 
     $ADMIN->add('tool_openapi', new admin_externalpage(
         'tool_openapi_access',

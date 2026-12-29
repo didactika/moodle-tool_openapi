@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "gate_toggle.js" as js
+participant "toggle.php" as page
+database "Configuration" as db
+
+A -> js : moves the switch
+js -> page : gate, value, sesskey
+page -> page : require_capability(), require_sesskey()
+page -> db : set_config(gate, value)
+page --> js : enabled
+opt A1 refused or no answer
+  js -> js : puts the switch back
+  js --> A : error message
+end
+
+@enduml

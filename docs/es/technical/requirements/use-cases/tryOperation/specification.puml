@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "tryOperation" as tryOperation {
+  state "Operación abierta" as OperationOpen
+  state kind <<choice>>
+  state "Petición a la dirección verdadera" as RequestRetargeted
+  state "Petición tal como se describe" as RequestAsDescribed
+  state "Petición con la sesión" as RequestWithSession
+  state "Respuesta mostrada" as AnswerShown
+  [*] -down[bold]-> OperationOpen : Administrador: escribe el token
+  OperationOpen -down[bold]-> kind : Administrador: selecciona Execute
+  kind -down[bold]-> RequestRetargeted : [REST]
+  kind -down[dashed]-> RequestAsDescribed : [RESTful] A1
+  kind -down[dashed]-> RequestWithSession : [ruta] A2
+  RequestRetargeted -down[bold]-> AnswerShown : resultado\no error A3
+  RequestAsDescribed -down-> AnswerShown
+  RequestWithSession -down-> AnswerShown
+  AnswerShown -down[bold]-> [*]
+}
+
+@enduml
