@@ -92,6 +92,7 @@ changed. The requests Moodle receives are the same.
 
 ### Fixed
 
+- The Spanish interface addresses the person as *usted* everywhere; some texts used *tú*.
 - Webservice errors are now documented inside the `200` response (`anyOf`
   the result or `WebserviceError`), since Moodle's REST server answers every
   error with HTTP 200. The `default` response, which no real request ever
