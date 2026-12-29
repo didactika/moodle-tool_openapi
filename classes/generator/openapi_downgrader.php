@@ -20,13 +20,15 @@ namespace tool_openapi\generator;
  * Turns a document_builder document (OpenAPI 3.1 / JSON Schema 2020-12)
  * into OpenAPI 3.0.3.
  *
- * One generator, two outputs, two rewrites in the same recursive pass:
+ * One generator, two outputs, three rewrites in the same recursive pass:
  * - a nullable field's "type": [X, "null"] (valid in 3.1, not in 3.0)
  *   becomes 3.0's own "type": X, "nullable": true, and several types an
  *   anyOf (see downgrade_type_array());
  * - a single-value "const" (2020-12 JSON Schema, used for wsfunction's
  *   fixed-per-operation value) becomes a one-element "enum" -- the closest
- *   3.0's older JSON Schema dialect has, since it has no "const" keyword.
+ *   3.0's older JSON Schema dialect has, since it has no "const" keyword;
+ * - a schema's "examples" list, which core's router uses, becomes 3.0's single
+ *   "example". The "examples" maps of parameters and media types stay.
  *
  * Which nodes are schemas matters here, and cannot be assumed from their
  * shape. Inside "properties" the keys are field names chosen by whoever
@@ -85,7 +87,15 @@ final class openapi_downgrader {
             unset($node['const']);
         }
 
+        if (is_array($node['examples'] ?? null) && $node['examples'] !== [] && array_is_list($node['examples'])) {
+            $node['example'] = $node['examples'][0];
+            unset($node['examples']);
+        }
+
         foreach ($node as $key => $value) {
+            if ($key === 'example') {
+                continue;
+            }
             if ($key === 'properties' && is_array($value)) {
                 $node[$key] = self::downgrade_properties($value);
                 continue;

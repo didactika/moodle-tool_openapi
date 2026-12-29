@@ -19,7 +19,7 @@ namespace tool_openapi\task;
 use tool_openapi\local\document_cache;
 
 /**
- * Periodically rebuilds the cached full catalog document.
+ * Periodically rebuilds the cached documents.
  *
  * The cache is already correct without this -- see db/caches.php -- but
  * a purge (by this task's own run, or by any plugin install/upgrade/
@@ -42,10 +42,11 @@ class regenerate_spec_task extends \core\task\scheduled_task {
     }
 
     /**
-     * Purge and immediately rebuild the cached document.
+     * Purge and immediately rebuild the cached documents.
      */
     public function execute(): void {
         document_cache::purge();
         document_cache::get();
+        document_cache::get_core();
     }
 }

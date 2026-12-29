@@ -16,10 +16,11 @@
 
 namespace tool_openapi\local;
 
+use tool_openapi\generator\core_document;
 use tool_openapi\generator\document_builder;
 
 /**
- * The cached full catalog document, per db/caches.php's 'document' definition.
+ * The cached full catalog document and core's router document, per db/caches.php's 'document' definition.
  *
  * Kept out of openapi.php and regenerate_spec_task.php directly so both
  * share one definition of "how the document is cached" instead of each
@@ -30,8 +31,11 @@ use tool_openapi\generator\document_builder;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class document_cache {
-    /** @var string The single key this cache ever holds. */
+    /** @var string Key of the classic document. */
     private const CACHE_KEY = 'document';
+
+    /** @var string Key of core's router document. */
+    private const CORE_CACHE_KEY = 'core';
 
     /**
      * The full catalog document, building and caching it on a miss.
@@ -45,6 +49,25 @@ final class document_cache {
         if ($document === false) {
             $document = document_builder::build();
             $cache->set(self::CACHE_KEY, $document);
+        }
+
+        return $document;
+    }
+
+    /**
+     * Core's router document, building and caching it on a miss. A failure is not cached.
+     *
+     * @return array|null Null when core cannot build it.
+     */
+    public static function get_core(): ?array {
+        $cache = self::cache();
+
+        $document = $cache->get(self::CORE_CACHE_KEY);
+        if ($document === false) {
+            $document = core_document::build();
+            if ($document !== null) {
+                $cache->set(self::CORE_CACHE_KEY, $document);
+            }
         }
 
         return $document;

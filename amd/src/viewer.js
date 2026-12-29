@@ -25,6 +25,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Config from 'core/config';
+
 /**
  * Appends one value to a form body in PHP's bracket syntax, the only
  * nesting Moodle reads: arrays and objects become name[0], name[key],
@@ -136,6 +138,21 @@ const retarget = (endpoint, request, getSystem) => {
 };
 
 /**
+ * Prepares a request to one of core's routes: Swagger UI's own request is already the right one, but the session
+ * cookie that authenticates it only allows writing with the session key in a header.
+ *
+ * @param {Object} request The request Swagger UI is about to send
+ * @returns {Object} The same request
+ */
+const authenticate = (request) => {
+    request.credentials = 'same-origin';
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(String(request.method).toUpperCase())) {
+        request.headers['X-Moodle-Sesskey'] = Config.sesskey;
+    }
+    return request;
+};
+
+/**
  * Keeps Swagger UI's own dark style in step with the colour mode of the site: Boost writes the mode in the
  * data-bs-theme attribute of the html element, Swagger UI reads the dark-mode class of the same element.
  */
@@ -153,8 +170,9 @@ const followColourMode = () => {
  * @param {String} endpoint Absolute URL of Moodle's REST server
  * @param {String} elementId Id of the element to render into
  * @param {String} protocol 'rest' (core, the default) or 'restful' (webservice_restful)
+ * @param {String} coreUrl Base URL of core's router API, empty to treat every operation as classic
  */
-export const init = (specUrl, endpoint, elementId, protocol = 'rest') => {
+export const init = (specUrl, endpoint, elementId, protocol = 'rest', coreUrl = '') => {
     const container = document.getElementById(elementId);
     const swaggerUi = window.SwaggerUIBundle;
 
@@ -177,8 +195,13 @@ export const init = (specUrl, endpoint, elementId, protocol = 'rest') => {
         withCredentials: true,
         // The webservice_restful document already names the real URL, JSON body
         // and Authorization header: Swagger UI's own request is the right one.
-        requestInterceptor: protocol === 'restful'
-            ? (request) => Object.assign(request, {credentials: 'same-origin'})
-            : (request) => retarget(endpoint, request, () => ui.getSystem()),
+        requestInterceptor: (request) => {
+            if (!request.loadSpec && coreUrl && request.url.startsWith(`${coreUrl}/`)) {
+                return authenticate(request);
+            }
+            return protocol === 'restful'
+                ? Object.assign(request, {credentials: 'same-origin'})
+                : retarget(endpoint, request, () => ui.getSystem());
+        },
     });
 };

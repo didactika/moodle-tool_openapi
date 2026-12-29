@@ -32,6 +32,10 @@ use tool_openapi\local\service_functions;
  * functions; seeing them documented gives nothing they did not already
  * have.
  *
+ * A token opens the document only while the site, the token, its user and
+ * its service meet the conditions Moodle sets on a call. The gate only
+ * reads: it does not log the user in, delete tokens or trigger events.
+ *
  * @package    tool_openapi
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -52,10 +56,10 @@ final class wstoken_gate implements access_gate {
      * A token documents exactly what it could call, so it is accepted only
      * when Moodle would let it call a function over a protocol this plugin
      * documents: the checks of webservice_base_server::authenticate_user()
-     * and load_function_info() in webservice/lib.php, minus their side
-     * effects (logging the user in, deleting expired tokens, login-failed
-     * events) which have no place on a read-only endpoint. Maintenance mode
-     * is not checked: reading documentation runs no function.
+     * and load_function_info() in webservice/lib.php, maintenance mode
+     * included, minus their side effects (logging the user in, deleting
+     * expired tokens, login-failed events) which have no place on a
+     * read-only endpoint.
      *
      * @param string|null $requestedservice Unused: the scope is always the token's own service.
      * @return scope|null
@@ -81,7 +85,10 @@ final class wstoken_gate implements access_gate {
 
         $user = $DB->get_record('user', ['id' => $record->userid, 'deleted' => 0], '*', IGNORE_MISSING);
         $context = \context::instance_by_id($record->contextid, IGNORE_MISSING);
-        if (!$user || !$context || !self::user_may_log_in($user) || !self::may_use_a_protocol($context, $user)) {
+        if (!$user || !$context || !self::user_may_log_in($user) || !self::maintenance_admits($user)) {
+            return null;
+        }
+        if (!self::may_use_a_protocol($context, $user)) {
             return null;
         }
 
@@ -120,16 +127,35 @@ final class wstoken_gate implements access_gate {
      * @return bool
      */
     private static function user_may_log_in(\stdClass $user): bool {
-        if (empty($user->confirmed) || !empty($user->suspended) || $user->auth === 'nologin' || !is_enabled_auth($user->auth)) {
+        $authentication = \core\di::get(\core\authentication::class);
+        if (
+            empty($user->confirmed)
+            || !empty($user->suspended)
+            || $user->auth === 'nologin'
+            || !$authentication->is_enabled($user->auth)
+        ) {
             return false;
         }
 
-        $auth = get_auth_plugin($user->auth);
+        $auth = $authentication->get_plugin($user->auth);
         if (empty($auth->config->expiration) || $auth->config->expiration != 1) {
             return true;
         }
 
         return (int) $auth->password_expire($user->username) >= 0;
+    }
+
+    /**
+     * Whether maintenance mode, when on, lets the user in.
+     *
+     * @param \stdClass $user A user row, not deleted.
+     * @return bool
+     */
+    private static function maintenance_admits(\stdClass $user): bool {
+        global $CFG;
+
+        return empty($CFG->maintenance_enabled)
+            || has_capability('moodle/site:maintenanceaccess', \context_system::instance(), $user);
     }
 
     /**
@@ -180,7 +206,7 @@ final class wstoken_gate implements access_gate {
             'external_services_users',
             ['externalserviceid' => $service->id, 'userid' => $user->id],
             '*',
-            IGNORE_MISSING
+            IGNORE_MULTIPLE
         );
 
         return $allowed

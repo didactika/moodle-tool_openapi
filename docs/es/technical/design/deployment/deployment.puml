@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+top to bottom direction
+
+node "Navegador del administrador" as browser {
+  component "Swagger UI" as front
+}
+node "Herramienta o servidor que lee" as client {
+  component "Integración" as integration
+}
+node "Servidor web con PHP" as server {
+  component "Moodle 5.3" as moodle
+  component "tool_openapi" as plugin
+}
+database "Base de datos de Moodle" as db
+storage "Almacén de caché de Moodle" as cache
+
+front -down-> plugin : HTTPS, con sesión
+integration -down-> plugin : HTTPS, con un token o una dirección conocida
+moodle -right-> plugin : carga
+plugin -down-> db : tokens y reglas
+plugin -down-> cache : documento
+
+@enduml

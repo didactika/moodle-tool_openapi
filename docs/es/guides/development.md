@@ -1,7 +1,7 @@
 ---
 title: Desarrollo
 summary: "Ejecutar las comprobaciones de la integración continua y orientarse en el código."
-order: 10
+order: 45
 ---
 
 ## Ejecutar las comprobaciones
@@ -65,7 +65,7 @@ Los demás idiomas pertenecen al sistema de traducción de Moodle (AMOS) una vez
 | `classes/generator/` | La conversión de `external_functions` en el documento |
 | `classes/local/` | La caché del documento, el generador de línea de órdenes y otras ayudas |
 | `classes/output/` | Un renderable por página |
-| `cli/` | `generate.php` |
+| `cli/` | `generate.php`, `compare.php` |
 | `amd/` | Los conmutadores de acceso y el visor |
 | `classes/privacy/` | El proveedor de privacidad |
 | `pages/` | Páginas de administración, por función |

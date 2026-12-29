@@ -53,13 +53,24 @@ if (!in_array($protocol, ['rest', 'restful'], true)) {
     throw new \invalid_parameter_exception('Unknown protocol: ' . $protocol);
 }
 
+$api = optional_param('api', 'classic', PARAM_ALPHA);
+if (!in_array($api, \tool_openapi\generator\api_composer::APIS, true)) {
+    throw new \invalid_parameter_exception('Unknown api: ' . $api);
+}
+
 $document = \tool_openapi\local\document_cache::get();
 if ($protocol === 'restful') {
     $document = \tool_openapi\generator\restful_converter::convert($document);
 }
+if ($api !== 'classic') {
+    $core = \tool_openapi\local\document_cache::get_core();
+    $document = \tool_openapi\generator\api_composer::compose($document, $api, $core);
+}
 
 if (!$inline) {
-    $filename = clean_filename(format_string($SITE->shortname)) . '-openapi.' . ($format === 'yaml' ? 'yaml' : 'json');
+    $suffix = $api === 'classic' ? '' : '-' . $api;
+    $filename = clean_filename(format_string($SITE->shortname)) . '-openapi' . $suffix . '.'
+        . ($format === 'yaml' ? 'yaml' : 'json');
     header('Content-Disposition: attachment; filename="' . $filename . '"');
 }
 

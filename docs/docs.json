@@ -6,5 +6,15 @@
     "en": "Publish your site's web service catalog as an OpenAPI document, with a viewer and your own rules on who may read it.",
     "es": "Publica el catálogo de servicios web del sitio como documento OpenAPI, con un visor y con sus propias reglas sobre quién puede leerlo."
   },
-  "directory": { "published": "auto", "url": null }
+  "directory": { "published": "auto", "url": null },
+  "redirects": { "guides/developers/development": "guides/development" },
+  "standard": {
+    "actors": [],
+    "paths": { "getting-started/first-steps": "getting-started/quick-start" },
+    "skip": { "guides/automation": "Runs in a terminal or a pipeline and has no screen." },
+    "external": ["technical"],
+    "brand": "didactika",
+    "languages": ["en", "es"],
+    "base": "origin/MOODLE_405_STABLE"
+  }
 }

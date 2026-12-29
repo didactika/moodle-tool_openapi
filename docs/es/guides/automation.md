@@ -52,6 +52,7 @@ php public/admin/tool/openapi/cli/generate.php --service=<nombre corto> --protoc
 | --- | --- | --- |
 | `--service=<nombre corto>` | todo el catálogo | Solo las funciones de ese servicio externo, como `?service=` |
 | `--protocol=rest\|restful` | `rest` | Como `?protocol=` |
+| `--api=classic\|core\|all` | `classic` | Como `?api=`; `core` y `all` no se combinan con `--service` |
 | `--output=<fichero>` | salida estándar | Dónde escribir el JSON |
 
 El documento es el que `openapi.php` daría a quien llama sin restricciones, construido de nuevo en lugar de leído de la
@@ -59,6 +60,26 @@ caché, en JSON OpenAPI 3.1 con la misma codificación más un salto de línea f
 relativa al sitio (`/` para REST, `/webservice/restful/server.php` para RESTful), porque el `wwwroot` que ve una ejecución
 por línea de órdenes a menudo no es la URL que usan los clientes. Un servicio o protocolo desconocido imprime el motivo en la
 salida de error y termina con un código distinto de cero.
+
+## Comparar dos documentos
+
+```console
+php public/admin/tool/openapi/cli/compare.php --from=antes.json --to=despues.json --format=markdown
+```
+
+Lee dos documentos JSON generados por este plugin, ambos 3.1 o ambos 3.0, y enumera lo que notaría un cliente hecho contra
+el primero: operaciones eliminadas o nuevas; parámetros y campos del cuerpo eliminados o que pasan a ser obligatorios;
+tipos cambiados; claves de respuesta que dejan de estar garantizadas, y valores de enumeración perdidos. Cada cambio se
+marca como incompatible o no según su sentido: una petición se rompe cuando el servidor admite menos o exige más, una
+respuesta cuando el cliente puede recibir algo que no se le prometió.
+
+| Opción | Por defecto | |
+| --- | --- | --- |
+| `--format=text\|json\|markdown` | `text` | Formato del informe |
+| `--fail-on=breaking\|any\|none` | `breaking` | Qué hace que el código de salida sea `1` |
+
+El código de salida es `0` si no hay nada por lo que fallar, `1` si lo hay y `2` si la entrada no es válida. No se
+comparan resúmenes, descripciones, capacidades ni requisitos de seguridad.
 
 ## Tres cosas que sorprenden
 

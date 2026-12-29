@@ -26,8 +26,8 @@
     * cacheheading - Heading for the cache section
     * cacheheadingdesc - Sentence under that heading
     * viewerlabel / viewerurl / viewericon - The interactive viewer
-    * jsonurl / jsonlabel - JSON download
-    * yamlurl / yamllabel - YAML download
+    * apis - One entry per API (label, jsonurl, yamlurl)
+    * jsonlabel / yamllabel - Labels of the downloads
     * downloadicon - Shared by both downloads
     * purgeurl / purgelabel / purgeicon - Cache purge action
 
@@ -42,9 +42,11 @@
         "viewerlabel": "Open the interactive viewer",
         "viewerurl": "https://example.com/documentation/viewer.php",
         "viewericon": "<i class=\"icon fa fa-eye\" aria-hidden=\"true\"></i>",
-        "jsonurl": "https://example.com/download.php?format=json",
+        "apis": [
+            {"label": "Classic", "jsonurl": "https://example.com/download.php?format=json",
+                "yamlurl": "https://example.com/download.php?format=yaml"}
+        ],
         "jsonlabel": "Download JSON",
-        "yamlurl": "https://example.com/download.php?format=yaml",
         "yamllabel": "Download YAML",
         "downloadicon": "<i class=\"icon fa fa-download\" aria-hidden=\"true\"></i>",
         "purgeurl": "https://example.com/purge_cache.php",
@@ -62,12 +64,17 @@
 </div>
 
 <div class="mb-4">
+{{#apis}}
+<div class="mb-3" role="group" aria-label="{{label}}">
+    <div class="fw-bold mb-1">{{label}}</div>
     <a href="{{jsonurl}}" class="btn btn-secondary me-2">
         {{{downloadicon}}} {{jsonlabel}}
     </a>
     <a href="{{yamlurl}}" class="btn btn-secondary">
         {{{downloadicon}}} {{yamllabel}}
     </a>
+</div>
+{{/apis}}
 </div>
 
 <h3>{{cacheheading}}</h3>

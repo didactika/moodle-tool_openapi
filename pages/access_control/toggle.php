@@ -42,7 +42,9 @@ if (!in_array($gate, $allowedgates, true)) {
     throw new \invalid_parameter_exception('Unknown gate: ' . $gate);
 }
 
+$previous = get_config('tool_openapi', $gate);
 set_config($gate, $value ? 1 : 0, 'tool_openapi');
+add_to_config_log($gate, $previous === false ? null : $previous, $value ? 1 : 0, 'tool_openapi');
 
 header('Content-Type: application/json; charset=utf-8');
 echo json_encode(['enabled' => (bool) $value]);

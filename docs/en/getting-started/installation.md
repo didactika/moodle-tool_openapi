@@ -71,15 +71,15 @@ Three, all at system level, all granted to `manager` by default:
 
 | Capability | Grants |
 | --- | --- |
-| `tool/openapi:manage` | The access method switches, the downloads and the cache purge; the plugin's admin pages, see below |
+| `tool/openapi:manage` | The access method switches, the downloads and the cache purge; the plugin's admin pages |
 | `tool/openapi:view` | Reading one service's documentation with a Moodle session |
 | `tool/openapi:viewfullcatalog` | Reading the whole catalog with a Moodle session |
 
 Site administrators bypass capability checks, as everywhere in Moodle.
 
-The plugin's pages are registered in Site administration only for users who
-also hold `moodle/site:config`. A manager with `tool/openapi:manage` alone
-cannot open them.
+The plugin's pages appear in Site administration for whoever holds
+`tool/openapi:manage`, with or without `moodle/site:config`. To keep managers out,
+remove the capability from the role.
 
 ## Uninstalling
 
