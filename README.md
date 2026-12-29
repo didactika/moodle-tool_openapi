@@ -97,6 +97,8 @@ Every method is off after installation. A request is authorised when any enabled
 | Plugin token | `Authorization: Bearer <token>` | The functions of the token, or all of them |
 | Existing web service token | `?wstoken=<token>` | The functions of that token's service |
 
+An existing web service token is accepted only while Moodle would let it call a function: web services and the REST or RESTful protocol are enabled, the user of the token holds the capability of that protocol and may log in, the token is permanent, and the token and its service admit the user and the address. In maintenance mode, the user also needs maintenance access.
+
 ### Capabilities
 
 All capabilities apply in the system context.

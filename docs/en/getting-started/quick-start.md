@@ -55,6 +55,10 @@ Pick the one that matches who is asking:
 | An integration with no Moodle account | Plugin token |
 | An integration that already has a webservice token | Existing webservice token |
 
+An existing web service token opens the document only while Moodle would let it call a function: web services and the REST
+or RESTful protocol must be enabled on the site, the token must be permanent, and its user needs the capability of that
+protocol (`webservice/rest:use` or `webservice/restful:use`).
+
 The full description of each is in [access-control.md](page:concepts/access-control).
 
 ## 5. Issue a token

@@ -73,6 +73,23 @@ changed. The requests Moodle receives are the same.
 - The release ZIP carries only the English strings and leaves out the
   documentation; other languages come from Moodle's language packs.
 
+### Security
+
+- The existing webservice token method now accepts a token only when Moodle
+  would let it call a function over a protocol this plugin documents. It
+  used to check only the token's expiry and the service being enabled. It
+  now also refuses:
+  - with web services disabled, or neither `rest` nor `restful` enabled;
+  - a user without `webservice/rest:use` (or `webservice/restful:use`) in
+    the token's context;
+  - a token that is not permanent, used from an address its IP restriction
+    excludes, or bound to a session that is gone;
+  - a user who is deleted, not confirmed, suspended, on `nologin` or on a
+    disabled authentication plugin, or whose password has expired;
+  - a service whose required capability or allowed users (with their own
+    expiry and IP restriction) exclude the user;
+  - in maintenance mode, a user without maintenance access.
+
 ### Fixed
 
 - Webservice errors are now documented inside the `200` response (`anyOf`
@@ -103,9 +120,6 @@ changed. The requests Moodle receives are the same.
 - A document narrowed by `?service=` or by the caller's scope declares only
   the tags its operations use, instead of every group on the site.
 - Blank lines in descriptions are kept as paragraph breaks.
-- A web service token that Moodle would refuse no longer opens the document:
-  its address restriction and session, the state of its user, maintenance mode
-  and the required capability and allowed users of its service are checked.
 - The `token_deleted` event no longer carries the hash of the token in its
   record snapshot.
 - A result structure with no required key is documented as an object or an

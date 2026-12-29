@@ -49,6 +49,10 @@ Elija el que corresponda a quien pregunta:
 | Una integración sin cuenta de Moodle | Token del plugin |
 | Una integración que ya tiene un token de servicio web | Token de servicio web existente |
 
+Un token de servicio web existente abre el documento solo mientras Moodle le dejaría llamar a una función: los servicios web
+y el protocolo REST o RESTful deben estar activados en el sitio, el token debe ser permanente y su usuario necesita la
+capacidad de ese protocolo (`webservice/rest:use` o `webservice/restful:use`).
+
 La descripción completa de cada uno está en [control de acceso](page:concepts/access-control).
 
 ## 5. Emitir un token

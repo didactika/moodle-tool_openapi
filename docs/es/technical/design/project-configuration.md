@@ -23,7 +23,7 @@ sourceOfTruth: code
 | `enablesessiongate` | Desactivado | Acepta una sesión de Moodle con la capacidad necesaria. | `classes/access/session_gate.php:49` |
 | `enableipgate` | Desactivado | Acepta las direcciones de las reglas de IP. | `classes/access/ip_gate.php:43` |
 | `enabletokengate` | Desactivado | Acepta los tokens del plugin. | `classes/access/token_gate.php:38` |
-| `enablewstokengate` | Desactivado | Acepta los tokens de servicio web de Moodle. | `classes/access/wstoken_gate.php:47` |
+| `enablewstokengate` | Desactivado | Acepta los tokens de servicio web de Moodle. | `classes/access/wstoken_gate.php:50` |
 
 Se cambian en **Control de acceso** y se explican en [Control de acceso](page:concepts/access-control).
 
